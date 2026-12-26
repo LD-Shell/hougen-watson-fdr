@@ -1,0 +1,1094 @@
+{
+ "experiment": "case_carr",
+ "script": "experiments/exp_case_carr.py",
+ "script_sha256": "86d104a14164e0d6e3c8b00adc4cdae6d1991fbefdaf0b01ce7653600ede73c7",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-17T12:50:30Z",
+ "dataset": {
+  "name": "carr1960_isomerization",
+  "n_runs": 24,
+  "source": "Carr, N. L. (1960). Kinetics of catalytic isomerization of n-pentane. Industrial & Engineering Chemistry 52(5), 391-396.",
+  "doi": "10.1021/ie50605a025",
+  "corr": [
+   [
+    1.0,
+    -0.34661867406503916,
+    0.17460057191727377
+   ],
+   [
+    -0.34661867406503916,
+    1.0,
+    -0.07243836548469475
+   ],
+   [
+    0.17460057191727374,
+    -0.07243836548469475,
+    0.9999999999999998
+   ]
+  ]
+ },
+ "species_screens": {
+  "single-site, molecular H2 | marginal": {
+   "family": "single-site, molecular H2",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.00399800099950025,
+    "P_nC5": 0.383808095952024,
+    "P_iC5": 0.0014992503748125937
+   },
+   "q_values": {
+    "P_H2": 0.010994502748625685,
+    "P_nC5": 0.7036481759120439,
+    "P_iC5": 0.008245877061469264
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.34661867406503916,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.4931774499739185,
+    "correlations": {
+     "P_H2~P_nC5": -0.34661867406503916,
+     "P_H2~P_iC5": 0.17460057191727377,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "single-site, molecular H2 | conditional": {
+   "family": "single-site, molecular H2",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.0014992503748125937,
+    "P_nC5": 0.8905547226386806,
+    "P_iC5": 0.0009995002498750624
+   },
+   "q_values": {
+    "P_H2": 0.004122938530734632,
+    "P_nC5": 1.0,
+    "P_iC5": 0.004122938530734632
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.34661867406503916,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.4931774499739185,
+    "correlations": {
+     "P_H2~P_nC5": -0.34661867406503916,
+     "P_H2~P_iC5": 0.17460057191727377,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": false,
+   "messages": []
+  },
+  "single-site, dissociative H2 | marginal": {
+   "family": "single-site, dissociative H2",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "sqrt(P_H2)",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.008995502248875561,
+    "P_nC5": 0.383808095952024,
+    "P_iC5": 0.0014992503748125937
+   },
+   "q_values": {
+    "P_H2": 0.02473763118440779,
+    "P_nC5": 0.7036481759120439,
+    "P_iC5": 0.008245877061469264
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.3614022763207162,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.5247115537600007,
+    "correlations": {
+     "P_H2~P_nC5": -0.3614022763207162,
+     "P_H2~P_iC5": 0.18675889937989543,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "single-site, dissociative H2 | conditional": {
+   "family": "single-site, dissociative H2",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "sqrt(P_H2)",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.0004997501249375312,
+    "P_nC5": 0.904047976011994,
+    "P_iC5": 0.0009995002498750624
+   },
+   "q_values": {
+    "P_H2": 0.0027486256871564214,
+    "P_nC5": 1.0,
+    "P_iC5": 0.0027486256871564214
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.3614022763207162,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.5247115537600007,
+    "correlations": {
+     "P_H2~P_nC5": -0.3614022763207162,
+     "P_H2~P_iC5": 0.18675889937989543,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": false,
+   "messages": []
+  },
+  "dual-site | marginal": {
+   "family": "dual-site",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.0029985007496251873,
+    "P_nC5": 0.4307846076961519,
+    "P_iC5": 0.0014992503748125937
+   },
+   "q_values": {
+    "P_H2": 0.008245877061469264,
+    "P_nC5": 0.7897717807762784,
+    "P_iC5": 0.008245877061469264
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.34661867406503916,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.4931774499739185,
+    "correlations": {
+     "P_H2~P_nC5": -0.34661867406503916,
+     "P_H2~P_iC5": 0.17460057191727377,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "dual-site | conditional": {
+   "family": "dual-site",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "terms": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "p_values": {
+    "P_H2": 0.0009995002498750624,
+    "P_nC5": 0.7386306846576711,
+    "P_iC5": 0.0004997501249375312
+   },
+   "q_values": {
+    "P_H2": 0.0027486256871564214,
+    "P_nC5": 1.0,
+    "P_iC5": 0.0027486256871564214
+   },
+   "certified": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "n_runs": 24,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 24,
+    "max_abs_corr": 0.34661867406503916,
+    "pair": [
+     "P_H2",
+     "P_nC5"
+    ],
+    "condition_number": 1.4931774499739185,
+    "correlations": {
+     "P_H2~P_nC5": -0.34661867406503916,
+     "P_H2~P_iC5": 0.17460057191727377,
+     "P_nC5~P_iC5": -0.07243836548469475
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": false,
+   "messages": []
+  }
+ },
+ "report": {
+  "verdict": [
+   "24 runs; species screen at FDR 0.1 (BY).",
+   "[single-site, molecular H2] gate=conditional; certified: P_H2, P_iC5; max |corr| between terms 0.35.",
+   "    P_nC5: not certified; about 288 runs of this design give 80% power at K = 0.148 (fitted constant)",
+   "[single-site, dissociative H2] gate=conditional; certified: P_H2, P_iC5; max |corr| between terms 0.36.",
+   "    P_nC5: not certified; about 192 runs of this design give 80% power at K = 143 (upper 95% confidence limit (largest term these data allow))",
+   "[dual-site] gate=conditional; certified: P_H2, P_iC5; max |corr| between terms 0.35.",
+   "    P_nC5: not certified; about 288 runs of this design give 80% power at K = 0.000651 (fitted constant)",
+   "Families not separable by cross-validated prediction of log r: dual-site, single-site, molecular H2, single-site, dissociative H2."
+  ],
+  "ranking": [
+   {
+    "family": "dual-site",
+    "cv_rmse_log": 0.2144156457498203,
+    "rmse_ratio_vs_best": 1.0,
+    "wilcoxon_p_vs_best": 1.0,
+    "separable_from_best": false,
+    "reset_p": 0.20075639743678636,
+    "signs_ok": true,
+    "certified": [
+     "P_H2",
+     "P_iC5"
+    ]
+   },
+   {
+    "family": "single-site, molecular H2",
+    "cv_rmse_log": 0.21856938444935706,
+    "rmse_ratio_vs_best": 1.019372367557465,
+    "wilcoxon_p_vs_best": 0.42766785621643066,
+    "separable_from_best": false,
+    "reset_p": 0.12801518342419763,
+    "signs_ok": false,
+    "certified": [
+     "P_H2",
+     "P_iC5"
+    ]
+   },
+   {
+    "family": "single-site, dissociative H2",
+    "cv_rmse_log": 0.22416650219487658,
+    "rmse_ratio_vs_best": 1.045476422259006,
+    "wilcoxon_p_vs_best": 0.28229445219039917,
+    "separable_from_best": false,
+    "reset_p": 0.13583200914480292,
+    "signs_ok": false,
+    "certified": [
+     "P_H2",
+     "P_iC5"
+    ]
+   }
+  ],
+  "table": [
+   {
+    "family": "single-site, molecular H2",
+    "species": "P_H2",
+    "term": "P_H2",
+    "p": 0.0014992503748125937,
+    "q": 0.004122938530734632,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 0.39937249642332023,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 36.598032220649344,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "single-site, molecular H2",
+    "species": "P_nC5",
+    "term": "P_nC5",
+    "p": 0.8905547226386806,
+    "q": 1.0,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 0.1484096293735888,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 13.797636674623288,
+    "runs_needed": 288.0,
+    "planned_K": 0.1484096293735888
+   },
+   {
+    "family": "single-site, molecular H2",
+    "species": "P_iC5",
+    "term": "P_iC5",
+    "p": 0.0009995002498750624,
+    "q": 0.004122938530734632,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 1.106502450106816,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 101.08613274035875,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "single-site, dissociative H2",
+    "species": "P_H2",
+    "term": "sqrt(P_H2)",
+    "p": 0.0004997501249375312,
+    "q": 0.0027486256871564214,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 5100.567633847972,
+    "K_ci95_low": 5034.937749289949,
+    "K_ci95_high": 5166.197518405994,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "single-site, dissociative H2",
+    "species": "P_nC5",
+    "term": "P_nC5",
+    "p": 0.904047976011994,
+    "q": 1.0,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 8.094627055140916e-29,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 142.68449199982462,
+    "runs_needed": 192.0,
+    "planned_K": 142.68449199982462
+   },
+   {
+    "family": "single-site, dissociative H2",
+    "species": "P_iC5",
+    "term": "P_iC5",
+    "p": 0.0009995002498750624,
+    "q": 0.0027486256871564214,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 657.2275235102256,
+    "K_ci95_low": 147.88801539198454,
+    "K_ci95_high": 1166.5670316284668,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "dual-site",
+    "species": "P_H2",
+    "term": "P_H2",
+    "p": 0.0009995002498750624,
+    "q": 0.0027486256871564214,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 0.002076597682851109,
+    "K_ci95_low": 0.0002016999210095081,
+    "K_ci95_high": 0.00395149544469271,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "dual-site",
+    "species": "P_nC5",
+    "term": "P_nC5",
+    "p": 0.7386306846576711,
+    "q": 1.0,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 0.0006507979976941822,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 0.0024784943248885396,
+    "runs_needed": 288.0,
+    "planned_K": 0.0006507979976941822
+   },
+   {
+    "family": "dual-site",
+    "species": "P_iC5",
+    "term": "P_iC5",
+    "p": 0.0004997501249375312,
+    "q": 0.0027486256871564214,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 0.005519236052179179,
+    "K_ci95_low": 0.0015875403425973447,
+    "K_ci95_high": 0.009450931761761013,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   }
+  ],
+  "runs_needed": {
+   "single-site, molecular H2": {
+    "P_nC5": {
+     "n_needed": 288,
+     "sizes": [
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192,
+      288,
+      384
+     ],
+     "power": [
+      0.105,
+      0.1725,
+      0.1925,
+      0.3425,
+      0.43,
+      0.585,
+      0.6625,
+      0.8525,
+      0.9475
+     ],
+     "power_at_observed": 0.105,
+     "K_plan": 0.1484096293735888,
+     "basis": "fitted constant",
+     "sigma_log": 0.20990985412241103,
+     "reps": 400,
+     "statement": "about 288 runs of this design give 80% power at K = 0.148 (fitted constant)"
+    }
+   },
+   "single-site, dissociative H2": {
+    "P_nC5": {
+     "n_needed": 192,
+     "sizes": [
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192,
+      288,
+      384
+     ],
+     "power": [
+      0.1175,
+      0.1875,
+      0.26,
+      0.4475,
+      0.5625,
+      0.74,
+      0.835,
+      0.9525,
+      0.9875
+     ],
+     "power_at_observed": 0.1175,
+     "K_plan": 142.68449199982462,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.22592447058912607,
+     "reps": 400,
+     "statement": "about 192 runs of this design give 80% power at K = 143 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "dual-site": {
+    "P_nC5": {
+     "n_needed": 288,
+     "sizes": [
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192,
+      288,
+      384
+     ],
+     "power": [
+      0.1225,
+      0.1525,
+      0.1725,
+      0.2875,
+      0.3875,
+      0.53,
+      0.62,
+      0.83,
+      0.93
+     ],
+     "power_at_observed": 0.1225,
+     "K_plan": 0.0006507979976941822,
+     "basis": "fitted constant",
+     "sigma_log": 0.2044455904902914,
+     "reps": 400,
+     "statement": "about 288 runs of this design give 80% power at K = 0.000651 (fitted constant)"
+    }
+   }
+  },
+  "fits": {
+   "single-site, molecular H2": {
+    "certified": {
+     "species": [
+      "P_H2",
+      "P_iC5"
+     ],
+     "A": 0.1958281229922946,
+     "K": {
+      "P_H2": 0.009690656113654711,
+      "P_iC5": 0.029723456485179194
+     },
+     "se_K": {
+      "P_H2": 0.008616262030195172,
+      "P_iC5": 0.023511468697190292
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       0.0,
+       0.027609153921450018
+      ],
+      "P_iC5": [
+       0.0,
+       0.07861823229773758
+      ]
+     },
+     "rss": 0.9256213270666268,
+     "sigma_log": 0.20994572167775116,
+     "aicc": -68.02299025907055,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_H2",
+      "P_nC5",
+      "P_iC5"
+     ],
+     "A": 7.201385153164584,
+     "K": {
+      "P_H2": 0.39937249642332023,
+      "P_nC5": 0.1484096293735888,
+      "P_iC5": 1.106502450106816
+     },
+     "se_K": {
+      "P_H2": 17.353448724939412,
+      "P_nC5": 6.543368275767324,
+      "P_iC5": 47.92971344790259
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_nC5": false,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       0.0,
+       36.598032220649344
+      ],
+      "P_nC5": [
+       0.0,
+       13.797636674623288
+      ],
+      "P_iC5": [
+       0.0,
+       101.08613274035875
+      ]
+     },
+     "rss": 0.8812429371538376,
+     "sigma_log": 0.20990985412241103,
+     "aicc": -65.97408514217692,
+     "converged": true
+    },
+    "reset_p": 0.12801518342419763,
+    "signs_ok": false,
+    "cv_rmse_log": 0.21856938444935706,
+    "gate": "conditional"
+   },
+   "single-site, dissociative H2": {
+    "certified": {
+     "species": [
+      "P_H2",
+      "P_iC5"
+     ],
+     "A": 4210.537604233472,
+     "K": {
+      "P_H2": 4871.54229815299,
+      "P_iC5": 627.7171290930484
+     },
+     "se_K": {
+      "P_H2": 28.227576861154546,
+      "P_iC5": 219.0687827510741
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       4812.839838509419,
+       4930.244757796561
+      ],
+      "P_iC5": [
+       172.13865553627437,
+       1083.2956026498223
+      ]
+     },
+     "rss": 1.0208374727417189,
+     "sigma_log": 0.22047972293568435,
+     "aicc": -65.67306855945168,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_H2",
+      "P_nC5",
+      "P_iC5"
+     ],
+     "A": 4408.484987375044,
+     "K": {
+      "P_H2": 5100.567633847972,
+      "P_nC5": 8.094627055140916e-29,
+      "P_iC5": 657.2275235102256
+     },
+     "se_K": {
+      "P_H2": 31.46262445012873,
+      "P_nC5": 68.40220148001421,
+      "P_iC5": 244.1747043965933
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_nC5": true,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       5034.937749289949,
+       5166.197518405994
+      ],
+      "P_nC5": [
+       0.0,
+       142.68449199982462
+      ],
+      "P_iC5": [
+       147.88801539198454,
+       1166.5670316284668
+      ]
+     },
+     "rss": 1.0208373282195378,
+     "sigma_log": 0.22592447058912607,
+     "aicc": -62.44500178174554,
+     "converged": true
+    },
+    "reset_p": 0.13583200914480292,
+    "signs_ok": false,
+    "cv_rmse_log": 0.22416650219487658,
+    "gate": "conditional"
+   },
+   "dual-site": {
+    "certified": {
+     "species": [
+      "P_H2",
+      "P_iC5"
+     ],
+     "A": 0.11124345844571008,
+     "K": {
+      "P_H2": 0.0016568216018897823,
+      "P_iC5": 0.004746104250373847
+     },
+     "se_K": {
+      "P_H2": 0.0005646076533876635,
+      "P_iC5": 0.001312400256651652
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       0.00048265570906559033,
+       0.0028309874947139743
+      ],
+      "P_iC5": [
+       0.0020168185068169114,
+       0.007475389993930782
+      ]
+     },
+     "rss": 0.8672771448109343,
+     "sigma_log": 0.20322133662010872,
+     "aicc": -69.58554942054317,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_H2",
+      "P_nC5",
+      "P_iC5"
+     ],
+     "A": 0.1475178592194736,
+     "K": {
+      "P_H2": 0.002076597682851109,
+      "P_nC5": 0.0006507979976941822,
+      "P_iC5": 0.005519236052179179
+     },
+     "se_K": {
+      "P_H2": 0.0008988162109451566,
+      "P_nC5": 0.0008761880892927317,
+      "P_iC5": 0.0018848344225471582
+     },
+     "at_bound": {
+      "P_H2": false,
+      "P_nC5": false,
+      "P_iC5": false
+     },
+     "ci95_K": {
+      "P_H2": [
+       0.0002016999210095081,
+       0.00395149544469271
+      ],
+      "P_nC5": [
+       0.0,
+       0.0024784943248885396
+      ],
+      "P_iC5": [
+       0.0015875403425973447,
+       0.009450931761761013
+      ]
+     },
+     "rss": 0.8359599894184785,
+     "sigma_log": 0.2044455904902914,
+     "aicc": -67.24014723317772,
+     "converged": true
+    },
+    "reset_p": 0.20075639743678636,
+    "signs_ok": true,
+    "cv_rmse_log": 0.2144156457498203,
+    "gate": "conditional"
+   }
+  }
+ },
+ "baselines": {
+  "single-site, molecular H2": {
+   "FDR marginal (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR marginal (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AICc": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "BIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "Wald t-test": [],
+   "Lasso-CV": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "No gate (forward)": [
+    "P_H2",
+    "P_iC5"
+   ]
+  },
+  "single-site, dissociative H2": {
+   "FDR marginal (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR marginal (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AICc": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "BIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "Wald t-test": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "Lasso-CV": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "No gate (forward)": [
+    "P_H2",
+    "P_iC5"
+   ]
+  },
+  "dual-site": {
+   "FDR marginal (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR marginal (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BY)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "FDR conditional (BH)": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "AICc": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "BIC": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "Wald t-test": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "Lasso-CV": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ],
+   "No gate (forward)": [
+    "P_H2",
+    "P_nC5",
+    "P_iC5"
+   ]
+  }
+ },
+ "bates_watts_unweighted_fit": {
+  "A": 1.355268661450578,
+  "K": {
+   "P_H2": 0.07084330923252026,
+   "P_nC5": 0.03772996226021595,
+   "P_iC5": 0.16713473335896978
+  },
+  "se_K": {
+   "P_H2": 0.1786823686326163,
+   "P_nC5": 0.10006049419820193,
+   "P_iC5": 0.41596997841279176
+  },
+  "rss": 3.2344822753914366,
+  "sigma_raw": 0.4021493674862262,
+  "theta1": 35.92022308698755,
+  "se_theta1": 8.212337469770974,
+  "correlation_of_estimates": [
+   [
+    1.0,
+    0.9996635208642262,
+    0.9987319546439618,
+    0.9983783989908749
+   ],
+   [
+    0.9996635208642329,
+    1.0,
+    0.9978298811555512,
+    0.9975851278614408
+   ],
+   [
+    0.9987319546439467,
+    0.9978298811555293,
+    1.0,
+    0.9953221382773788
+   ],
+   [
+    0.9983783989908829,
+    0.9975851278614419,
+    0.995322138277402,
+    1.0
+   ]
+  ],
+  "parameter_order": [
+   "log A",
+   "P_H2",
+   "P_nC5",
+   "P_iC5"
+  ],
+  "reference": {
+   "source": "Sulieman (2021), arXiv:2101.08608, Table 2 (fit of the same model to the 24 runs of Bates and Watts 1988)",
+   "theta": [
+    35.92,
+    0.071,
+    0.038,
+    0.167
+   ],
+   "se": [
+    8.21,
+    0.178,
+    0.099,
+    0.415
+   ],
+   "corr_theta2_theta3": 0.998,
+   "corr_theta2_theta4": 0.998,
+   "corr_theta3_theta4": 0.995
+  }
+ },
+ "sensitivity_run15_h2_305.0": {
+  "certified": {
+   "single-site, molecular H2 | marginal": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "single-site, molecular H2 | conditional": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "single-site, dissociative H2 | marginal": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "single-site, dissociative H2 | conditional": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "dual-site | marginal": [
+    "P_H2",
+    "P_iC5"
+   ],
+   "dual-site | conditional": [
+    "P_H2",
+    "P_iC5"
+   ]
+  },
+  "unchanged": true,
+  "run15_hydrogen_used_psia": 305.7,
+  "run15_hydrogen_alternative_psia": 305.0,
+  "run": 15
+ },
+ "discovery_mode": {
+  "certified": [],
+  "printed": [],
+  "equation": "y = 31.81  (no feature selected)",
+  "fdr_controlled": false,
+  "fdr_scope": null,
+  "warnings": [
+   "beamfeat: the FDR-controlled screen rejected no null at target FDR 0.1 on the held-out split (on_no_discoveries='empty'). Returning no constructed features; the model will predict the training mean (regression) or class prior (classification). Set on_no_discoveries='fallback' to keep the unfiltered search output instead."
+  ]
+ }
+}

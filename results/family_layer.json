@@ -1,0 +1,515 @@
+{
+ "experiment": "family_layer",
+ "script": "experiments/exp_family_layer.py",
+ "script_sha256": "a60e942ce84d9ce3a554308bcdfc9db3b8cf35023627cf6983e649dd5da0f209",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-17T08:18:51Z",
+ "config": {
+  "families": [
+   "dual-site",
+   "single-site",
+   "Eley-Rideal"
+  ],
+  "truth_strengths": {
+   "dual-site": {
+    "P_A": 1.0,
+    "P_B": 1.0
+   },
+   "single-site": {
+    "P_A": 1.0,
+    "P_B": 1.0
+   },
+   "Eley-Rideal": {
+    "P_A": 1.0
+   }
+  },
+  "candidates": [
+   "P_A",
+   "P_B",
+   "P_C",
+   "P_D"
+  ],
+  "sizes": [
+   12,
+   24,
+   48,
+   96
+  ],
+  "sigmas": [
+   0.05,
+   0.1
+  ],
+  "reps": 200,
+  "design": "randomized",
+  "q": 0.1,
+  "gate": "conditional",
+  "separability": "one-sided Wilcoxon (SciPy auto) p < 0.05 vs best"
+ },
+ "seconds": 1700.1650749660039,
+ "cells": [
+  {
+   "true_family": "dual-site",
+   "n": 12,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.83,
+   "separable_from_all": 0.265,
+   "species_exact_true_family": 0.93,
+   "reset_flag_rate": {
+    "dual-site": 0.05,
+    "single-site": 0.24,
+    "Eley-Rideal": 0.275
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.83,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.17
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 12,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.55,
+   "separable_from_all": 0.085,
+   "species_exact_true_family": 0.91,
+   "reset_flag_rate": {
+    "dual-site": 0.085,
+    "single-site": 0.185,
+    "Eley-Rideal": 0.175
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.55,
+    "single-site": 0.025,
+    "Eley-Rideal": 0.425
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 24,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.93,
+   "separable_from_all": 0.535,
+   "species_exact_true_family": 0.95,
+   "reset_flag_rate": {
+    "dual-site": 0.07,
+    "single-site": 0.95,
+    "Eley-Rideal": 0.76
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.93,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.07
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 24,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.765,
+   "separable_from_all": 0.175,
+   "species_exact_true_family": 0.935,
+   "reset_flag_rate": {
+    "dual-site": 0.07,
+    "single-site": 0.89,
+    "Eley-Rideal": 0.245
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.765,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.235
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 48,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 1.0,
+   "separable_from_all": 0.77,
+   "species_exact_true_family": 0.925,
+   "reset_flag_rate": {
+    "dual-site": 0.065,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.975
+   },
+   "ranked_first_rate": {
+    "dual-site": 1.0,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 48,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.92,
+   "separable_from_all": 0.365,
+   "species_exact_true_family": 0.93,
+   "reset_flag_rate": {
+    "dual-site": 0.055,
+    "single-site": 0.995,
+    "Eley-Rideal": 0.52
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.92,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.08
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 96,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 1.0,
+   "separable_from_all": 0.955,
+   "species_exact_true_family": 0.93,
+   "reset_flag_rate": {
+    "dual-site": 0.07,
+    "single-site": 1.0,
+    "Eley-Rideal": 1.0
+   },
+   "ranked_first_rate": {
+    "dual-site": 1.0,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "dual-site",
+   "n": 96,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.98,
+   "separable_from_all": 0.58,
+   "species_exact_true_family": 0.94,
+   "reset_flag_rate": {
+    "dual-site": 0.04,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.855
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.98,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.02
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 12,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.765,
+   "separable_from_all": 0.38,
+   "species_exact_true_family": 0.84,
+   "reset_flag_rate": {
+    "dual-site": 0.09,
+    "single-site": 0.045,
+    "Eley-Rideal": 0.36
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.22,
+    "single-site": 0.765,
+    "Eley-Rideal": 0.015
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 12,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.395,
+   "separable_from_all": 0.075,
+   "species_exact_true_family": 0.345,
+   "reset_flag_rate": {
+    "dual-site": 0.09,
+    "single-site": 0.02,
+    "Eley-Rideal": 0.125
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.505,
+    "single-site": 0.395,
+    "Eley-Rideal": 0.1
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 24,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.98,
+   "separable_from_all": 0.695,
+   "species_exact_true_family": 0.935,
+   "reset_flag_rate": {
+    "dual-site": 0.3,
+    "single-site": 0.05,
+    "Eley-Rideal": 0.91
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.02,
+    "single-site": 0.98,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 24,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.88,
+   "separable_from_all": 0.345,
+   "species_exact_true_family": 0.9,
+   "reset_flag_rate": {
+    "dual-site": 0.14,
+    "single-site": 0.075,
+    "Eley-Rideal": 0.555
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.115,
+    "single-site": 0.88,
+    "Eley-Rideal": 0.005
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 48,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 1.0,
+   "separable_from_all": 0.95,
+   "species_exact_true_family": 0.94,
+   "reset_flag_rate": {
+    "dual-site": 0.56,
+    "single-site": 0.06,
+    "Eley-Rideal": 1.0
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.0,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 48,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.995,
+   "separable_from_all": 0.535,
+   "species_exact_true_family": 0.935,
+   "reset_flag_rate": {
+    "dual-site": 0.28,
+    "single-site": 0.08,
+    "Eley-Rideal": 0.915
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.005,
+    "single-site": 0.995,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 96,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 1.0,
+   "separable_from_all": 0.995,
+   "species_exact_true_family": 0.92,
+   "reset_flag_rate": {
+    "dual-site": 0.89,
+    "single-site": 0.05,
+    "Eley-Rideal": 1.0
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.0,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "single-site",
+   "n": 96,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 1.0,
+   "separable_from_all": 0.79,
+   "species_exact_true_family": 0.945,
+   "reset_flag_rate": {
+    "dual-site": 0.48,
+    "single-site": 0.07,
+    "Eley-Rideal": 1.0
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.0,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.0
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 12,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.535,
+   "separable_from_all": 0.08,
+   "species_exact_true_family": 0.935,
+   "reset_flag_rate": {
+    "dual-site": 0.05,
+    "single-site": 0.51,
+    "Eley-Rideal": 0.035
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.465,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.535
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 12,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.49,
+   "separable_from_all": 0.075,
+   "species_exact_true_family": 0.59,
+   "reset_flag_rate": {
+    "dual-site": 0.01,
+    "single-site": 0.48,
+    "Eley-Rideal": 0.015
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.51,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.49
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 24,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.665,
+   "separable_from_all": 0.12,
+   "species_exact_true_family": 0.945,
+   "reset_flag_rate": {
+    "dual-site": 0.08,
+    "single-site": 0.995,
+    "Eley-Rideal": 0.04
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.335,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.665
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 24,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.56,
+   "separable_from_all": 0.05,
+   "species_exact_true_family": 0.92,
+   "reset_flag_rate": {
+    "dual-site": 0.04,
+    "single-site": 0.985,
+    "Eley-Rideal": 0.06
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.44,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.56
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 48,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.665,
+   "separable_from_all": 0.09,
+   "species_exact_true_family": 0.915,
+   "reset_flag_rate": {
+    "dual-site": 0.095,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.035
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.335,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.665
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 48,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.575,
+   "separable_from_all": 0.095,
+   "species_exact_true_family": 0.925,
+   "reset_flag_rate": {
+    "dual-site": 0.075,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.06
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.425,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.575
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 96,
+   "sigma": 0.05,
+   "reps": 200,
+   "ranked_first": 0.775,
+   "separable_from_all": 0.225,
+   "species_exact_true_family": 0.94,
+   "reset_flag_rate": {
+    "dual-site": 0.265,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.04
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.225,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.775
+   }
+  },
+  {
+   "true_family": "Eley-Rideal",
+   "n": 96,
+   "sigma": 0.1,
+   "reps": 200,
+   "ranked_first": 0.645,
+   "separable_from_all": 0.135,
+   "species_exact_true_family": 0.9,
+   "reset_flag_rate": {
+    "dual-site": 0.07,
+    "single-site": 1.0,
+    "Eley-Rideal": 0.06
+   },
+   "ranked_first_rate": {
+    "dual-site": 0.355,
+    "single-site": 0.0,
+    "Eley-Rideal": 0.645
+   }
+  }
+ ]
+}

@@ -1,0 +1,983 @@
+{
+ "experiment": "case_fogler",
+ "script": "experiments/exp_case_fogler.py",
+ "script_sha256": "70f6e24f3f3ab986c494a6850ef67d83b06d0eb91927056e2174ed7b3e162b1d",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-17T12:47:55Z",
+ "dataset": {
+  "name": "fogler_p10_16b",
+  "n_runs": 12,
+  "source": "Fogler, H. S. (2016). Elements of Chemical Reaction Engineering, 5th ed. Pearson Education (Prentice Hall International Series in the Physical and Chemical Engineering Sciences). Problem P10-16B, Table P10-16B, p. 489. ISBN 978-0-13-388751-8.",
+  "original_doi": "10.1021/j100839a054",
+  "corr_PM_PH2": 0.3060393488254054
+ },
+ "species_screens": {
+  "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2) | marginal": {
+   "family": "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.0004997501249375312,
+    "P_H2": 0.35332333833083457
+   },
+   "q_values": {
+    "P_M": 0.0014992503748125937,
+    "P_H2": 0.5299850074962519
+   },
+   "certified": [
+    "P_M"
+   ],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2) | conditional": {
+   "family": "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.0004997501249375312,
+    "P_H2": 0.5792103948025987
+   },
+   "q_values": {
+    "P_M": 0.0014992503748125937,
+    "P_H2": 0.868815592203898
+   },
+   "certified": [
+    "P_M"
+   ],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": false,
+   "messages": []
+  },
+  "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2 | marginal": {
+   "family": "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.001999000499750125,
+    "P_H2": 0.005497251374312844
+   },
+   "q_values": {
+    "P_M": 0.005997001499250375,
+    "P_H2": 0.008245877061469266
+   },
+   "certified": [
+    "P_M",
+    "P_H2"
+   ],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2 | conditional": {
+   "family": "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.057971014492753624,
+    "P_H2": 0.018490754622688656
+   },
+   "q_values": {
+    "P_M": 0.08695652173913043,
+    "P_H2": 0.05547226386806597
+   },
+   "certified": [
+    "P_M",
+    "P_H2"
+   ],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": false,
+   "messages": []
+  },
+  "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2) | marginal": {
+   "family": "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)",
+   "gate": "marginal",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.0079960019990005,
+    "P_H2": 0.0079960019990005
+   },
+   "q_values": {
+    "P_M": 0.01199400299850075,
+    "P_H2": 0.01199400299850075
+   },
+   "certified": [
+    "P_M",
+    "P_H2"
+   ],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+   "refused": false,
+   "messages": []
+  },
+  "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2) | conditional": {
+   "family": "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)",
+   "gate": "conditional",
+   "correction": "by",
+   "q": 0.1,
+   "species": [
+    "P_M",
+    "P_H2"
+   ],
+   "terms": [
+    "P_M",
+    "P_H2"
+   ],
+   "p_values": {
+    "P_M": 0.1294352823588206,
+    "P_H2": 0.06596701649175413
+   },
+   "q_values": {
+    "P_M": 0.19415292353823088,
+    "P_H2": 0.19415292353823088
+   },
+   "certified": [],
+   "n_runs": 12,
+   "n_permutations": 2000,
+   "design": {
+    "n_runs": 12,
+    "max_abs_corr": 0.3060393488254054,
+    "pair": [
+     "P_M",
+     "P_H2"
+    ],
+    "condition_number": 1.371862888993535,
+    "correlations": {
+     "P_M~P_H2": 0.3060393488254054
+    }
+   },
+   "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+   "refused": true,
+   "messages": []
+  }
+ },
+ "report": {
+  "verdict": [
+   "12 runs; species screen at FDR 0.1 (BY).",
+   "[law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)] gate=conditional; certified: P_M; max |corr| between terms 0.31.",
+   "    P_H2: not certified; more than 192 runs of this design would be needed for 80% power at K = 0.106 (upper 95% confidence limit (largest term these data allow))",
+   "[law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2] gate=conditional; certified: P_M, P_H2; max |corr| between terms 0.31.",
+   "[law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)] gate=conditional; certified: none (refusal); max |corr| between terms 0.31.",
+   "    P_M: not certified; about 36 runs of this design give 80% power at K = 1.45e+06 (fitted constant)",
+   "    P_H2: not certified; more than 192 runs of this design would be needed for 80% power at K = 2.12e+05 (fitted constant)",
+   "Best family by cross-validated prediction of log r: law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)."
+  ],
+  "ranking": [
+   {
+    "family": "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)",
+    "cv_rmse_log": 0.036499035393477985,
+    "rmse_ratio_vs_best": 1.0,
+    "wilcoxon_p_vs_best": 1.0,
+    "separable_from_best": false,
+    "reset_p": 0.050099905383029615,
+    "signs_ok": true,
+    "certified": [
+     "P_M"
+    ]
+   },
+   {
+    "family": "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2",
+    "cv_rmse_log": 0.7420600596520492,
+    "rmse_ratio_vs_best": 20.330949890929116,
+    "wilcoxon_p_vs_best": 0.000244140625,
+    "separable_from_best": true,
+    "reset_p": 0.4169186396117905,
+    "signs_ok": true,
+    "certified": [
+     "P_M",
+     "P_H2"
+    ]
+   },
+   {
+    "family": "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)",
+    "cv_rmse_log": 1.388620182223251,
+    "rmse_ratio_vs_best": 38.045394001601025,
+    "wilcoxon_p_vs_best": 0.000244140625,
+    "separable_from_best": true,
+    "reset_p": NaN,
+    "signs_ok": true,
+    "certified": []
+   }
+  ],
+  "table": [
+   {
+    "family": "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)",
+    "species": "P_M",
+    "term": "P_M",
+    "p": 0.0004997501249375312,
+    "q": 0.0014992503748125937,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 8.73013695937302,
+    "K_ci95_low": 7.115659595196275,
+    "K_ci95_high": 10.344614323549765,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)",
+    "species": "P_H2",
+    "term": "P_H2",
+    "p": 0.5792103948025987,
+    "q": 0.868815592203898,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 6.514874504467646e-21,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 0.10605945121479583,
+    "runs_needed": NaN,
+    "planned_K": 0.10605945121479583
+   },
+   {
+    "family": "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2",
+    "species": "P_M",
+    "term": "P_M",
+    "p": 0.057971014492753624,
+    "q": 0.08695652173913043,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 5.1654665258199834,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 11.267653615546429,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2",
+    "species": "P_H2",
+    "term": "P_H2",
+    "p": 0.018490754622688656,
+    "q": 0.05547226386806597,
+    "certified": true,
+    "gate": "conditional",
+    "K_full": 2.8937843266416867,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 6.923764402997595,
+    "runs_needed": NaN,
+    "planned_K": NaN
+   },
+   {
+    "family": "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)",
+    "species": "P_M",
+    "term": "P_M",
+    "p": 0.1294352823588206,
+    "q": 0.19415292353823088,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 1452789.3940780452,
+    "K_ci95_low": 1387990.9770040598,
+    "K_ci95_high": 1517587.8111520305,
+    "runs_needed": 36.0,
+    "planned_K": 1452789.3940780452
+   },
+   {
+    "family": "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)",
+    "species": "P_H2",
+    "term": "P_H2",
+    "p": 0.06596701649175413,
+    "q": 0.19415292353823088,
+    "certified": false,
+    "gate": "conditional",
+    "K_full": 211885.84293806547,
+    "K_ci95_low": 0.0,
+    "K_ci95_high": 656173.1495506158,
+    "runs_needed": NaN,
+    "planned_K": 211885.84293806547
+   }
+  ],
+  "runs_needed": {
+   "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)": {
+    "P_H2": {
+     "n_needed": null,
+     "sizes": [
+      12,
+      18,
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192
+     ],
+     "power": [
+      0.18,
+      0.165,
+      0.2225,
+      0.28,
+      0.3025,
+      0.42,
+      0.515,
+      0.5975,
+      0.745
+     ],
+     "power_at_observed": 0.18,
+     "K_plan": 0.10605945121479583,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.036612610468854556,
+     "reps": 400,
+     "statement": "more than 192 runs of this design would be needed for 80% power at K = 0.106 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)": {
+    "P_M": {
+     "n_needed": 36,
+     "sizes": [
+      12,
+      18,
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192
+     ],
+     "power": [
+      0.395,
+      0.5575,
+      0.605,
+      0.8175,
+      0.9325,
+      0.9825,
+      0.9925,
+      1.0,
+      1.0
+     ],
+     "power_at_observed": 0.395,
+     "K_plan": 1452789.3940780452,
+     "basis": "fitted constant",
+     "sigma_log": 0.7061018472901822,
+     "reps": 400,
+     "statement": "about 36 runs of this design give 80% power at K = 1.45e+06 (fitted constant)"
+    },
+    "P_H2": {
+     "n_needed": null,
+     "sizes": [
+      12,
+      18,
+      24,
+      36,
+      48,
+      72,
+      96,
+      144,
+      192
+     ],
+     "power": [
+      0.1025,
+      0.06,
+      0.105,
+      0.14,
+      0.13,
+      0.215,
+      0.25,
+      0.2775,
+      0.33
+     ],
+     "power_at_observed": 0.1025,
+     "K_plan": 211885.84293806547,
+     "basis": "fitted constant",
+     "sigma_log": 0.7061018472901822,
+     "reps": 400,
+     "statement": "more than 192 runs of this design would be needed for 80% power at K = 2.12e+05 (fitted constant)"
+    }
+   }
+  },
+  "fits": {
+   "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)": {
+    "certified": {
+     "species": [
+      "P_M"
+     ],
+     "A": 11.90461753352986,
+     "K": {
+      "P_M": 8.730136959517672
+     },
+     "se_K": {
+      "P_M": 0.4302434352148702
+     },
+     "at_bound": {
+      "P_M": false
+     },
+     "ci95_K": {
+      "P_M": [
+       7.771494845703381,
+       9.688779073331965
+      ]
+     },
+     "rss": 0.01206434920809665,
+     "sigma_log": 0.03473377204983163,
+     "aicc": -73.82888605954787,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_M",
+      "P_H2"
+     ],
+     "A": 11.904617533374976,
+     "K": {
+      "P_M": 8.73013695937302,
+      "P_H2": 6.514874504467646e-21
+     },
+     "se_K": {
+      "P_M": 0.7136893009589556,
+      "P_H2": 0.04688420988557851
+     },
+     "at_bound": {
+      "P_M": false,
+      "P_H2": true
+     },
+     "ci95_K": {
+      "P_M": [
+       7.115659595196275,
+       10.344614323549765
+      ],
+      "P_H2": [
+       0.0,
+       0.10605945121479583
+      ]
+     },
+     "rss": 0.012064349208096705,
+     "sigma_log": 0.036612610468854556,
+     "aicc": -69.1146003452621,
+     "converged": true
+    },
+    "reset_p": 0.050099905383029615,
+    "signs_ok": true,
+    "cv_rmse_log": 0.036499035393477985
+   },
+   "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2": {
+    "certified": {
+     "species": [
+      "P_M",
+      "P_H2"
+     ],
+     "A": 114.95216924971389,
+     "K": {
+      "P_M": 5.1654665258199834,
+      "P_H2": 2.8937843266416867
+     },
+     "se_K": {
+      "P_M": 2.6975080202554387,
+      "P_H2": 1.7814766111877793
+     },
+     "at_bound": {
+      "P_M": false,
+      "P_H2": false
+     },
+     "ci95_K": {
+      "P_M": [
+       0.0,
+       11.267653615546429
+      ],
+      "P_H2": [
+       0.0,
+       6.923764402997595
+      ]
+     },
+     "rss": 0.9527824412891558,
+     "sigma_log": 0.3253685843759276,
+     "aicc": -16.685018358954494,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_M",
+      "P_H2"
+     ],
+     "A": 114.95216924971389,
+     "K": {
+      "P_M": 5.1654665258199834,
+      "P_H2": 2.8937843266416867
+     },
+     "se_K": {
+      "P_M": 2.6975080202554387,
+      "P_H2": 1.7814766111877793
+     },
+     "at_bound": {
+      "P_M": false,
+      "P_H2": false
+     },
+     "ci95_K": {
+      "P_M": [
+       0.0,
+       11.267653615546429
+      ],
+      "P_H2": [
+       0.0,
+       6.923764402997595
+      ]
+     },
+     "rss": 0.9527824412891558,
+     "sigma_log": 0.3253685843759276,
+     "aicc": -16.685018358954494,
+     "converged": true
+    },
+    "reset_p": 0.4169186396117905,
+    "signs_ok": true,
+    "cv_rmse_log": 0.7420600596520492
+   },
+   "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)": {
+    "certified": {
+     "species": [],
+     "A": 1.3872452143914977,
+     "K": {},
+     "se_K": {},
+     "at_bound": {},
+     "ci95_K": {},
+     "rss": 25.004348704979538,
+     "sigma_log": 1.5076878355759173,
+     "aicc": 14.143050631159113,
+     "converged": true
+    },
+    "full": {
+     "species": [
+      "P_M",
+      "P_H2"
+     ],
+     "A": 1849465.203737984,
+     "K": {
+      "P_M": 1452789.3940780452,
+      "P_H2": 211885.84293806547
+     },
+     "se_K": {
+      "P_M": 28644.524854246647,
+      "P_H2": 196399.8407886848
+     },
+     "at_bound": {
+      "P_M": false,
+      "P_H2": false
+     },
+     "ci95_K": {
+      "P_M": [
+       1387990.9770040598,
+       1517587.8111520305
+      ],
+      "P_H2": [
+       0.0,
+       656173.1495506158
+      ]
+     },
+     "rss": 4.48721836871947,
+     "sigma_log": 0.7061018472901822,
+     "aicc": 1.9102018302525545,
+     "converged": true
+    },
+    "reset_p": NaN,
+    "signs_ok": true,
+    "cv_rmse_log": 1.388620182223251
+   }
+  }
+ },
+ "baselines": {
+  "law 2: k P_M / (1 + K_M P_M + K_H2 P_H2)": {
+   "FDR marginal (BY)": [
+    "P_M"
+   ],
+   "FDR marginal (BH)": [
+    "P_M"
+   ],
+   "FDR conditional (BY)": [
+    "P_M"
+   ],
+   "FDR conditional (BH)": [
+    "P_M"
+   ],
+   "AIC": [
+    "P_M"
+   ],
+   "AICc": [
+    "P_M"
+   ],
+   "BIC": [
+    "P_M"
+   ],
+   "Wald t-test": [
+    "P_M"
+   ],
+   "Lasso-CV": [
+    "P_M",
+    "P_H2"
+   ],
+   "No gate (forward)": [
+    "P_M"
+   ]
+  },
+  "law 3: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)^2": {
+   "FDR marginal (BY)": [
+    "P_M",
+    "P_H2"
+   ],
+   "FDR marginal (BH)": [
+    "P_M",
+    "P_H2"
+   ],
+   "FDR conditional (BY)": [
+    "P_M",
+    "P_H2"
+   ],
+   "FDR conditional (BH)": [
+    "P_M",
+    "P_H2"
+   ],
+   "AIC": [
+    "P_M",
+    "P_H2"
+   ],
+   "AICc": [
+    "P_M",
+    "P_H2"
+   ],
+   "BIC": [
+    "P_M",
+    "P_H2"
+   ],
+   "Wald t-test": [],
+   "Lasso-CV": [
+    "P_M",
+    "P_H2"
+   ],
+   "No gate (forward)": [
+    "P_M",
+    "P_H2"
+   ]
+  },
+  "law 4: k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)": {
+   "FDR marginal (BY)": [
+    "P_M",
+    "P_H2"
+   ],
+   "FDR marginal (BH)": [
+    "P_M",
+    "P_H2"
+   ],
+   "FDR conditional (BY)": [],
+   "FDR conditional (BH)": [],
+   "AIC": [
+    "P_M",
+    "P_H2"
+   ],
+   "AICc": [
+    "P_M"
+   ],
+   "BIC": [
+    "P_M",
+    "P_H2"
+   ],
+   "Wald t-test": [
+    "P_M"
+   ],
+   "Lasso-CV": [
+    "P_M",
+    "P_H2"
+   ],
+   "No gate (forward)": [
+    "P_M",
+    "P_H2"
+   ]
+  }
+ },
+ "law1_power_law": {
+  "k": 1.1670501186996527,
+  "alpha_M": 0.2571388214375855,
+  "beta_H2": -0.08692771344547018,
+  "cv_rmse_log": 0.22611228348381845,
+  "cv_errors": [
+   0.031110007254906508,
+   0.11526696404919826,
+   0.06319106383830514,
+   0.07328322738209939,
+   0.13580798191021698,
+   -0.09808980014018909,
+   -0.14170205133494082,
+   -0.3796219486347034,
+   -0.018486020115012075,
+   0.3334172599527425,
+   0.10031919964480232,
+   -0.5254263728809764
+  ],
+  "wilcoxon_p_vs_best_HW": 0.00244140625
+ },
+ "beamfeat_estimator_path": {
+  "fdr_controlled": false,
+  "fdr_scope": null,
+  "equation": "y = 0.7632*P_M + 0.06089",
+  "warnings": [
+   "beamfeat: selection ran on the same rows the search used to choose candidates (selection_holdout disabled or too few rows); p-values are optimistically biased and fdr_controlled_ is therefore False"
+  ]
+ },
+ "verdict_law2_hydrogen_marginal_gate": {
+  "P_H2": {
+   "n_needed": 72,
+   "sizes": [
+    12,
+    18,
+    24,
+    36,
+    48,
+    72,
+    96,
+    144,
+    192
+   ],
+   "power": [
+    0.27,
+    0.355,
+    0.39,
+    0.5725,
+    0.68,
+    0.855,
+    0.95,
+    0.995,
+    1.0
+   ],
+   "power_at_observed": 0.27,
+   "K_plan": 0.10605945121479583,
+   "basis": "upper 95% confidence limit (largest term these data allow)",
+   "sigma_log": 0.036612610468854556,
+   "reps": 400,
+   "statement": "about 72 runs of this design give 80% power at K = 0.106 (upper 95% confidence limit (largest term these data allow))"
+  }
+ },
+ "verdict_law2_hydrogen_classical_gate": {
+  "P_H2": {
+   "n_needed": 192,
+   "sizes": [
+    12,
+    18,
+    24,
+    36,
+    48,
+    72,
+    96,
+    144,
+    192
+   ],
+   "power": [
+    0.235,
+    0.215,
+    0.2625,
+    0.335,
+    0.365,
+    0.5,
+    0.6025,
+    0.7,
+    0.81
+   ],
+   "power_at_observed": 0.235,
+   "K_plan": 0.10605945121479583,
+   "basis": "upper 95% confidence limit (largest term these data allow)",
+   "sigma_log": 0.036612610468854556,
+   "reps": 400,
+   "statement": "about 192 runs of this design give 80% power at K = 0.106 (upper 95% confidence limit (largest term these data allow))"
+  }
+ },
+ "verdict_law2_hydrogen_null_check": {
+  "conditional_hc3": {
+   "sizes": [
+    12,
+    18,
+    24,
+    36,
+    48,
+    72,
+    96,
+    144,
+    192
+   ],
+   "false_cert_rate": [
+    0.08,
+    0.05,
+    0.0725,
+    0.07,
+    0.0825,
+    0.06,
+    0.075,
+    0.05,
+    0.045
+   ],
+   "reps": 400
+  },
+  "conditional_classical": {
+   "sizes": [
+    12,
+    18,
+    24,
+    36,
+    48,
+    72,
+    96,
+    144,
+    192
+   ],
+   "false_cert_rate": [
+    0.1525,
+    0.1025,
+    0.11,
+    0.115,
+    0.14,
+    0.1125,
+    0.115,
+    0.0975,
+    0.0825
+   ],
+   "reps": 400
+  },
+  "marginal": {
+   "sizes": [
+    12,
+    18,
+    24,
+    36,
+    48,
+    72,
+    96,
+    144,
+    192
+   ],
+   "false_cert_rate": [
+    0.255,
+    0.34,
+    0.36,
+    0.5425,
+    0.645,
+    0.83,
+    0.9325,
+    0.99,
+    1.0
+   ],
+   "reps": 400
+  }
+ },
+ "design_leverage": {
+  "max": 0.6932161651495676,
+  "run_of_max": 8,
+  "P_M_of_max": 4.0,
+  "mean": 0.24999999999999992
+ }
+}

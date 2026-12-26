@@ -1,0 +1,5102 @@
+{
+ "experiment": "case_methanol_measured",
+ "script": "experiments/exp_case_methanol_measured.py",
+ "script_sha256": "6b62984d58db97e1c0d3ca2978b3c51f7fe833edb2929937edc4225096d86bd1",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-17T12:54:29Z",
+ "selection": {
+  "beta_main": 0.8,
+  "beta_sensitivity": [
+   0.5,
+   0.9
+  ]
+ },
+ "isotherms": {
+  "230.0": {
+   "n_runs": 31,
+   "design": {
+    "n_runs": 31,
+    "max_abs_corr": 0.9109189190449628,
+    "pair": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "condition_number": 7.959821073333886,
+    "correlations": {
+     "P_H2~P_H2O": 0.29420899361896996,
+     "P_H2~P_CO": 0.20457123978573954,
+     "P_H2~P_CO2": 0.1599572496319915,
+     "P_H2~P_MeOH": 0.14005353125437325,
+     "P_H2O~P_CO": -0.6825739258420822,
+     "P_H2O~P_CO2": 0.9109189190449628,
+     "P_H2O~P_MeOH": -0.01874430294353855,
+     "P_CO~P_CO2": -0.6908140004580006,
+     "P_CO~P_MeOH": 0.038164110004867,
+     "P_CO2~P_MeOH": 0.22891005626293254
+    }
+   },
+   "screens": {
+    "CO2 route, exponent 3 | marginal": {
+     "family": "CO2 route, exponent 3",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.5037481259370314,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.9820089955022488
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 3 | conditional": {
+     "family": "CO2 route, exponent 3",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.23788105947026486,
+      "P_H2O": 0.011494252873563218,
+      "P_CO": 0.30334832583708143,
+      "P_CO2": 0.13693153423288357,
+      "P_MeOH": 0.553223388305847
+     },
+     "q_values": {
+      "P_H2": 0.8658066799933366,
+      "P_H2O": 0.13122605363984674,
+      "P_CO": 0.8658066799933366,
+      "P_CO2": 0.7816508412460437,
+      "P_MeOH": 1.0
+     },
+     "certified": [],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | marginal": {
+     "family": "CO2 route, exponent 2",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.40929535232383807,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.6841579210394803
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | conditional": {
+     "family": "CO2 route, exponent 2",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.2723638180909545,
+      "P_H2O": 0.010494752623688156,
+      "P_CO": 0.8885557221389305,
+      "P_CO2": 0.06296851574212893,
+      "P_MeOH": 0.09545227386306847
+     },
+     "q_values": {
+      "P_H2": 0.777371730801266,
+      "P_H2O": 0.11981509245377311,
+      "P_CO": 1.0,
+      "P_CO2": 0.3594452773613193,
+      "P_MeOH": 0.3632489310900106
+     },
+     "certified": [],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | marginal": {
+     "family": "CO2 route, exponent 1",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.27936031984008,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0009995002498750624,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.3453273363318341
+     },
+     "q_values": {
+      "P_H2": 0.7884974179576878,
+      "P_H2O": 0.0028527402965184074,
+      "P_CO": 0.00380365372869121,
+      "P_CO2": 0.0028527402965184074,
+      "P_MeOH": 0.7884974179576878
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | conditional": {
+     "family": "CO2 route, exponent 1",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.5167416291854073,
+      "P_H2O": 0.011494252873563218,
+      "P_CO": 0.030484757621189407,
+      "P_CO2": 0.0009995002498750624,
+      "P_MeOH": 0.0034982508745627187
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.04374201787994891,
+      "P_CO": 0.08700857904381143,
+      "P_CO2": 0.01141096118607363,
+      "P_MeOH": 0.019969182075628852
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "n_runs": 31,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 31,
+      "max_abs_corr": 0.9109189190449628,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 7.959821073333886,
+      "correlations": {
+       "P_H2~P_H2O": 0.29420899361896996,
+       "P_H2~P_CO": 0.20457123978573954,
+       "P_H2~P_CO2": 0.1599572496319915,
+       "P_H2~P_MeOH": 0.14005353125437325,
+       "P_H2O~P_CO": -0.6825739258420822,
+       "P_H2O~P_CO2": 0.9109189190449628,
+       "P_H2O~P_MeOH": -0.01874430294353855,
+       "P_CO~P_CO2": -0.6908140004580006,
+       "P_CO~P_MeOH": 0.038164110004867,
+       "P_CO2~P_MeOH": 0.22891005626293254
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    }
+   },
+   "baselines_exponent3": {
+    "FDR marginal (BY)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR marginal (BH)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR conditional (BY)": [],
+    "FDR conditional (BH)": [
+     "P_H2O"
+    ],
+    "AIC": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "AICc": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "BIC": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "Wald t-test": [],
+    "Lasso-CV": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "No gate (forward)": [
+     "P_H2",
+     "P_H2O",
+     "P_CO",
+     "P_CO2",
+     "P_MeOH"
+    ]
+   },
+   "verdict_exponent3": {
+    "P_H2": {
+     "n_needed": null,
+     "sizes": [
+      31,
+      62,
+      124,
+      248,
+      496
+     ],
+     "power": [
+      0.0,
+      0.01,
+      0.01,
+      0.04,
+      0.02
+     ],
+     "power_at_observed": 0.0,
+     "K_plan": 0.020081390006617128,
+     "basis": "fitted constant",
+     "sigma_log": 0.6536979349033695,
+     "reps": 100,
+     "statement": "more than 496 runs of this design would be needed for 80% power at K = 0.0201 (fitted constant)"
+    },
+    "P_H2O": {
+     "n_needed": 248,
+     "sizes": [
+      31,
+      62,
+      124,
+      248,
+      496
+     ],
+     "power": [
+      0.23,
+      0.36,
+      0.7,
+      0.99,
+      1.0
+     ],
+     "power_at_observed": 0.23,
+     "K_plan": 3.4739502331717533,
+     "basis": "fitted constant",
+     "sigma_log": 0.6536979349033695,
+     "reps": 100,
+     "statement": "about 248 runs of this design give 80% power at K = 3.47 (fitted constant)"
+    },
+    "P_CO": {
+     "n_needed": null,
+     "sizes": [
+      31,
+      62,
+      124,
+      248,
+      496
+     ],
+     "power": [
+      0.04,
+      0.06,
+      0.18,
+      0.3,
+      0.7
+     ],
+     "power_at_observed": 0.04,
+     "K_plan": 0.06997594649013363,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.6536979349033695,
+     "reps": 100,
+     "statement": "more than 496 runs of this design would be needed for 80% power at K = 0.07 (upper 95% confidence limit (largest term these data allow))"
+    },
+    "P_CO2": {
+     "n_needed": 248,
+     "sizes": [
+      31,
+      62,
+      124,
+      248,
+      496
+     ],
+     "power": [
+      0.17,
+      0.35,
+      0.65,
+      0.87,
+      1.0
+     ],
+     "power_at_observed": 0.17,
+     "K_plan": 1.0249812178447844,
+     "basis": "fitted constant",
+     "sigma_log": 0.6536979349033695,
+     "reps": 100,
+     "statement": "about 248 runs of this design give 80% power at K = 1.02 (fitted constant)"
+    },
+    "P_MeOH": {
+     "n_needed": 248,
+     "sizes": [
+      31,
+      62,
+      124,
+      248,
+      496
+     ],
+     "power": [
+      0.19,
+      0.29,
+      0.55,
+      0.93,
+      1.0
+     ],
+     "power_at_observed": 0.19,
+     "K_plan": 0.28979452385250515,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.6536979349033695,
+     "reps": 100,
+     "statement": "about 248 runs of this design give 80% power at K = 0.29 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "report": {
+    "verdict": [
+     "31 runs; species screen at FDR 0.1 (BY).",
+     "[CO2 route, exponent 3] gate=conditional; certified: none (refusal); max |corr| between terms 0.91.",
+     "[CO2 route, exponent 2] gate=conditional; certified: none (refusal); max |corr| between terms 0.91.",
+     "[CO2 route, exponent 1] gate=conditional; certified: P_H2O, P_CO, P_CO2, P_MeOH; max |corr| between terms 0.91.",
+     "Best family by cross-validated prediction of log r: CO2 route, exponent 1."
+    ],
+    "ranking": [
+     {
+      "family": "CO2 route, exponent 1",
+      "cv_rmse_log": 1.4258054239215217,
+      "rmse_ratio_vs_best": 1.0,
+      "wilcoxon_p_vs_best": 1.0,
+      "separable_from_best": false,
+      "reset_p": 5.118943437185382e-05,
+      "signs_ok": false,
+      "certified": [
+       "P_H2O",
+       "P_CO",
+       "P_CO2",
+       "P_MeOH"
+      ]
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "cv_rmse_log": 2.1429872825192713,
+      "rmse_ratio_vs_best": 1.5030012136054438,
+      "wilcoxon_p_vs_best": 0.013593300927248224,
+      "separable_from_best": true,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "cv_rmse_log": 2.343294413571828,
+      "rmse_ratio_vs_best": 1.643488216734969,
+      "wilcoxon_p_vs_best": 0.0029315386554599828,
+      "separable_from_best": true,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     }
+    ],
+    "table": [
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.23788105947026486,
+      "q": 0.8658066799933366,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.020081390006617128,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.2560460324020986,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.011494252873563218,
+      "q": 0.13122605363984674,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 3.4739502331717533,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 7.426880391866117,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.30334832583708143,
+      "q": 0.8658066799933366,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.5031071791745665e-17,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.06997594649013363,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.13693153423288357,
+      "q": 0.7816508412460437,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.0249812178447844,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 2.747632439260289,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.553223388305847,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.2560640007401447e-33,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.28979452385250515,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.2723638180909545,
+      "q": 0.777371730801266,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.09767106966859182,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.7747298955267911,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.010494752623688156,
+      "q": 0.11981509245377311,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 20.843393446232046,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 64.28203075847904,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.8885557221389305,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 6.393477703951562e-16,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.14523525696609013,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.06296851574212893,
+      "q": 0.3594452773613193,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 2.2562844745914985,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 10.035182906364021,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.09545227386306847,
+      "q": 0.3632489310900106,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.1042870356491514e-26,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 1.1276064179717342,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.5167416291854073,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.5883310700196129,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 36.68785610577533,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.011494252873563218,
+      "q": 0.04374201787994891,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 1256.5054871743932,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 56955.558875185496,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.030484757621189407,
+      "q": 0.08700857904381143,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 0.0968238684279475,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 5.645946120955213,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.0009995002498750624,
+      "q": 0.01141096118607363,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 1.6372212278606412e-31,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 224.5244778216848,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.0034982508745627187,
+      "q": 0.019969182075628852,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 5.003583068262647e-38,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 55.4918418744188,
+      "runs_needed": null,
+      "planned_K": null
+     }
+    ],
+    "fits": {
+     "CO2 route, exponent 3": {
+      "certified": {
+       "species": [],
+       "A": 5.725502001422337e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 212.1487667125658,
+       "sigma_log": 2.6592528193245424,
+       "aicc": 64.05088859841442,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0014427989928818743,
+       "K": {
+        "P_H2": 0.020081390006617128,
+        "P_H2O": 3.4739502331717533,
+        "P_CO": 1.5031071791745665e-17,
+        "P_CO2": 1.0249812178447844,
+        "P_MeOH": 1.2560640007401447e-33
+       },
+       "se_K": {
+        "P_H2": 0.11457160735351703,
+        "P_H2O": 1.9193280715283931,
+        "P_CO": 0.033976516922485454,
+        "P_CO2": 0.836425819323739,
+        "P_MeOH": 0.14070847251928978
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.2560460324020986
+        ],
+        "P_H2O": [
+         0.0,
+         7.426880391866117
+        ],
+        "P_CO": [
+         0.0,
+         0.06997594649013363
+        ],
+        "P_CO2": [
+         0.0,
+         2.747632439260289
+        ],
+        "P_MeOH": [
+         0.0,
+         0.28979452385250515
+        ]
+       },
+       "rss": 10.683024752423247,
+       "sigma_log": 0.6536979349033695,
+       "aicc": -14.155701813109822,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.343294413571828,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 2": {
+      "certified": {
+       "species": [],
+       "A": 5.725502001422337e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 212.1487667125658,
+       "sigma_log": 2.6592528193245424,
+       "aicc": 64.05088859841442,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0026270285609239024,
+       "K": {
+        "P_H2": 0.09767106966859182,
+        "P_H2O": 20.843393446232046,
+        "P_CO": 6.393477703951562e-16,
+        "P_CO2": 2.2562844745914985,
+        "P_MeOH": 1.1042870356491514e-26
+       },
+       "se_K": {
+        "P_H2": 0.3287429725231762,
+        "P_H2O": 21.09144169900388,
+        "P_CO": 0.07051834828337228,
+        "P_CO2": 3.777010350873641,
+        "P_MeOH": 0.5475043992084012
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.7747298955267911
+        ],
+        "P_H2O": [
+         0.0,
+         64.28203075847904
+        ],
+        "P_CO": [
+         0.0,
+         0.14523525696609013
+        ],
+        "P_CO2": [
+         0.0,
+         10.035182906364021
+        ],
+        "P_MeOH": [
+         0.0,
+         1.1276064179717342
+        ]
+       },
+       "rss": 9.225463749224176,
+       "sigma_log": 0.6074689703754151,
+       "aicc": -18.703046874616753,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.1429872825192713,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 1": {
+      "certified": {
+       "species": [
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0016275878035702188,
+       "K": {
+        "P_H2O": 367.465959390009,
+        "P_CO": 0.06348491416903906,
+        "P_CO2": 1.0762275539079368e-14,
+        "P_MeOH": 4.006960343274342e-15
+       },
+       "se_K": {
+        "P_H2O": 389.79854218721914,
+        "P_CO": 0.2849634666758005,
+        "P_CO2": 19.188790903272924,
+        "P_MeOH": 2.926942155849577
+       },
+       "at_bound": {
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": true,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2O": [
+         0.0,
+         1168.708337995914
+        ],
+        "P_CO": [
+         0.0,
+         0.6492357088588745
+        ],
+        "P_CO2": [
+         0.0,
+         39.443124593640086
+        ],
+        "P_MeOH": [
+         0.0,
+         6.0164157665536475
+        ]
+       },
+       "rss": 15.529538531852358,
+       "sigma_log": 0.7728453555096149,
+       "aicc": -5.928541754164904,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0055693565804079154,
+       "K": {
+        "P_H2": 0.5883310700196129,
+        "P_H2O": 1256.5054871743932,
+        "P_CO": 0.0968238684279475,
+        "P_CO2": 1.6372212278606412e-31,
+        "P_MeOH": 5.003583068262647e-38
+       },
+       "se_K": {
+        "P_H2": 17.52796760589697,
+        "P_H2O": 27044.433479310082,
+        "P_CO": 2.6943522106487947,
+        "P_CO2": 109.01688512775297,
+        "P_MeOH": 26.94382282877611
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": true,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         36.68785610577533
+        ],
+        "P_H2O": [
+         0.0,
+         56955.558875185496
+        ],
+        "P_CO": [
+         0.0,
+         5.645946120955213
+        ],
+        "P_CO2": [
+         0.0,
+         224.5244778216848
+        ],
+        "P_MeOH": [
+         0.0,
+         55.4918418744188
+        ]
+       },
+       "rss": 15.457747597115443,
+       "sigma_log": 0.7863268429124226,
+       "aicc": -2.702617573902163,
+       "converged": true
+      },
+      "reset_p": 5.118943437185382e-05,
+      "signs_ok": false,
+      "cv_rmse_log": 1.4258054239215217,
+      "gate": "conditional"
+     }
+    }
+   },
+   "residual_vs_time_on_stream": {
+    "spearman_rho": -0.026612903225806457,
+    "p": 0.8869929691814593
+   },
+   "feed_co_fraction_vs_time_on_stream": {
+    "spearman_rho": 0.6175954780119225,
+    "p": 0.00021431207754459412
+   },
+   "sensitivity_beta_0.5": {
+    "n_runs": 22,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [],
+    "q_values_conditional_exp3": {
+     "P_H2": 1.0,
+     "P_H2O": 0.5220514742628686,
+     "P_CO": 1.0,
+     "P_CO2": 0.5220514742628686,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "sensitivity_beta_0.9": {
+    "n_runs": 33,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [
+     "P_H2O"
+    ],
+    "q_values_conditional_exp3": {
+     "P_H2": 0.9727844411127768,
+     "P_H2O": 0.09128768948858904,
+     "P_CO": 0.9014659336998166,
+     "P_CO2": 0.7188905547226386,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "sensitivity_beta_100k": {
+    "0.5": {
+     "n_runs": 22,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 0.4961062889371106,
+      "P_CO": 1.0,
+      "P_CO2": 0.49490755092449074,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.8": {
+     "n_runs": 31,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 0.9164066692666406,
+      "P_H2O": 0.10434728986043472,
+      "P_CO": 0.9225716076172572,
+      "P_CO2": 0.7761543217901155,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.9": {
+     "n_runs": 33,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 0.9333317083495831,
+      "P_H2O": 0.1268378982876838,
+      "P_CO": 0.9005376612900537,
+      "P_CO2": 0.7213548697846355,
+      "P_MeOH": 1.0
+     }
+    }
+   }
+  },
+  "240.0": {
+   "n_runs": 29,
+   "design": {
+    "n_runs": 29,
+    "max_abs_corr": 0.9313061726109861,
+    "pair": [
+     "P_CO2",
+     "P_H2O"
+    ],
+    "condition_number": 8.561685266918017,
+    "correlations": {
+     "P_H2~P_H2O": 0.22126568389128418,
+     "P_H2~P_CO": 0.27292305711921977,
+     "P_H2~P_CO2": 0.11676249686709048,
+     "P_H2~P_MeOH": 0.26191451949848704,
+     "P_H2O~P_CO": -0.6863471080460641,
+     "P_H2O~P_CO2": 0.931306172610986,
+     "P_H2O~P_MeOH": 0.061421766709780674,
+     "P_CO~P_CO2": -0.7214301498329684,
+     "P_CO~P_MeOH": -0.18315543413976088,
+     "P_CO2~P_MeOH": 0.23275700561204518
+    }
+   },
+   "screens": {
+    "CO2 route, exponent 3 | marginal": {
+     "family": "CO2 route, exponent 3",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.670664667666167,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.5442278860569715
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 3 | conditional": {
+     "family": "CO2 route, exponent 3",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.46676661669165415,
+      "P_H2O": 0.02348825587206397,
+      "P_CO": 0.11644177911044477,
+      "P_CO2": 0.03548225887056472,
+      "P_MeOH": 0.543728135932034
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.20254456105280694,
+      "P_CO": 0.4431256593925259,
+      "P_CO2": 0.20254456105280694,
+      "P_MeOH": 1.0
+     },
+     "certified": [],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | marginal": {
+     "family": "CO2 route, exponent 2",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.591704147926037,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.7296351824087957
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | conditional": {
+     "family": "CO2 route, exponent 2",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.8500749625187406,
+      "P_H2O": 0.022488755622188907,
+      "P_CO": 0.16591704147926037,
+      "P_CO2": 0.004997501249375313,
+      "P_MeOH": 0.01249375312343828
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.08558220889555224,
+      "P_CO": 0.47355488922205563,
+      "P_CO2": 0.057054805930368144,
+      "P_MeOH": 0.07131850741296018
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | marginal": {
+     "family": "CO2 route, exponent 1",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.44227886056971516,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.9880059970014993
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | conditional": {
+     "family": "CO2 route, exponent 1",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.001999000499750125,
+      "P_H2O": 0.0399800099950025,
+      "P_CO": 0.0024987506246876563,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.0009995002498750624
+     },
+     "q_values": {
+      "P_H2": 0.007131850741296018,
+      "P_H2O": 0.09128768948858904,
+      "P_CO": 0.007131850741296018,
+      "P_CO2": 0.005705480593036815,
+      "P_MeOH": 0.005705480593036815
+     },
+     "certified": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "n_runs": 29,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 29,
+      "max_abs_corr": 0.9313061726109861,
+      "pair": [
+       "P_CO2",
+       "P_H2O"
+      ],
+      "condition_number": 8.561685266918017,
+      "correlations": {
+       "P_H2~P_H2O": 0.22126568389128418,
+       "P_H2~P_CO": 0.27292305711921977,
+       "P_H2~P_CO2": 0.11676249686709048,
+       "P_H2~P_MeOH": 0.26191451949848704,
+       "P_H2O~P_CO": -0.6863471080460641,
+       "P_H2O~P_CO2": 0.931306172610986,
+       "P_H2O~P_MeOH": 0.061421766709780674,
+       "P_CO~P_CO2": -0.7214301498329684,
+       "P_CO~P_MeOH": -0.18315543413976088,
+       "P_CO2~P_MeOH": 0.23275700561204518
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    }
+   },
+   "baselines_exponent3": {
+    "FDR marginal (BY)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR marginal (BH)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR conditional (BY)": [],
+    "FDR conditional (BH)": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "AIC": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "AICc": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "BIC": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "Wald t-test": [
+     "P_H2O"
+    ],
+    "Lasso-CV": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "No gate (forward)": [
+     "P_H2",
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "verdict_exponent3": {
+    "P_H2": {
+     "n_needed": null,
+     "sizes": [
+      29,
+      58,
+      116,
+      232,
+      464
+     ],
+     "power": [
+      0.01,
+      0.03,
+      0.02,
+      0.07,
+      0.11
+     ],
+     "power_at_observed": 0.01,
+     "K_plan": 0.025330711436487786,
+     "basis": "fitted constant",
+     "sigma_log": 0.404283158852428,
+     "reps": 100,
+     "statement": "more than 464 runs of this design would be needed for 80% power at K = 0.0253 (fitted constant)"
+    },
+    "P_H2O": {
+     "n_needed": 232,
+     "sizes": [
+      29,
+      58,
+      116,
+      232,
+      464
+     ],
+     "power": [
+      0.21,
+      0.39,
+      0.78,
+      1.0,
+      1.0
+     ],
+     "power_at_observed": 0.21,
+     "K_plan": 1.7786988145775604,
+     "basis": "fitted constant",
+     "sigma_log": 0.404283158852428,
+     "reps": 100,
+     "statement": "about 232 runs of this design give 80% power at K = 1.78 (fitted constant)"
+    },
+    "P_CO": {
+     "n_needed": null,
+     "sizes": [
+      29,
+      58,
+      116,
+      232,
+      464
+     ],
+     "power": [
+      0.01,
+      0.07,
+      0.14,
+      0.26,
+      0.37
+     ],
+     "power_at_observed": 0.01,
+     "K_plan": 0.021247782330589656,
+     "basis": "fitted constant",
+     "sigma_log": 0.404283158852428,
+     "reps": 100,
+     "statement": "more than 464 runs of this design would be needed for 80% power at K = 0.0212 (fitted constant)"
+    },
+    "P_CO2": {
+     "n_needed": 58,
+     "sizes": [
+      29,
+      58,
+      116,
+      232,
+      464
+     ],
+     "power": [
+      0.42,
+      0.85,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "power_at_observed": 0.42,
+     "K_plan": 1.3714021730907264,
+     "basis": "fitted constant",
+     "sigma_log": 0.404283158852428,
+     "reps": 100,
+     "statement": "about 58 runs of this design give 80% power at K = 1.37 (fitted constant)"
+    },
+    "P_MeOH": {
+     "n_needed": 232,
+     "sizes": [
+      29,
+      58,
+      116,
+      232,
+      464
+     ],
+     "power": [
+      0.1,
+      0.4,
+      0.78,
+      0.97,
+      1.0
+     ],
+     "power_at_observed": 0.1,
+     "K_plan": 0.30399194527160445,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.404283158852428,
+     "reps": 100,
+     "statement": "about 232 runs of this design give 80% power at K = 0.304 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "report": {
+    "verdict": [
+     "29 runs; species screen at FDR 0.1 (BY).",
+     "[CO2 route, exponent 3] gate=conditional; certified: none (refusal); max |corr| between terms 0.93.",
+     "[CO2 route, exponent 2] gate=conditional; certified: P_H2O, P_CO2, P_MeOH; max |corr| between terms 0.93.",
+     "[CO2 route, exponent 1] gate=conditional; certified: P_H2, P_H2O, P_CO, P_CO2, P_MeOH; max |corr| between terms 0.93.",
+     "Best family by cross-validated prediction of log r: CO2 route, exponent 1."
+    ],
+    "ranking": [
+     {
+      "family": "CO2 route, exponent 1",
+      "cv_rmse_log": 0.47152343935792146,
+      "rmse_ratio_vs_best": 1.0,
+      "wilcoxon_p_vs_best": 1.0,
+      "separable_from_best": false,
+      "reset_p": 0.03782667858335782,
+      "signs_ok": false,
+      "certified": [
+       "P_H2",
+       "P_H2O",
+       "P_CO",
+       "P_CO2",
+       "P_MeOH"
+      ]
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "cv_rmse_log": 1.7200420630328257,
+      "rmse_ratio_vs_best": 3.6478400000115063,
+      "wilcoxon_p_vs_best": 0.0003679562360048294,
+      "separable_from_best": true,
+      "reset_p": 5.958887453835792e-09,
+      "signs_ok": false,
+      "certified": [
+       "P_H2O",
+       "P_CO2",
+       "P_MeOH"
+      ]
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "cv_rmse_log": 2.4732749390981184,
+      "rmse_ratio_vs_best": 5.245285244920175,
+      "wilcoxon_p_vs_best": 5.587935447692871e-09,
+      "separable_from_best": true,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     }
+    ],
+    "table": [
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.46676661669165415,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.025330711436487786,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.20205937110399533,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.02348825587206397,
+      "q": 0.20254456105280694,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.7786988145775604,
+      "K_ci95_low": 0.1243818929446594,
+      "K_ci95_high": 3.4330157362104616,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.11644177911044477,
+      "q": 0.4431256593925259,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.021247782330589656,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.0674035021205024,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.03548225887056472,
+      "q": 0.20254456105280694,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.3714021730907264,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 2.9001217164991058,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.543728135932034,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 3.3175553780851256e-19,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.30399194527160445,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.8500749625187406,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.08425069419209301,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.5268259582367252,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.022488755622188907,
+      "q": 0.08558220889555224,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 12.32246195773261,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 27.89159588407717,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.16591704147926037,
+      "q": 0.47355488922205563,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.06743836995600475,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.213034577063435,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.004997501249375313,
+      "q": 0.057054805930368144,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 3.8281214286695153,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 11.382842719952354,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.01249375312343828,
+      "q": 0.07131850741296018,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 2.3708638090171686e-19,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.989894876503227,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.001999000499750125,
+      "q": 0.007131850741296018,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 45.2244593492434,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 105.7264001415831,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.0399800099950025,
+      "q": 0.09128768948858904,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 87000.75405185933,
+      "K_ci95_low": 87000.63603115077,
+      "K_ci95_high": 87000.87207256789,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.0024987506246876563,
+      "q": 0.007131850741296018,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 42.9177112659261,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 102.60026960006834,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.0004997501249375312,
+      "q": 0.005705480593036815,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 5.763357443792879e-34,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 4532.190903108091,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.0009995002498750624,
+      "q": 0.005705480593036815,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 2.0566223484534257e-32,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 603.0203743391257,
+      "runs_needed": null,
+      "planned_K": null
+     }
+    ],
+    "fits": {
+     "CO2 route, exponent 3": {
+      "certified": {
+       "species": [],
+       "A": 8.872925090028684e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 168.0851324319055,
+       "sigma_log": 2.4501102922106637,
+       "aicc": 55.41960655180114,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0014074042752776359,
+       "K": {
+        "P_H2": 0.025330711436487786,
+        "P_H2O": 1.7786988145775604,
+        "P_CO": 0.021247782330589656,
+        "P_CO2": 1.3714021730907264,
+        "P_MeOH": 3.3175553780851256e-19
+       },
+       "se_K": {
+        "P_H2": 0.08543156623763734,
+        "P_H2O": 0.7997055256030434,
+        "P_CO": 0.022311918394539425,
+        "P_CO2": 0.738991090506614,
+        "P_MeOH": 0.14695130974817272
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.20205937110399533
+        ],
+        "P_H2O": [
+         0.1243818929446594,
+         3.4330157362104616
+        ],
+        "P_CO": [
+         0.0,
+         0.0674035021205024
+        ],
+        "P_CO2": [
+         0.0,
+         2.9001217164991058
+        ],
+        "P_MeOH": [
+         0.0,
+         0.30399194527160445
+        ]
+       },
+       "rss": 3.7592320682290437,
+       "sigma_log": 0.404283158852428,
+       "aicc": -39.91601945456109,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.4732749390981184,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 2": {
+      "certified": {
+       "species": [
+        "P_H2O",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0007840566330528332,
+       "K": {
+        "P_H2O": 7.674525325283711,
+        "P_CO2": 1.696392046824674,
+        "P_MeOH": 0.15215000292349223
+       },
+       "se_K": {
+        "P_H2O": 1.7141772572656413,
+        "P_CO2": 0.3894537266447415,
+        "P_MeOH": 0.15462095195757466
+       },
+       "at_bound": {
+        "P_H2O": false,
+        "P_CO2": false,
+        "P_MeOH": false
+       },
+       "ci95_K": {
+        "P_H2O": [
+         4.144111177692215,
+         11.204939472875207
+        ],
+        "P_CO2": [
+         0.8942970822863849,
+         2.498487011362963
+        ],
+        "P_MeOH": [
+         0.0,
+         0.47059781454353267
+        ]
+       },
+       "rss": 2.5091523408478067,
+       "sigma_log": 0.31680608206584715,
+       "aicc": -58.36447890184285,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.002538369298581473,
+       "K": {
+        "P_H2": 0.08425069419209301,
+        "P_H2O": 12.32246195773261,
+        "P_CO": 0.06743836995600475,
+        "P_CO2": 3.8281214286695153,
+        "P_MeOH": 2.3708638090171686e-19
+       },
+       "se_K": {
+        "P_H2": 0.21394321700002328,
+        "P_H2O": 7.526201459308056,
+        "P_CO": 0.07038197446214253,
+        "P_CO2": 3.6519921195429133,
+        "P_MeOH": 0.4785204044968581
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.5268259582367252
+        ],
+        "P_H2O": [
+         0.0,
+         27.89159588407717
+        ],
+        "P_CO": [
+         0.0,
+         0.213034577063435
+        ],
+        "P_CO2": [
+         0.0,
+         11.382842719952354
+        ],
+        "P_MeOH": [
+         0.0,
+         0.989894876503227
+        ]
+       },
+       "rss": 1.8877382124816358,
+       "sigma_log": 0.2864883495985889,
+       "aicc": -59.892243151757235,
+       "converged": true
+      },
+      "reset_p": 5.958887453835792e-09,
+      "signs_ok": false,
+      "cv_rmse_log": 1.7200420630328257,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 1": {
+      "certified": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.36615017857300985,
+       "K": {
+        "P_H2": 45.2244593492434,
+        "P_H2O": 87000.75405185933,
+        "P_CO": 42.9177112659261,
+        "P_CO2": 5.763357443792879e-34,
+        "P_MeOH": 2.0566223484534257e-32
+       },
+       "se_K": {
+        "P_H2": 29.24695729617807,
+        "P_H2O": 0.05705183301782157,
+        "P_CO": 28.85086349405706,
+        "P_CO2": 2190.884987578976,
+        "P_MeOH": 291.50322958325216
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": true,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         105.7264001415831
+        ],
+        "P_H2O": [
+         87000.63603115077,
+         87000.87207256789
+        ],
+        "P_CO": [
+         0.0,
+         102.60026960006834
+        ],
+        "P_CO2": [
+         0.0,
+         4532.190903108091
+        ],
+        "P_MeOH": [
+         0.0,
+         603.0203743391257
+        ]
+       },
+       "rss": 2.5589095186271957,
+       "sigma_log": 0.33355199833382315,
+       "aicc": -51.07039098109302,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.36615017857300985,
+       "K": {
+        "P_H2": 45.2244593492434,
+        "P_H2O": 87000.75405185933,
+        "P_CO": 42.9177112659261,
+        "P_CO2": 5.763357443792879e-34,
+        "P_MeOH": 2.0566223484534257e-32
+       },
+       "se_K": {
+        "P_H2": 29.24695729617807,
+        "P_H2O": 0.05705183301782157,
+        "P_CO": 28.85086349405706,
+        "P_CO2": 2190.884987578976,
+        "P_MeOH": 291.50322958325216
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": true,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         105.7264001415831
+        ],
+        "P_H2O": [
+         87000.63603115077,
+         87000.87207256789
+        ],
+        "P_CO": [
+         0.0,
+         102.60026960006834
+        ],
+        "P_CO2": [
+         0.0,
+         4532.190903108091
+        ],
+        "P_MeOH": [
+         0.0,
+         603.0203743391257
+        ]
+       },
+       "rss": 2.5589095186271957,
+       "sigma_log": 0.33355199833382315,
+       "aicc": -51.07039098109302,
+       "converged": true
+      },
+      "reset_p": 0.03782667858335782,
+      "signs_ok": false,
+      "cv_rmse_log": 0.47152343935792146,
+      "gate": "conditional"
+     }
+    }
+   },
+   "residual_vs_time_on_stream": {
+    "spearman_rho": 0.8034482758620688,
+    "p": 1.544282905016378e-07
+   },
+   "feed_co_fraction_vs_time_on_stream": {
+    "spearman_rho": 0.48101131293774535,
+    "p": 0.008253885154202832
+   },
+   "sensitivity_beta_0.5": {
+    "n_runs": 24,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [],
+    "q_values_conditional_exp3": {
+     "P_H2": 0.26530484757621187,
+     "P_H2O": 0.15975345660503082,
+     "P_CO": 0.5545727136431784,
+     "P_CO2": 0.18257537897717807,
+     "P_MeOH": 0.2529429729579654
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2",
+     "P_MeOH"
+    ]
+   },
+   "sensitivity_beta_0.9": {
+    "n_runs": 31,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [],
+    "q_values_conditional_exp3": {
+     "P_H2": 1.0,
+     "P_H2O": 0.490671331001166,
+     "P_CO": 0.5420206563384974,
+     "P_CO2": 0.5191987339663501,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "sensitivity_beta_100k": {
+    "0.5": {
+     "n_runs": 24,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 0.28110406395936044,
+      "P_H2O": 0.15994590054099456,
+      "P_CO": 0.5621967113662196,
+      "P_CO2": 0.15994590054099456,
+      "P_MeOH": 0.28110406395936044
+     }
+    },
+    "0.8": {
+     "n_runs": 29,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 0.21074955917107493,
+      "P_CO": 0.490569260974057,
+      "P_CO2": 0.21074955917107493,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.9": {
+     "n_runs": 31,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 0.47738314283523825,
+      "P_CO": 0.4986369580748636,
+      "P_CO2": 0.47738314283523825,
+      "P_MeOH": 1.0
+     }
+    }
+   }
+  },
+  "250.0": {
+   "n_runs": 26,
+   "design": {
+    "n_runs": 26,
+    "max_abs_corr": 0.9341119180921473,
+    "pair": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "condition_number": 9.317917377261635,
+    "correlations": {
+     "P_H2~P_H2O": 0.3195237628065303,
+     "P_H2~P_CO": 0.11178933515929157,
+     "P_H2~P_CO2": 0.22039221335539627,
+     "P_H2~P_MeOH": 0.38155267078207655,
+     "P_H2O~P_CO": -0.6941149656981301,
+     "P_H2O~P_CO2": 0.9341119180921473,
+     "P_H2O~P_MeOH": -0.04186623301848674,
+     "P_CO~P_CO2": -0.7177299303992,
+     "P_CO~P_MeOH": -0.01643074775060891,
+     "P_CO2~P_MeOH": 0.12946197871563542
+    }
+   },
+   "screens": {
+    "CO2 route, exponent 3 | marginal": {
+     "family": "CO2 route, exponent 3",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.4427786106946527,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.9685157421289355
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 3 | conditional": {
+     "family": "CO2 route, exponent 3",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.5952023988005997,
+      "P_H2O": 0.046476761619190406,
+      "P_CO": 0.054972513743128434,
+      "P_CO2": 0.0029985007496251873,
+      "P_MeOH": 0.46526736631684157
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.2092009550780165,
+      "P_CO": 0.2092009550780165,
+      "P_CO2": 0.03423288355822089,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_CO2"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | marginal": {
+     "family": "CO2 route, exponent 2",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.3773113443278361,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.894552723638181
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | conditional": {
+     "family": "CO2 route, exponent 2",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.7851074462768616,
+      "P_H2O": 0.12243878060969515,
+      "P_CO": 0.1184407796101949,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.009495252373813094
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 0.3494606863235049,
+      "P_CO": 0.3494606863235049,
+      "P_CO2": 0.005705480593036815,
+      "P_MeOH": 0.054202065633849744
+     },
+     "certified": [
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | marginal": {
+     "family": "CO2 route, exponent 1",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.27136431784107945,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.001999000499750125,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.7256371814092953
+     },
+     "q_values": {
+      "P_H2": 0.7745189905047476,
+      "P_H2O": 0.0028527402965184074,
+      "P_CO": 0.00760730745738242,
+      "P_CO2": 0.0028527402965184074,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | conditional": {
+     "family": "CO2 route, exponent 1",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.05847076461769116,
+      "P_H2O": 0.6696651674162919,
+      "P_CO": 0.8370814592703648,
+      "P_CO2": 0.0014992503748125937,
+      "P_MeOH": 0.0009995002498750624
+     },
+     "q_values": {
+      "P_H2": 0.22251374312843578,
+      "P_H2O": 1.0,
+      "P_CO": 1.0,
+      "P_CO2": 0.008558220889555223,
+      "P_MeOH": 0.008558220889555223
+     },
+     "certified": [
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "n_runs": 26,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 26,
+      "max_abs_corr": 0.9341119180921473,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 9.317917377261635,
+      "correlations": {
+       "P_H2~P_H2O": 0.3195237628065303,
+       "P_H2~P_CO": 0.11178933515929157,
+       "P_H2~P_CO2": 0.22039221335539627,
+       "P_H2~P_MeOH": 0.38155267078207655,
+       "P_H2O~P_CO": -0.6941149656981301,
+       "P_H2O~P_CO2": 0.9341119180921473,
+       "P_H2O~P_MeOH": -0.04186623301848674,
+       "P_CO~P_CO2": -0.7177299303992,
+       "P_CO~P_MeOH": -0.01643074775060891,
+       "P_CO2~P_MeOH": 0.12946197871563542
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": false,
+     "messages": []
+    }
+   },
+   "baselines_exponent3": {
+    "FDR marginal (BY)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR marginal (BH)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR conditional (BY)": [
+     "P_CO2"
+    ],
+    "FDR conditional (BH)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "AIC": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "AICc": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "BIC": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "Wald t-test": [],
+    "Lasso-CV": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "No gate (forward)": [
+     "P_H2",
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "verdict_exponent3": {
+    "P_H2": {
+     "n_needed": 416,
+     "sizes": [
+      26,
+      52,
+      104,
+      208,
+      416
+     ],
+     "power": [
+      0.02,
+      0.09,
+      0.27,
+      0.43,
+      0.84
+     ],
+     "power_at_observed": 0.02,
+     "K_plan": 0.1931498440942496,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.4764702448469904,
+     "reps": 100,
+     "statement": "about 416 runs of this design give 80% power at K = 0.193 (upper 95% confidence limit (largest term these data allow))"
+    },
+    "P_H2O": {
+     "n_needed": 208,
+     "sizes": [
+      26,
+      52,
+      104,
+      208,
+      416
+     ],
+     "power": [
+      0.1,
+      0.23,
+      0.46,
+      0.82,
+      0.99
+     ],
+     "power_at_observed": 0.1,
+     "K_plan": 0.9405210829776803,
+     "basis": "fitted constant",
+     "sigma_log": 0.4764702448469904,
+     "reps": 100,
+     "statement": "about 208 runs of this design give 80% power at K = 0.941 (fitted constant)"
+    },
+    "P_CO": {
+     "n_needed": 416,
+     "sizes": [
+      26,
+      52,
+      104,
+      208,
+      416
+     ],
+     "power": [
+      0.08,
+      0.22,
+      0.45,
+      0.77,
+      1.0
+     ],
+     "power_at_observed": 0.08,
+     "K_plan": 0.04603179962119172,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.4764702448469904,
+     "reps": 100,
+     "statement": "about 416 runs of this design give 80% power at K = 0.046 (upper 95% confidence limit (largest term these data allow))"
+    },
+    "P_MeOH": {
+     "n_needed": 208,
+     "sizes": [
+      26,
+      52,
+      104,
+      208,
+      416
+     ],
+     "power": [
+      0.15,
+      0.35,
+      0.69,
+      1.0,
+      1.0
+     ],
+     "power_at_observed": 0.15,
+     "K_plan": 0.27099526644590316,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.4764702448469904,
+     "reps": 100,
+     "statement": "about 208 runs of this design give 80% power at K = 0.271 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "report": {
+    "verdict": [
+     "26 runs; species screen at FDR 0.1 (BY).",
+     "[CO2 route, exponent 3] gate=conditional; certified: P_CO2; max |corr| between terms 0.93.",
+     "[CO2 route, exponent 2] gate=conditional; certified: P_CO2, P_MeOH; max |corr| between terms 0.93.",
+     "[CO2 route, exponent 1] gate=conditional; certified: P_CO2, P_MeOH; max |corr| between terms 0.93.",
+     "Families not separable by cross-validated prediction of log r: CO2 route, exponent 1, CO2 route, exponent 2."
+    ],
+    "ranking": [
+     {
+      "family": "CO2 route, exponent 1",
+      "cv_rmse_log": 0.6647257669960405,
+      "rmse_ratio_vs_best": 1.0,
+      "wilcoxon_p_vs_best": 1.0,
+      "separable_from_best": false,
+      "reset_p": 0.22804308857406091,
+      "signs_ok": false,
+      "certified": [
+       "P_CO2",
+       "P_MeOH"
+      ]
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "cv_rmse_log": 1.21134522106495,
+      "rmse_ratio_vs_best": 1.8223232514953276,
+      "wilcoxon_p_vs_best": 0.38219717144966125,
+      "separable_from_best": false,
+      "reset_p": 0.0020188517987585314,
+      "signs_ok": false,
+      "certified": [
+       "P_CO2",
+       "P_MeOH"
+      ]
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "cv_rmse_log": 1.8102753703888028,
+      "rmse_ratio_vs_best": 2.7233416549648903,
+      "wilcoxon_p_vs_best": 0.01359790563583374,
+      "separable_from_best": true,
+      "reset_p": 0.005805361865184815,
+      "signs_ok": true,
+      "certified": [
+       "P_CO2"
+      ]
+     }
+    ],
+    "table": [
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.5952023988005997,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.2908828374454148e-18,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.1931498440942496,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.046476761619190406,
+      "q": 0.2092009550780165,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.9405210829776803,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 2.015037698311945,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.054972513743128434,
+      "q": 0.2092009550780165,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 5.1876691609464e-25,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.04603179962119172,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.0029985007496251873,
+      "q": 0.03423288355822089,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 0.8169478875126294,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 2.0287865428247445,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.46526736631684157,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 9.843978483150889e-20,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.27099526644590316,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.7851074462768616,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 7.621617328450381e-19,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.2955395091595127,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.12243878060969515,
+      "q": 0.3494606863235049,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 3.9452608108608147,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 8.427937293583875,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.1184407796101949,
+      "q": 0.3494606863235049,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.1971373035930706e-15,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.07217952798964938,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.0004997501249375312,
+      "q": 0.005705480593036815,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 1.5502518125323763,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 4.8995460388377605,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.009495252373813094,
+      "q": 0.054202065633849744,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 1.422024763466094e-17,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.6125055431815902,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.05847076461769116,
+      "q": 0.22251374312843578,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.01011900579989936,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 1.6221949649556016,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.6696651674162919,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 96.21852948540752,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 789.6520525754033,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.8370814592703648,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 2.228549839269732e-17,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.3767891283588459,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.0014992503748125937,
+      "q": 0.008558220889555223,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 1.0780017477026735,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 17.875250556444755,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.0009995002498750624,
+      "q": 0.008558220889555223,
+      "certified": true,
+      "gate": "conditional",
+      "K_full": 3.857323883719718e-30,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 4.357029356830967,
+      "runs_needed": null,
+      "planned_K": null
+     }
+    ],
+    "fits": {
+     "CO2 route, exponent 3": {
+      "certified": {
+       "species": [
+        "P_CO2"
+       ],
+       "A": 0.0006281590046784312,
+       "K": {
+        "P_CO2": 1.164887659213157
+       },
+       "se_K": {
+        "P_CO2": 0.10409071776799182
+       },
+       "at_bound": {
+        "P_CO2": false
+       },
+       "ci95_K": {
+        "P_CO2": [
+         0.95005497653297,
+         1.379720341893344
+        ]
+       },
+       "rss": 5.873115202824781,
+       "sigma_log": 0.49468488298211877,
+       "aicc": -31.589585905204206,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0006037400543822514,
+       "K": {
+        "P_H2": 1.2908828374454148e-18,
+        "P_H2O": 0.9405210829776803,
+        "P_CO": 5.1876691609464e-25,
+        "P_CO2": 0.8169478875126294,
+        "P_MeOH": 9.843978483150889e-20
+       },
+       "se_K": {
+        "P_H2": 0.09259502813791728,
+        "P_H2O": 0.5151176626525583,
+        "P_CO": 0.022067404719640225,
+        "P_CO2": 0.5809491325941061,
+        "P_MeOH": 0.1299137177121224
+       },
+       "at_bound": {
+        "P_H2": true,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.1931498440942496
+        ],
+        "P_H2O": [
+         0.0,
+         2.015037698311945
+        ],
+        "P_CO": [
+         0.0,
+         0.04603179962119172
+        ],
+        "P_CO2": [
+         0.0,
+         2.0287865428247445
+        ],
+        "P_MeOH": [
+         0.0,
+         0.27099526644590316
+        ]
+       },
+       "rss": 4.54047788449102,
+       "sigma_log": 0.4764702448469904,
+       "aicc": -25.149448813550933,
+       "converged": true
+      },
+      "reset_p": 0.005805361865184815,
+      "signs_ok": true,
+      "cv_rmse_log": 1.8102753703888028,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 2": {
+      "certified": {
+       "species": [
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0006679502912899641,
+       "K": {
+        "P_CO2": 2.9008165889536226,
+        "P_MeOH": 1.7195830929168815e-17
+       },
+       "se_K": {
+        "P_CO2": 0.45658297358877936,
+        "P_MeOH": 0.16653737289394285
+       },
+       "at_bound": {
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_CO2": [
+         1.9563027458514348,
+         3.8453304320558104
+        ],
+        "P_MeOH": [
+         0.0,
+         0.3445088038562499
+        ]
+       },
+       "rss": 5.413220947582628,
+       "sigma_log": 0.4851365091431406,
+       "aicc": -30.895796675476944,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0006379824834987224,
+       "K": {
+        "P_H2": 7.621617328450381e-19,
+        "P_H2O": 3.9452608108608147,
+        "P_CO": 1.1971373035930706e-15,
+        "P_CO2": 1.5502518125323763,
+        "P_MeOH": 1.422024763466094e-17
+       },
+       "se_K": {
+        "P_H2": 0.14168009969057002,
+        "P_H2O": 2.1489717322701134,
+        "P_CO": 0.03460248936013529,
+        "P_CO2": 1.605634188219073,
+        "P_MeOH": 0.2936319636781843
+       },
+       "at_bound": {
+        "P_H2": true,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         0.2955395091595127
+        ],
+        "P_H2O": [
+         0.0,
+         8.427937293583875
+        ],
+        "P_CO": [
+         0.0,
+         0.07217952798964938
+        ],
+        "P_CO2": [
+         0.0,
+         4.8995460388377605
+        ],
+        "P_MeOH": [
+         0.0,
+         0.6125055431815902
+        ]
+       },
+       "rss": 2.869426514508336,
+       "sigma_log": 0.37877608916801603,
+       "aicc": -37.08137085036277,
+       "converged": true
+      },
+      "reset_p": 0.0020188517987585314,
+      "signs_ok": false,
+      "cv_rmse_log": 1.21134522106495,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 1": {
+      "certified": {
+       "species": [
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0008571264524458822,
+       "K": {
+        "P_CO2": 34.03904526932363,
+        "P_MeOH": 1.7141476485363247e-16
+       },
+       "se_K": {
+        "P_CO2": 20.93101699224704,
+        "P_MeOH": 0.728604263668665
+       },
+       "at_bound": {
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_CO2": [
+         0.0,
+         77.3381528641459
+        ],
+        "P_MeOH": [
+         0.0,
+         1.5072327550219513
+        ]
+       },
+       "rss": 9.333646027861407,
+       "sigma_log": 0.6370327282514922,
+       "aicc": -16.731479261589783,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0007061931817560654,
+       "K": {
+        "P_H2": 0.01011900579989936,
+        "P_H2O": 96.21852948540752,
+        "P_CO": 2.228549839269732e-17,
+        "P_CO2": 1.0780017477026735,
+        "P_MeOH": 3.857323883719718e-30
+       },
+       "se_K": {
+        "P_H2": 0.77282080914155,
+        "P_H2O": 332.4284152720415,
+        "P_CO": 0.1806307434834081,
+        "P_CO2": 8.052513494787625,
+        "P_MeOH": 2.0887371552660037
+       },
+       "at_bound": {
+        "P_H2": false,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         1.6221949649556016
+        ],
+        "P_H2O": [
+         0.0,
+         789.6520525754033
+        ],
+        "P_CO": [
+         0.0,
+         0.3767891283588459
+        ],
+        "P_CO2": [
+         0.0,
+         17.875250556444755
+        ],
+        "P_MeOH": [
+         0.0,
+         4.357029356830967
+        ]
+       },
+       "rss": 3.5109050589039006,
+       "sigma_log": 0.41898120834375735,
+       "aicc": -31.835567516073148,
+       "converged": true
+      },
+      "reset_p": 0.22804308857406091,
+      "signs_ok": false,
+      "cv_rmse_log": 0.6647257669960405,
+      "gate": "conditional"
+     }
+    }
+   },
+   "residual_vs_time_on_stream": {
+    "spearman_rho": 0.803076923076923,
+    "p": 7.897662612347509e-07
+   },
+   "feed_co_fraction_vs_time_on_stream": {
+    "spearman_rho": 0.6021084870028298,
+    "p": 0.0011358974323699268
+   },
+   "sensitivity_beta_0.5": {
+    "n_runs": 10,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "q_values_conditional_exp3": {
+     "P_H2": 0.37275806541173856,
+     "P_H2O": 0.09984591037814426,
+     "P_CO": 1.0,
+     "P_CO2": 0.09984591037814426,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_CO2",
+     "P_MeOH"
+    ]
+   },
+   "sensitivity_beta_0.9": {
+    "n_runs": 27,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [
+     "P_CO2"
+    ],
+    "q_values_conditional_exp3": {
+     "P_H2": 1.0,
+     "P_H2O": 0.19778999389194288,
+     "P_CO": 0.19778999389194288,
+     "P_CO2": 0.028527402965184072,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "sensitivity_beta_100k": {
+    "0.5": {
+     "n_runs": 10,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 0.3867927987386792,
+      "P_H2O": 0.12421209121242119,
+      "P_CO": 1.0,
+      "P_CO2": 0.12421209121242119,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.8": {
+     "n_runs": 26,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [
+      "P_CO2"
+     ],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 0.20047466192004745,
+      "P_CO": 0.20047466192004745,
+      "P_CO2": 0.034706319603470634,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.9": {
+     "n_runs": 27,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [
+      "P_CO2"
+     ],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 0.18570925401857094,
+      "P_CO": 0.18570925401857094,
+      "P_CO2": 0.032537174628253715,
+      "P_MeOH": 1.0
+     }
+    }
+   }
+  },
+  "260.0": {
+   "n_runs": 14,
+   "design": {
+    "n_runs": 14,
+    "max_abs_corr": 0.9543788141447687,
+    "pair": [
+     "P_H2O",
+     "P_CO2"
+    ],
+    "condition_number": 17.402631394862194,
+    "correlations": {
+     "P_H2~P_H2O": 0.6408476732503505,
+     "P_H2~P_CO": -0.27766537819930953,
+     "P_H2~P_CO2": 0.571474189441388,
+     "P_H2~P_MeOH": 0.44327267392031866,
+     "P_H2O~P_CO": -0.7259418597785738,
+     "P_H2O~P_CO2": 0.9543788141447687,
+     "P_H2O~P_MeOH": -0.10015445634375642,
+     "P_CO~P_CO2": -0.7512697895648273,
+     "P_CO~P_MeOH": 0.11352327224706352,
+     "P_CO2~P_MeOH": 0.04991294959237384
+    }
+   },
+   "screens": {
+    "CO2 route, exponent 3 | marginal": {
+     "family": "CO2 route, exponent 3",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.14192903548225888,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.7531234382808596
+     },
+     "q_values": {
+      "P_H2": 0.4050891221056139,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 3 | conditional": {
+     "family": "CO2 route, exponent 3",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.43928035982008995,
+      "P_H2O": 0.3598200899550225,
+      "P_CO": 0.08045977011494253,
+      "P_CO2": 0.8665667166416792,
+      "P_MeOH": 0.5572213893053474
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 1.0,
+      "P_CO": 0.9185823754789271,
+      "P_CO2": 1.0,
+      "P_MeOH": 1.0
+     },
+     "certified": [],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | marginal": {
+     "family": "CO2 route, exponent 2",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.11644177911044477,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.0004997501249375312,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.6796601699150425
+     },
+     "q_values": {
+      "P_H2": 0.33234424454439443,
+      "P_H2O": 0.001901826864345605,
+      "P_CO": 0.001901826864345605,
+      "P_CO2": 0.001901826864345605,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 2 | conditional": {
+     "family": "CO2 route, exponent 2",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.392303848075962,
+      "P_H2O": 0.2543728135932034,
+      "P_CO": 0.08095952023988005,
+      "P_CO2": 0.5732133933033483,
+      "P_MeOH": 0.7631184407796102
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 1.0,
+      "P_CO": 0.9242878560719638,
+      "P_CO2": 1.0,
+      "P_MeOH": 1.0
+     },
+     "certified": [],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | marginal": {
+     "family": "CO2 route, exponent 1",
+     "gate": "marginal",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.06746626686656672,
+      "P_H2O": 0.0004997501249375312,
+      "P_CO": 0.001999000499750125,
+      "P_CO2": 0.0004997501249375312,
+      "P_MeOH": 0.591704147926037
+     },
+     "q_values": {
+      "P_H2": 0.19255997001499248,
+      "P_H2O": 0.0028527402965184074,
+      "P_CO": 0.00760730745738242,
+      "P_CO2": 0.0028527402965184074,
+      "P_MeOH": 1.0
+     },
+     "certified": [
+      "P_H2O",
+      "P_CO",
+      "P_CO2"
+     ],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "exact in finite samples when each species' partial pressure was varied independently of the others and at random (randomised or Latin-hypercube design); not guaranteed otherwise",
+     "refused": false,
+     "messages": []
+    },
+    "CO2 route, exponent 1 | conditional": {
+     "family": "CO2 route, exponent 1",
+     "gate": "conditional",
+     "correction": "by",
+     "q": 0.1,
+     "species": [
+      "P_H2",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "terms": [
+      "sqrt(P_H2)",
+      "P_H2O",
+      "P_CO",
+      "P_CO2",
+      "P_MeOH"
+     ],
+     "p_values": {
+      "P_H2": 0.4617691154422789,
+      "P_H2O": 0.3098450774612694,
+      "P_CO": 0.769615192403798,
+      "P_CO2": 0.2368815592203898,
+      "P_MeOH": 0.3148425787106447
+     },
+     "q_values": {
+      "P_H2": 1.0,
+      "P_H2O": 1.0,
+      "P_CO": 1.0,
+      "P_CO2": 1.0,
+      "P_MeOH": 1.0
+     },
+     "certified": [],
+     "n_runs": 14,
+     "n_permutations": 2000,
+     "design": {
+      "n_runs": 14,
+      "max_abs_corr": 0.9543788141447687,
+      "pair": [
+       "P_H2O",
+       "P_CO2"
+      ],
+      "condition_number": 17.402631394862194,
+      "correlations": {
+       "P_H2~P_H2O": 0.6408476732503505,
+       "P_H2~P_CO": -0.27766537819930953,
+       "P_H2~P_CO2": 0.571474189441388,
+       "P_H2~P_MeOH": 0.44327267392031866,
+       "P_H2O~P_CO": -0.7259418597785738,
+       "P_H2O~P_CO2": 0.9543788141447687,
+       "P_H2O~P_MeOH": -0.10015445634375642,
+       "P_CO~P_CO2": -0.7512697895648273,
+       "P_CO~P_MeOH": 0.11352327224706352,
+       "P_CO2~P_MeOH": 0.04991294959237384
+      }
+     },
+     "validity": "conditional on the other candidate terms; asymptotically valid (Freedman-Lane), finite-sample size measured in the calibration study",
+     "refused": true,
+     "messages": []
+    }
+   },
+   "baselines_exponent3": {
+    "FDR marginal (BY)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR marginal (BH)": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "FDR conditional (BY)": [],
+    "FDR conditional (BH)": [],
+    "AIC": [
+     "P_CO2"
+    ],
+    "AICc": [
+     "P_CO2"
+    ],
+    "BIC": [
+     "P_CO2"
+    ],
+    "Wald t-test": [],
+    "Lasso-CV": [
+     "P_H2",
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ],
+    "No gate (forward)": [
+     "P_H2",
+     "P_H2O",
+     "P_CO",
+     "P_CO2",
+     "P_MeOH"
+    ]
+   },
+   "verdict_exponent3": {
+    "P_H2": {
+     "n_needed": null,
+     "sizes": [
+      14,
+      28,
+      56,
+      112,
+      224
+     ],
+     "power": [
+      0.03,
+      0.03,
+      0.02,
+      0.05,
+      0.23
+     ],
+     "power_at_observed": 0.03,
+     "K_plan": 1.0233424514541969,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.8141230779320606,
+     "reps": 100,
+     "statement": "more than 224 runs of this design would be needed for 80% power at K = 1.02 (upper 95% confidence limit (largest term these data allow))"
+    },
+    "P_H2O": {
+     "n_needed": null,
+     "sizes": [
+      14,
+      28,
+      56,
+      112,
+      224
+     ],
+     "power": [
+      0.04,
+      0.02,
+      0.04,
+      0.01,
+      0.01
+     ],
+     "power_at_observed": 0.04,
+     "K_plan": 0.007675158236060156,
+     "basis": "fitted constant",
+     "sigma_log": 0.8141230779320606,
+     "reps": 100,
+     "statement": "more than 224 runs of this design would be needed for 80% power at K = 0.00768 (fitted constant)"
+    },
+    "P_CO": {
+     "n_needed": 112,
+     "sizes": [
+      14,
+      28,
+      56,
+      112,
+      224
+     ],
+     "power": [
+      0.05,
+      0.09,
+      0.33,
+      0.84,
+      0.98
+     ],
+     "power_at_observed": 0.05,
+     "K_plan": 0.240403088521455,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.8141230779320606,
+     "reps": 100,
+     "statement": "about 112 runs of this design give 80% power at K = 0.24 (upper 95% confidence limit (largest term these data allow))"
+    },
+    "P_CO2": {
+     "n_needed": 112,
+     "sizes": [
+      14,
+      28,
+      56,
+      112,
+      224
+     ],
+     "power": [
+      0.04,
+      0.1,
+      0.33,
+      0.8,
+      0.99
+     ],
+     "power_at_observed": 0.04,
+     "K_plan": 1.0960083735940593,
+     "basis": "fitted constant",
+     "sigma_log": 0.8141230779320606,
+     "reps": 100,
+     "statement": "about 112 runs of this design give 80% power at K = 1.1 (fitted constant)"
+    },
+    "P_MeOH": {
+     "n_needed": 224,
+     "sizes": [
+      14,
+      28,
+      56,
+      112,
+      224
+     ],
+     "power": [
+      0.06,
+      0.06,
+      0.32,
+      0.73,
+      0.98
+     ],
+     "power_at_observed": 0.06,
+     "K_plan": 1.1385400545944568,
+     "basis": "upper 95% confidence limit (largest term these data allow)",
+     "sigma_log": 0.8141230779320606,
+     "reps": 100,
+     "statement": "about 224 runs of this design give 80% power at K = 1.14 (upper 95% confidence limit (largest term these data allow))"
+    }
+   },
+   "report": {
+    "verdict": [
+     "14 runs; species screen at FDR 0.1 (BY).",
+     "[CO2 route, exponent 3] gate=conditional; certified: none (refusal); max |corr| between terms 0.95.",
+     "[CO2 route, exponent 2] gate=conditional; certified: none (refusal); max |corr| between terms 0.95.",
+     "[CO2 route, exponent 1] gate=conditional; certified: none (refusal); max |corr| between terms 0.95.",
+     "Families not separable by cross-validated prediction of log r: CO2 route, exponent 3, CO2 route, exponent 2, CO2 route, exponent 1."
+    ],
+    "ranking": [
+     {
+      "family": "CO2 route, exponent 3",
+      "cv_rmse_log": 2.016322016322422,
+      "rmse_ratio_vs_best": 1.0,
+      "wilcoxon_p_vs_best": 1.0,
+      "separable_from_best": false,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "cv_rmse_log": 2.026957895925246,
+      "rmse_ratio_vs_best": 1.0052748913698928,
+      "wilcoxon_p_vs_best": 0.15865525393145707,
+      "separable_from_best": false,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "cv_rmse_log": 2.2069819201184924,
+      "rmse_ratio_vs_best": 1.0945582611570228,
+      "wilcoxon_p_vs_best": 0.15865525393145707,
+      "separable_from_best": false,
+      "reset_p": NaN,
+      "signs_ok": true,
+      "certified": []
+     }
+    ],
+    "table": [
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.43928035982008995,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 8.062175195325884e-21,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 1.0233424514541969,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.3598200899550225,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.007675158236060156,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 3.571785297940077,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.08045977011494253,
+      "q": 0.9185823754789271,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.0991677178204826e-25,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 0.240403088521455,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.8665667166416792,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.0960083735940593,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 7.888626668445753,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 3",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.5572213893053474,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 3.220462503839367e-16,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 1.1385400545944568,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.392303848075962,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 9.02262227975415e-14,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 2.4235248245016074,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.2543728135932034,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 2.0148809901982263,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 21.06888144840351,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.08095952023988005,
+      "q": 0.9242878560719638,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 0.10233401824999784,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 1.903669657102524,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.5732133933033483,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 4.206009908001084,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 60.56300106655956,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 2",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.7631184407796102,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 5.535728923193886e-23,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 3.9841647666319573,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2",
+      "term": "sqrt(P_H2)",
+      "p": 0.4617691154422789,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1.1047702058277584e-24,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 88816.62147428287,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_H2O",
+      "term": "P_H2O",
+      "p": 0.3098450774612694,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 6990439.72738296,
+      "K_ci95_low": 6577692.859112179,
+      "K_ci95_high": 7403186.595653741,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO",
+      "term": "P_CO",
+      "p": 0.769615192403798,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 9506.931700527386,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 63938.04809156023,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_CO2",
+      "term": "P_CO2",
+      "p": 0.2368815592203898,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 1200220.4015795584,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 3611365.4561531437,
+      "runs_needed": null,
+      "planned_K": null
+     },
+     {
+      "family": "CO2 route, exponent 1",
+      "species": "P_MeOH",
+      "term": "P_MeOH",
+      "p": 0.3148425787106447,
+      "q": 1.0,
+      "certified": false,
+      "gate": "conditional",
+      "K_full": 37758.7620519565,
+      "K_ci95_low": 0.0,
+      "K_ci95_high": 678016.8738022522,
+      "runs_needed": null,
+      "planned_K": null
+     }
+    ],
+    "fits": {
+     "CO2 route, exponent 3": {
+      "certified": {
+       "species": [],
+       "A": 4.634703909851641e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 57.29381622510591,
+       "sigma_log": 2.099337188900453,
+       "aicc": 24.818804256896644,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.0007206426460989667,
+       "K": {
+        "P_H2": 8.062175195325884e-21,
+        "P_H2O": 0.007675158236060156,
+        "P_CO": 1.0991677178204826e-25,
+        "P_CO2": 1.0960083735940593,
+        "P_MeOH": 3.220462503839367e-16
+       },
+       "se_K": {
+        "P_H2": 0.4437730339818292,
+        "P_H2O": 1.5455783817961204,
+        "P_CO": 0.10425093556918992,
+        "P_CO2": 2.9456227728101183,
+        "P_MeOH": 0.4937285398638949
+       },
+       "at_bound": {
+        "P_H2": true,
+        "P_H2O": false,
+        "P_CO": true,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         1.0233424514541969
+        ],
+        "P_H2O": [
+         0.0,
+         3.571785297940077
+        ],
+        "P_CO": [
+         0.0,
+         0.240403088521455
+        ],
+        "P_CO2": [
+         0.0,
+         7.888626668445753
+        ],
+        "P_MeOH": [
+         0.0,
+         1.1385400545944568
+        ]
+       },
+       "rss": 5.302371088172577,
+       "sigma_log": 0.8141230779320606,
+       "aicc": 19.074021391048916,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.016322016322422,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 2": {
+      "certified": {
+       "species": [],
+       "A": 4.634703909851641e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 57.29381622510591,
+       "sigma_log": 2.099337188900453,
+       "aicc": 24.818804256896644,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 0.002179320439111647,
+       "K": {
+        "P_H2": 9.02262227975415e-14,
+        "P_H2O": 2.0148809901982263,
+        "P_CO": 0.10233401824999784,
+        "P_CO2": 4.206009908001084,
+        "P_MeOH": 5.535728923193886e-23
+       },
+       "se_K": {
+        "P_H2": 1.0509629135105374,
+        "P_H2O": 8.262778096240623,
+        "P_CO": 0.7811502205710668,
+        "P_CO2": 24.4392411523446,
+        "P_MeOH": 1.727735308800395
+       },
+       "at_bound": {
+        "P_H2": true,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": false,
+        "P_MeOH": true
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         2.4235248245016074
+        ],
+        "P_H2O": [
+         0.0,
+         21.06888144840351
+        ],
+        "P_CO": [
+         0.0,
+         1.903669657102524
+        ],
+        "P_CO2": [
+         0.0,
+         60.56300106655956
+        ],
+        "P_MeOH": [
+         0.0,
+         3.9841647666319573
+        ]
+       },
+       "rss": 3.1532867798771593,
+       "sigma_log": 0.6278223056603237,
+       "aicc": 11.798098686532025,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.026957895925246,
+      "gate": "conditional"
+     },
+     "CO2 route, exponent 1": {
+      "certified": {
+       "species": [],
+       "A": 4.634703909851641e-05,
+       "K": {},
+       "se_K": {},
+       "at_bound": {},
+       "ci95_K": {},
+       "rss": 57.29381622510591,
+       "sigma_log": 2.099337188900453,
+       "aicc": 24.818804256896644,
+       "converged": true
+      },
+      "full": {
+       "species": [
+        "P_H2",
+        "P_H2O",
+        "P_CO",
+        "P_CO2",
+        "P_MeOH"
+       ],
+       "A": 100.66900070942151,
+       "K": {
+        "P_H2": 1.1047702058277584e-24,
+        "P_H2O": 6990439.72738296,
+        "P_CO": 9506.931700527386,
+        "P_CO2": 1200220.4015795584,
+        "P_MeOH": 37758.7620519565
+       },
+       "se_K": {
+        "P_H2": 38515.37823301403,
+        "P_H2O": 178987.91332142937,
+        "P_CO": 23604.08446805049,
+        "P_CO2": 1045594.4192659094,
+        "P_MeOH": 277648.2929826184
+       },
+       "at_bound": {
+        "P_H2": true,
+        "P_H2O": false,
+        "P_CO": false,
+        "P_CO2": false,
+        "P_MeOH": false
+       },
+       "ci95_K": {
+        "P_H2": [
+         0.0,
+         88816.62147428287
+        ],
+        "P_H2O": [
+         6577692.859112179,
+         7403186.595653741
+        ],
+        "P_CO": [
+         0.0,
+         63938.04809156023
+        ],
+        "P_CO2": [
+         0.0,
+         3611365.4561531437
+        ],
+        "P_MeOH": [
+         0.0,
+         678016.8738022522
+        ]
+       },
+       "rss": 1.7971495308750889,
+       "sigma_log": 0.47396591793016735,
+       "aicc": 3.9266894723232433,
+       "converged": true
+      },
+      "reset_p": NaN,
+      "signs_ok": true,
+      "cv_rmse_log": 2.2069819201184924,
+      "gate": "conditional"
+     }
+    }
+   },
+   "residual_vs_time_on_stream": {
+    "spearman_rho": 0.6175824175824175,
+    "p": 0.01860467428070843
+   },
+   "feed_co_fraction_vs_time_on_stream": {
+    "spearman_rho": 0.6706033227841127,
+    "p": 0.00866679004754469
+   },
+   "sensitivity_beta_0.5": {
+    "n_runs": 1,
+    "skipped": true
+   },
+   "sensitivity_beta_0.9": {
+    "n_runs": 16,
+    "n_permutations": 2000,
+    "certified_conditional_exp3": [],
+    "q_values_conditional_exp3": {
+     "P_H2": 1.0,
+     "P_H2O": 1.0,
+     "P_CO": 1.0,
+     "P_CO2": 1.0,
+     "P_MeOH": 1.0
+    },
+    "certified_marginal_exp3": [
+     "P_H2O",
+     "P_CO",
+     "P_CO2"
+    ]
+   },
+   "sensitivity_beta_100k": {
+    "0.5": {
+     "n_runs": 1,
+     "skipped": true
+    },
+    "0.8": {
+     "n_runs": 14,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 1.0,
+      "P_CO": 0.9470030299697003,
+      "P_CO2": 1.0,
+      "P_MeOH": 1.0
+     }
+    },
+    "0.9": {
+     "n_runs": 16,
+     "n_permutations": 100000,
+     "certified_conditional_exp3": [],
+     "q_values_conditional_exp3": {
+      "P_H2": 1.0,
+      "P_H2O": 1.0,
+      "P_CO": 1.0,
+      "P_CO2": 1.0,
+      "P_MeOH": 1.0
+     }
+    }
+   }
+  }
+ },
+ "discovery_230C": {
+  "certified": [
+   "(P_H2O / P_H2)"
+  ],
+  "printed": [
+   "(P_H2O / P_H2)"
+  ],
+  "equation": "y = 1915*(P_H2O / P_H2) + 12.14",
+  "fdr_controlled": true,
+  "fdr_scope": "printed equation",
+  "warnings": [],
+  "ratio_correlations": {
+   "P_H2": 0.1254917935636716,
+   "P_H2O": 0.9594255038989348,
+   "P_CO": -0.7519047211813494,
+   "P_CO2": 0.9211748323537537,
+   "P_MeOH": -0.05745775218489713
+  },
+  "selection_report": [
+   {
+    "formula": "(P_H2O / P_H2)",
+    "p_value": 0.0034982508745627187,
+    "q_value": 0.01924037981009495,
+    "screened": true
+   },
+   {
+    "formula": "P_CO2",
+    "p_value": 0.697151424287856,
+    "q_value": 1.0,
+    "screened": false
+   },
+   {
+    "formula": "((P_CO2 / P_H2) * (P_H2O / P_H2))",
+    "p_value": 0.8930534732633684,
+    "q_value": 1.0,
+    "screened": false
+   }
+  ]
+ },
+ "discovery_230C_equation_test": {
+  "certified": [
+   "(P_H2O / P_H2)"
+  ],
+  "printed": [
+   "(P_H2O / P_H2)"
+  ],
+  "equation": "y = 1915*(P_H2O / P_H2) + 12.14",
+  "fdr_controlled": true,
+  "fdr_scope": "printed equation",
+  "input_report": [
+   {
+    "column": "P_CO2",
+    "p_value": 0.01447178002894356,
+    "q_value": 0.02653159671972986,
+    "null_rejected": true
+   },
+   {
+    "column": "P_H2",
+    "p_value": 0.006357856494096276,
+    "q_value": 0.01748410535876476,
+    "null_rejected": true
+   },
+   {
+    "column": "P_H2O",
+    "p_value": 0.0009082652134423251,
+    "q_value": 0.004995458673932788,
+    "null_rejected": true
+   }
+  ],
+  "input_test_equation": [
+   "(P_H2O / P_H2)",
+   "P_CO2",
+   "((P_CO2 / P_H2) * (P_H2O / P_H2))"
+  ],
+  "warnings": []
+ },
+ "dataset": {
+  "name": "methanol_seidel2018_cstr",
+  "doi": "10.17632/fxwg9nbz2z.1",
+  "article_doi": "10.1016/j.cej.2020.124181",
+  "original_doi": "10.1016/j.ces.2017.09.043",
+  "published_conclusion": "the current dataset is not discriminating enough for regression of adsorption isotherms",
+  "n_cstr_runs": 140,
+  "n_beta_ge_1": 22,
+  "n_selected": 100,
+  "time_on_stream_max_d": 25.883
+ },
+ "feed_sequence": [
+  {
+   "feed": "CO + CO2",
+   "n_runs": 13,
+   "time_on_stream_d": [
+    0.174,
+    1.558
+   ],
+   "CO_in_molpct": [
+    8.22,
+    8.32
+   ],
+   "CO2_in_molpct": [
+    5.69,
+    5.8
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0
+   ]
+  },
+  {
+   "feed": "CO2 only",
+   "n_runs": 17,
+   "time_on_stream_d": [
+    3.33,
+    5.13
+   ],
+   "CO_in_molpct": [
+    0.005,
+    0.005
+   ],
+   "CO2_in_molpct": [
+    13.24,
+    13.24
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0,
+    260.0
+   ]
+  },
+  {
+   "feed": "CO + CO2",
+   "n_runs": 15,
+   "time_on_stream_d": [
+    5.539,
+    6.903
+   ],
+   "CO_in_molpct": [
+    20.82,
+    20.82
+   ],
+   "CO2_in_molpct": [
+    2.56,
+    2.56
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0,
+    260.0
+   ]
+  },
+  {
+   "feed": "CO2 only",
+   "n_runs": 15,
+   "time_on_stream_d": [
+    7.112,
+    8.232
+   ],
+   "CO_in_molpct": [
+    0.005,
+    0.005
+   ],
+   "CO2_in_molpct": [
+    7.75,
+    7.77
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0,
+    260.0
+   ]
+  },
+  {
+   "feed": "CO only",
+   "n_runs": 61,
+   "time_on_stream_d": [
+    10.331,
+    20.41
+   ],
+   "CO_in_molpct": [
+    11.34,
+    20.18
+   ],
+   "CO2_in_molpct": [
+    0.005,
+    0.005
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0,
+    260.0
+   ]
+  },
+  {
+   "feed": "CO + CO2",
+   "n_runs": 19,
+   "time_on_stream_d": [
+    23.299,
+    25.883
+   ],
+   "CO_in_molpct": [
+    11.59,
+    11.59
+   ],
+   "CO2_in_molpct": [
+    3.16,
+    3.16
+   ],
+   "T_C": [
+    230.0,
+    240.0,
+    250.0,
+    258.0,
+    260.0
+   ]
+  }
+ ],
+ "repeated_conditions": {
+  "grouped_by": [
+   "T_C",
+   "P_bar",
+   "phiV_mL_min",
+   "CO2_in_molpct",
+   "CO_in_molpct",
+   "H2_in_molpct"
+  ],
+  "pairs": [
+   {
+    "runs": [
+     102,
+     107
+    ],
+    "T_C": 230.0,
+    "feed": "CO only",
+    "days_apart": 0.8679999999999986,
+    "change_pct": 0.23588382202115454
+   },
+   {
+    "runs": [
+     103,
+     106
+    ],
+    "T_C": 240.0,
+    "feed": "CO only",
+    "days_apart": 0.554000000000002,
+    "change_pct": -1.2497070245969022
+   },
+   {
+    "runs": [
+     48,
+     50
+    ],
+    "T_C": 240.0,
+    "feed": "CO + CO2",
+    "days_apart": 0.33800000000000097,
+    "change_pct": -0.19488760482124778
+   },
+   {
+    "runs": [
+     90,
+     92
+    ],
+    "T_C": 240.0,
+    "feed": "CO only",
+    "days_apart": 0.24399999999999977,
+    "change_pct": -1.5454090225687445
+   },
+   {
+    "runs": [
+     97,
+     99
+    ],
+    "T_C": 240.0,
+    "feed": "CO only",
+    "days_apart": 0.4120000000000008,
+    "change_pct": -1.589940726473793
+   },
+   {
+    "runs": [
+     47,
+     51
+    ],
+    "T_C": 250.0,
+    "feed": "CO + CO2",
+    "days_apart": 0.6170000000000009,
+    "change_pct": 0.13068477132558431
+   },
+   {
+    "runs": [
+     130,
+     131
+    ],
+    "T_C": 250.0,
+    "feed": "CO only",
+    "days_apart": 1.3100000000000005,
+    "change_pct": -6.252991235348759
+   },
+   {
+    "runs": [
+     75,
+     74
+    ],
+    "T_C": 250.0,
+    "feed": "CO + CO2",
+    "days_apart": 0.03500000000000014,
+    "change_pct": 0.0
+   },
+   {
+    "runs": [
+     11,
+     12
+    ],
+    "T_C": 250.0,
+    "feed": "CO2 only",
+    "days_apart": 1.7999999999999998,
+    "change_pct": 0.48920716526674735
+   },
+   {
+    "runs": [
+     89,
+     93
+    ],
+    "T_C": 250.0,
+    "feed": "CO only",
+    "days_apart": 0.4469999999999992,
+    "change_pct": -3.1411773713576396
+   },
+   {
+    "runs": [
+     96,
+     100
+    ],
+    "T_C": 250.0,
+    "feed": "CO only",
+    "days_apart": 0.6839999999999993,
+    "change_pct": -3.0552123363819517
+   },
+   {
+    "runs": [
+     46,
+     52
+    ],
+    "T_C": 260.0,
+    "feed": "CO + CO2",
+    "days_apart": 0.916999999999998,
+    "change_pct": 1.0781928380175332
+   },
+   {
+    "runs": [
+     88,
+     94
+    ],
+    "T_C": 260.0,
+    "feed": "CO only",
+    "days_apart": 0.6699999999999999,
+    "change_pct": -3.476567223863525
+   },
+   {
+    "runs": [
+     95,
+     101
+    ],
+    "T_C": 260.0,
+    "feed": "CO only",
+    "days_apart": 1.0370000000000008,
+    "change_pct": -3.7652007704276347
+   }
+  ],
+  "all": {
+   "n_pairs": 14,
+   "n_fell": 9,
+   "change_pct": [
+    -6.252991235348759,
+    1.0781928380175332
+   ],
+   "days_apart": [
+    0.03500000000000014,
+    1.7999999999999998
+   ]
+  },
+  "co_only_240_to_260": {
+   "n_pairs": 8,
+   "n_fell": 8,
+   "change_pct": [
+    -6.252991235348759,
+    -1.2497070245969022
+   ],
+   "days_apart": [
+    0.24399999999999977,
+    1.3100000000000005
+   ]
+  },
+  "other": {
+   "n_pairs": 6,
+   "n_fell": 1,
+   "change_pct": [
+    -0.19488760482124778,
+    1.0781928380175332
+   ],
+   "days_apart": [
+    0.03500000000000014,
+    1.7999999999999998
+   ]
+  }
+ }
+}

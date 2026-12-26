@@ -1,0 +1,50 @@
+{
+ "experiment": "nls_starts_check",
+ "script": "experiments/check_nls_starts.py",
+ "script_sha256": "b7c4c6c9588601ab383270ced4fce0f170ca1578183dc55aaf323f9a63d19723",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-17T12:55:24Z",
+ "datasets": 360,
+ "sigma": 0.2,
+ "datasets_with_disagreement": 1,
+ "disagreements": [
+  {
+   "design": "integral",
+   "n": 12,
+   "rep": 7,
+   "method": "AIC",
+   "multi": [
+    "P_A",
+    "P_B"
+   ],
+   "single": [
+    "P_B",
+    "P_D"
+   ]
+  },
+  {
+   "design": "integral",
+   "n": 12,
+   "rep": 7,
+   "method": "BIC",
+   "multi": [
+    "P_A",
+    "P_B"
+   ],
+   "single": [
+    "P_B",
+    "P_D"
+   ]
+  }
+ ],
+ "seconds_multi": 34.667116208176594,
+ "seconds_single": 19.28549449503771
+}

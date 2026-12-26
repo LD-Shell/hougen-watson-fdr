@@ -1,0 +1,41 @@
+{
+ "experiment": "atlas_collapse",
+ "script": "experiments/post_atlas_collapse.py",
+ "script_sha256": "f7805f1404144d699e6cd726076a1b92705f51b165f0c09486f3fc75d510d991",
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "beamfeat": "0.9.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "written_utc": "2026-12-16T23:38:43Z",
+ "source": "results/design_atlas.json",
+ "design": "randomized",
+ "statistic": "delta * sqrt(n) / sigma",
+ "family": "dual-site(P_A,P_B)",
+ "gates": {
+  "conditional": {
+   "z80_fit": 12.569984878692914,
+   "residual_sd": 0.06977955585595359,
+   "z_all_cells_reach_80": 27.712812921102035,
+   "min_z_reaching_80": 9.797958971132712,
+   "max_z_below_80": 25.98076211353316,
+   "n_cells": 360,
+   "logistic_a": 2.0644781982019373,
+   "logistic_b": 0.33674927527976556
+  },
+  "marginal": {
+   "z80_fit": 70.80914849617504,
+   "residual_sd": 0.228790828287498,
+   "z_all_cells_reach_80": 193.98969044771422,
+   "min_z_reaching_80": 20.0,
+   "max_z_below_80": 173.20508075688772,
+   "n_cells": 360,
+   "logistic_a": 3.375975447075922,
+   "logistic_b": 0.6376804134221652
+  }
+ }
+}
