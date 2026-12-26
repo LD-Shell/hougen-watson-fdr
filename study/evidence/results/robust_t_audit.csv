@@ -1,0 +1,3 @@
+method,settings,over_10pct,worst_FDR,worst_scenario,design,n,sigma,main_peak,product_peak,null_min,null_max
+HC3 t (BY),320,7,0.4125,global_null,ofat,12,0.05,0.15291666666666667,0.05,0.0,0.4125
+HC3 t (BH),320,23,0.4825,global_null,ofat,12,0.05,0.16041666666666668,0.060625,0.0,0.4825

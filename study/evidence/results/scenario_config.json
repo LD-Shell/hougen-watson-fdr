@@ -1,0 +1,88 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "beamfeat": "0.9.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6"
+  },
+  "seed": "hw-cace-scenarios-v1",
+  "reps": 10000,
+  "noise": 0.1,
+  "records": 1680000,
+  "failed_fits": 0,
+  "cases": {
+    "no_adsorption": {
+      "rate_law": "dual-site(P_A,P_B)",
+      "exponent": 2,
+      "correlation": 0.95,
+      "strengths": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "correlation_0.80": {
+      "rate_law": "dual-site(P_A,P_B)",
+      "exponent": 2,
+      "correlation": 0.8,
+      "strengths": [
+        1,
+        1,
+        0.25,
+        0
+      ]
+    },
+    "correlation_0.50": {
+      "rate_law": "dual-site(P_A,P_B)",
+      "exponent": 2,
+      "correlation": 0.5,
+      "strengths": [
+        1,
+        1,
+        0.25,
+        0
+      ]
+    },
+    "single_site_0": {
+      "rate_law": "Eley-Rideal(P_A*,P_B)",
+      "exponent": 1,
+      "correlation": 0.95,
+      "strengths": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "single_site_0.25": {
+      "rate_law": "Eley-Rideal(P_A*,P_B)",
+      "exponent": 1,
+      "correlation": 0.95,
+      "strengths": [
+        1,
+        1,
+        0.25,
+        0
+      ]
+    },
+    "single_site_1": {
+      "rate_law": "Eley-Rideal(P_A*,P_B)",
+      "exponent": 1,
+      "correlation": 0.95,
+      "strengths": [
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "script_sha256": {
+    "design.py": "afade59bdd5ffd2585749eb88beafc85711d82466d1b2dc39cf59ee97a3a8363",
+    "scenarios.py": "4980307b9a78871785fadc8a5a74ef8137af8c359d129d8bc00f1fbc2ccb2715"
+  }
+}

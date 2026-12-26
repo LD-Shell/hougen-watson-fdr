@@ -1,0 +1,239 @@
+{
+  "method_records": 1280000,
+  "summary_records": 3200,
+  "campaigns": 128000,
+  "settings": 320,
+  "most_observed_null_errors": 30,
+  "trials": 400,
+  "mc95_wilson": [
+    0.05303774392284765,
+    0.10504770626130436
+  ],
+  "mc_note": "Pointwise simulation precision only. These intervals are not simultaneous.",
+  "methanol_water_planning": [
+    {
+      "T_C": 230.0,
+      "runs": 31,
+      "successes": 23,
+      "replicates": 100,
+      "power": 0.23,
+      "mc95_wilson": [
+        0.1584326588030345,
+        0.3215438302287377
+      ]
+    },
+    {
+      "T_C": 230.0,
+      "runs": 62,
+      "successes": 36,
+      "replicates": 100,
+      "power": 0.36,
+      "mc95_wilson": [
+        0.2727122040140433,
+        0.4576459754839126
+      ]
+    },
+    {
+      "T_C": 230.0,
+      "runs": 124,
+      "successes": 70,
+      "replicates": 100,
+      "power": 0.7,
+      "mc95_wilson": [
+        0.6041514536665333,
+        0.7810511470506722
+      ]
+    },
+    {
+      "T_C": 230.0,
+      "runs": 248,
+      "successes": 99,
+      "replicates": 100,
+      "power": 0.99,
+      "mc95_wilson": [
+        0.9455138038212947,
+        0.9982325679358593
+      ]
+    },
+    {
+      "T_C": 230.0,
+      "runs": 496,
+      "successes": 100,
+      "replicates": 100,
+      "power": 1.0,
+      "mc95_wilson": [
+        0.9630065017930143,
+        1.0
+      ]
+    },
+    {
+      "T_C": 240.0,
+      "runs": 29,
+      "successes": 21,
+      "replicates": 100,
+      "power": 0.21,
+      "mc95_wilson": [
+        0.14165654061915303,
+        0.2997996883408986
+      ]
+    },
+    {
+      "T_C": 240.0,
+      "runs": 58,
+      "successes": 39,
+      "replicates": 100,
+      "power": 0.39,
+      "mc95_wilson": [
+        0.3001687400639442,
+        0.4879698295415926
+      ]
+    },
+    {
+      "T_C": 240.0,
+      "runs": 116,
+      "successes": 78,
+      "replicates": 100,
+      "power": 0.78,
+      "mc95_wilson": [
+        0.6892964648501421,
+        0.849987176153946
+      ]
+    },
+    {
+      "T_C": 240.0,
+      "runs": 232,
+      "successes": 100,
+      "replicates": 100,
+      "power": 1.0,
+      "mc95_wilson": [
+        0.9630065017930143,
+        1.0
+      ]
+    },
+    {
+      "T_C": 240.0,
+      "runs": 464,
+      "successes": 100,
+      "replicates": 100,
+      "power": 1.0,
+      "mc95_wilson": [
+        0.9630065017930143,
+        1.0
+      ]
+    },
+    {
+      "T_C": 250.0,
+      "runs": 26,
+      "successes": 10,
+      "replicates": 100,
+      "power": 0.1,
+      "mc95_wilson": [
+        0.055229137060675094,
+        0.17436566150491345
+      ]
+    },
+    {
+      "T_C": 250.0,
+      "runs": 52,
+      "successes": 23,
+      "replicates": 100,
+      "power": 0.23,
+      "mc95_wilson": [
+        0.1584326588030345,
+        0.3215438302287377
+      ]
+    },
+    {
+      "T_C": 250.0,
+      "runs": 104,
+      "successes": 46,
+      "replicates": 100,
+      "power": 0.46,
+      "mc95_wilson": [
+        0.36560808309024106,
+        0.5573513967663178
+      ]
+    },
+    {
+      "T_C": 250.0,
+      "runs": 208,
+      "successes": 82,
+      "replicates": 100,
+      "power": 0.82,
+      "mc95_wilson": [
+        0.7333264161369927,
+        0.8829977450105364
+      ]
+    },
+    {
+      "T_C": 250.0,
+      "runs": 416,
+      "successes": 99,
+      "replicates": 100,
+      "power": 0.99,
+      "mc95_wilson": [
+        0.9455138038212947,
+        0.9982325679358593
+      ]
+    },
+    {
+      "T_C": 260.0,
+      "runs": 14,
+      "successes": 4,
+      "replicates": 100,
+      "power": 0.04,
+      "mc95_wilson": [
+        0.015663303991547615,
+        0.09837071435887917
+      ]
+    },
+    {
+      "T_C": 260.0,
+      "runs": 28,
+      "successes": 2,
+      "replicates": 100,
+      "power": 0.02,
+      "mc95_wilson": [
+        0.005501967550162357,
+        0.07001179072854387
+      ]
+    },
+    {
+      "T_C": 260.0,
+      "runs": 56,
+      "successes": 4,
+      "replicates": 100,
+      "power": 0.04,
+      "mc95_wilson": [
+        0.015663303991547615,
+        0.09837071435887917
+      ]
+    },
+    {
+      "T_C": 260.0,
+      "runs": 112,
+      "successes": 1,
+      "replicates": 100,
+      "power": 0.01,
+      "mc95_wilson": [
+        0.001767432064140646,
+        0.054486196178705294
+      ]
+    },
+    {
+      "T_C": 260.0,
+      "runs": 224,
+      "successes": 1,
+      "replicates": 100,
+      "power": 0.01,
+      "mc95_wilson": [
+        0.001767432064140646,
+        0.054486196178705294
+      ]
+    }
+  ],
+  "inputs": {
+    "calibration.json": "9a7804f56119ef91f3fefea28e4b5d871635e2df2cbf369489a000366a1fb20e",
+    "calibration_records.jsonl.gz": "2bf988125bf66c061a68f3ba5875f52d00c2e685badf2b88c74ef0c3d972954b"
+  }
+}

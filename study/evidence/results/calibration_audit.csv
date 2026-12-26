@@ -1,0 +1,11 @@
+method,settings,over_10pct,worst_FDR,worst_scenario,design,n,sigma,main_peak,product_peak,null_min,null_max
+FDR marginal (BY),320,85,0.4058333333333334,main,integral,12,0.05,0.4058333333333334,0.25875,0.0225,0.0675
+FDR marginal (BH),320,125,0.42125,main,integral,12,0.05,0.42125,0.261875,0.07,0.1425
+FDR conditional (BY),320,0,0.075,global_null,ofat,24,0.05,0.03583333333333333,0.01875,0.0,0.075
+FDR conditional (BH),320,29,0.125,global_null,lhs,192,0.05,0.06541666666666666,0.03375,0.0,0.125
+AIC,320,84,0.4225,global_null,lhs,12,0.1,0.19083333333333333,0.0625,0.2125,0.4225
+AICc,320,82,0.33,global_null,integral,192,0.1,0.15583333333333332,0.06625,0.1325,0.33
+BIC,320,45,0.3475,global_null,lhs,12,0.1,0.1875,0.06625,0.025,0.3475
+Wald t-test,320,9,0.6925,global_null,integral,12,0.1,0.2608333333333333,0.16604166666666664,0.005,0.6925
+Lasso-CV,320,320,0.4375,global_null,ofat,12,0.05,0.41041666666666665,0.24541666666666664,0.2525,0.4375
+No gate (forward),320,204,1.0,global_null,randomized,12,0.05,0.4554166666666667,0.2275,1.0,1.0
