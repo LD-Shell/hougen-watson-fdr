@@ -47,7 +47,7 @@ python3.12 -m venv .venv
 
 An alternative setup using uv is in `ENVIRONMENT.md`. After setup the command runs offline.
 
-The three article figures, supplementary Figures S1 and S2, optional graphical abstract and eight table bodies are written to `study/paper/`. The `HW_FIGURES` environment variable can redirect these outputs. The plots are generated directly from the archived analytical outputs. The same four unmodified Liberation Sans faces ship with the plotting script in `study/evidence/fonts/`, together with the SIL Open Font License. Use the separate PDF for each plot. The type is embedded and no bitmap conversion is needed.
+The three article figures, supplementary Figures S1 and S2 and eight table bodies are written to `study/paper/`. The `HW_FIGURES` environment variable can redirect these outputs. The plots are generated directly from the archived analytical outputs. The same four unmodified Liberation Sans faces ship with the plotting script in `study/evidence/fonts/`, together with the SIL Open Font License. Use the separate PDF for each plot. The type is embedded and no bitmap conversion is needed.
 
 ### Work through one experiment
 
@@ -57,7 +57,7 @@ From the repository root after environment setup, run the following.
 .venv/bin/python study/evidence/worked_example.py
 ```
 
-This short example uses the first paired simulation in the graphical abstract. It reproduces the additional pressure ranges in kPa, the adjusted two-sided *p*-value for C, the terms retained by each method and the ratio of fitted to true mass at both conversions. The full equation retains all four terms. Use `--replicate 37` to inspect a different campaign. Individual runs of this example illustrate the calculation. Table 2 reports the results over 10,000 campaigns.
+This short example uses the first paired simulation (replicate 0). It reproduces the additional pressure ranges in kPa, the adjusted two-sided *p*-value for C, the terms retained by each method and the ratio of fitted to true mass at both conversions. The full equation retains all four terms. Use `--replicate 37` to inspect a different campaign. Individual runs of this example illustrate the calculation. Table 2 reports the results over 10,000 campaigns.
 
 ### Second fit of the catalyst mass
 
@@ -111,7 +111,6 @@ Original results are under `results/`. All revision CSVs and JSON files below ar
 | Article §4, Figure 2, Table 2 and Table S8 | `design.py` saves all decisions in `design_records.csv.gz`. `summarize_design.py` creates `design_summary.csv`, `paired_differences.csv` and `design_geometry.csv`. `corner_check.py` adds the random corner control. `pressure_check.py` adds the 170 kPa design. `median_uncertainty.py` supplies 45 selection intervals and 60 median error intervals in `design_figure_intervals.csv` and the numerical contrasts in `median_uncertainty.csv`. |
 | Article §§4.5 and 6.1, Figure 3, Table S9 and supplement §S6.4 | `scenarios.py` saves all decisions for the six further cases in `scenario_records.csv.gz`, their summaries in `scenario_summary.csv` and the settings in `scenario_config.json`. Table S9 also takes the dual-site results without and with strong inhibition from `design_summary.csv`. The column `terms` gives the selected set for each simulation. |
 | Article §§2.3 and 4.3 and supplement §S6 | `pressure_check.py` checks the equivalence of two rate laws at constant pressure. The matched follow-up results are in `pressure_records.csv.gz`, `pressure_summary.csv` and `pressure_vs_coupled.csv`. Contrasts use the fixed-pressure follow-up minus continued coupling. |
-| Graphical abstract | `figures_tables.py` calls `design.allocate` for replicate zero with product strength 0.25 and a log-rate standard deviation of 0.10. It plots the partial pressures of A and C for runs 13–24 of the correlated and sequential D-optimal designs. The four numbered circles give the counts at the actual pressure pairs (3, 4, 4 and 1 in order of increasing A, then C). The stars mark the outlet at 80% conversion from `design.targets()`. The ranges span the median absolute percentage errors in `design_summary.csv` for the conditional BY test, BIC and AIC. The last panel uses `scenario_summary.csv` and gives the percentage of simulations with at least one false selection with the sequential design and no adsorption. |
 | Article §5.1 and supplement §S4.1 | `term_checks.py` repeats the three conditional screens on 24 pentane runs and computes full and selected unconstrained linearized regressions. `pentane_terms.csv` retains the original units for each transformation. Interpret coefficient signs within each model. |
 | Article §5 and Table 3 | `results/case_carr.json`, `results/case_methanol_measured.json` and `methanol_sensitivity.csv`. `methanol.py` uses the same raw tests for local and cross-temperature BY adjustments. |
 | Supplement §S7.3 and Figure S2 | `planning.py` writes `planning.csv`. Each point is a separate simulated campaign size. Points at each effect multiplier share draws at the same temperature and size. |

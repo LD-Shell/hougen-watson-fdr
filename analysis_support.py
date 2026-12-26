@@ -158,10 +158,6 @@ CAPTIONS = {
         "Figure S2",
         "Power to detect the water term under different assumptions about adsorption strength.",
     ),
-    "Graphical_abstract": (
-        "Graphical abstract",
-        "Mass errors under weak inhibition and false selections in a separate case without adsorption.",
-    ),
 }
 
 

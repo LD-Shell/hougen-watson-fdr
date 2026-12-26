@@ -4,8 +4,7 @@ All panels are vector drawings. Use HW_FIGURES to redirect output. Figure 2
 uses the median percentage errors from Table 2 with paired bootstrap intervals.
 Figure 3 shows three of the further cases in scenarios.py. The supplement compares
 two refits of the archived power study and gives the power calculations for
-methanol synthesis. The graphical abstract contrasts correlated and sequential
-D-optimal runs under weak inhibition with false selections when no species adsorbs.
+methanol synthesis.
 """
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
@@ -65,7 +64,7 @@ mpl.rcParams.update({
     "mathtext.it":FONT+":italic","mathtext.bf":FONT+":bold",
     "mathtext.bfit":FONT+":bold:italic","mathtext.sf":FONT,
     "mathtext.cal":FONT+":italic","mathtext.fallback":"stixsans","axes.labelsize":9.5,"axes.labelpad":4.0,
-    # Close the frame on every panel, including the graphical abstract.
+    # Close the frame on every panel.
     "axes.spines.top":True,"axes.spines.right":True,
     "axes.spines.bottom":True,"axes.spines.left":True,
     "axes.linewidth":.84,"axes.edgecolor":BLACK,"axes.axisbelow":True,
@@ -345,95 +344,6 @@ def powerplot():
                 Line2D([],[],lw=1.32,color=curve_color,label="Logistic fit")],.043,gap=2.0,handle=1.75)
     save(fig,"Figure_S1","Run count and the fitted 80% power threshold in randomized designs")
 
-def ga(d,c):
-    """Experimental design and adsorption term selection, at 130 x 52 mm.
-
-    Left. Runs 13--24 of replicate 0 under weak inhibition for the correlated
-    and the sequential D-optimal designs, and the range over the three selection
-    methods of the median error in catalyst mass. Right. Share of simulations with
-    a false adsorption term when no species adsorbs, for the D-optimal design.
-    """
-    delta,sigma,keys=.25,.10,("coupled","greedy_D")
-    part=d[(d.delta_C==delta)&(d.sigma==sigma)&d.method.isin(PREFIX)]
-    assert (part.n==ds.REPS).all() and len(part)==12
-    errors=[part[part.design==k].median_pct80.to_numpy() for k in keys]
-    none=c[(c.case=="no_adsorption")&(c.design=="greedy_D")].set_index("method").loc[list(PREFIX)]
-    assert (none.n==ds.REPS).all() and len(none)==len(PREFIX)
-    assert all(len(row)==len(PREFIX) for row in errors)
-    false=100*none.any_false.to_numpy()
-
-    seed=ds.cell_seed(ds.SEEDLABEL,delta,sigma,0)
-    arms=ds.allocate(np.random.default_rng(seed))
-    np.testing.assert_array_equal(arms["coupled"][:ds.N],arms["greedy_D"][:ds.N])
-    blocks=[100*arms[k][ds.N:,[0,2]] for k in keys]  # bar to kPa
-    outlet=100*ds.targets()[1,[0,2]]
-    np.testing.assert_allclose(outlet,[20,80])
-    corners,count=np.unique(blocks[1].round(6),axis=0,return_counts=True)
-    assert len(corners)==4 and np.isin(corners,[10,100]).all() and count.sum()==ds.N
-
-    # Coordinates are in points from the upper left corner. The page is 13 cm wide.
-    width,height=130/25.4*72,52/25.4*72
-    fig=plt.figure(figsize=(width/72,height/72))
-    ink,muted,rule="#142B40","#3F5063","#B9C6CD"
-    def loc(x,y):
-        return x/width,1-y/height
-    def text(x,y,label,size,color=ink,bold=True,ha="center",va="baseline",**kw):
-        fig.text(*loc(x,y),label,size=size,color=color,ha=ha,va=va,weight="bold" if bold else "normal",**kw)
-
-    # Left: simulated pressures of reactant A and product C. Preserve the
-    # exact coordinates of each simulated pressure pair, including repeats.
-    from matplotlib.patches import FancyArrowPatch
-    rust, accent = "#B44812", "#006399"
-    def line(x, y, x1, y1, lw=.65):
-        fig.add_artist(Line2D(*zip(loc(x,y),loc(x1,y1)),lw=lw,color=rule,
-                              solid_capstyle="butt",transform=fig.transFigure))
-    line(211, 6, 211, height-6)
-    text(106,13.5,"Weak product inhibition  •  12 new runs",10.1)
-    text(290,13.5,"No adsorption",10.65)
-    text(290,28.5,r"$D$-optimal design",9.1,muted)
-    side=68
-    bottom=101
-    centers=(60,159)
-    for i,cx in enumerate(centers):
-        text(cx,28.5,(r"Correlated $p_\mathrm{A}$ and $p_\mathrm{C}$",r"$D$-optimal design")[i],9.05,(muted,accent)[i])
-        ax=fig.add_axes([*loc(cx-side/2,bottom),side/width,side/height])
-        ax.set(xlim=(-6,116),ylim=(-6,116),xticks=[10,100],yticks=[10,100])
-        ax.tick_params(length=2.3,labelsize=7.9,pad=1.6)
-        if i==0:
-            ax.plot(*blocks[i].T,marker="o",ms=4.55,ls="none",mfc=muted,mec="white",mew=.43,zorder=3)
-        else:
-            ax.plot(*corners.T,marker="o",ms=11.2,ls="none",mfc=accent,mec=accent,mew=.38,zorder=3)
-            for (px,py),num in zip(corners,count):
-                ax.text(px,py,str(num),fontsize=8.1,ha="center",va="center",color="white",weight="bold",zorder=4)
-            ax.text(55,53,"Runs at each\npressure pair",ha="center",va="center",fontsize=7.9,color=muted,linespacing=1.05)
-        ax.plot(*outlet,marker="*",ms=10.5,ls="none",mfc=rust,mec="white",mew=.5,zorder=5)
-        if not i:
-            ax.text(30.7,82.5,"Outlet",size=7.35,color=rust,ha="left",va="center")
-        text(cx,111,r"$p_\mathrm{A}$ (kPa)",8.15,ink,False)
-        text(cx,128.7,f"{errors[i].min():.1f}–{errors[i].max():.1f}%",13.45,(muted,accent)[i])
-    fig.add_artist(FancyArrowPatch(loc(101,123.7),loc(119,123.7),arrowstyle="-|>",
-                                  shrinkA=0,shrinkB=0,mutation_scale=9,lw=1.06,
-                                  color=ink,transform=fig.transFigure))
-    text(8.6,bottom-side/2,r"$p_\mathrm{C}$ (kPa)",8.2,ink,False,va="center",rotation=90)
-    text(106,141.7,"Median absolute error in catalyst mass at 80% conversion",7.73,ink,False)
-
-    # Right: all selections are false in a separate no-adsorption simulation.
-    x0,w=266,96
-    ax=fig.add_axes([*loc(x0,bottom),w/width,side/height])
-    ax.set_xlim(0,52)
-    ax.set_ylim(2.58,-.58)
-    ax.set_yticks(range(3),["Permutation\n(HC3 + BY)","BIC","AIC"])
-    ax.tick_params(axis="y",length=0,pad=3.5,labelsize=8.35)
-    ax.set_xticks([0,20,40])
-    ax.tick_params(axis="x",length=2.2,labelsize=7.9,pad=1.8)
-    for j,(m,v) in enumerate(zip(PREFIX,false)):
-        ax.barh(j,v,height=.56,color=accent if m=="FL_BY" else GRAY,lw=0,zorder=2)
-        ax.text(v+1.6,j,f"{v:.1f}%",ha="left",va="center",size=10.1,weight="bold",color=ink)
-    text(290,126,"At least one false selection (%)",8.55)
-    text(290,139.9,"10,000 simulations per case",8.35,muted,False)
-    save(fig,"Graphical_abstract","Experimental design and adsorption term selection for Hougen–Watson kinetics")
-
-
 def tables(d,c):
     def fdr4(value):
         # Resolve decimal halfway cases consistently in the two FDR tables.
@@ -566,9 +476,8 @@ def generate():
     caseplot(c)
     planplot()
     powerplot()
-    ga(d,c)
     tables(d,c)
-    print("Wrote three article figures, two supplementary figures, one graphical abstract and eight editable table bodies to",OUT)
+    print("Wrote three article figures, two supplementary figures and eight editable table bodies to",OUT)
 
 def main():
     from tempfile import TemporaryDirectory
