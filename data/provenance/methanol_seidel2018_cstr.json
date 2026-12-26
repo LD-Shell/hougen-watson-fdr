@@ -1,0 +1,74 @@
+{
+ "name": "methanol_seidel2018_cstr",
+ "title": "Methanol synthesis on Cu/ZnO/Al2O3 (BASF S3-86): 140 steady-state runs in a gradientless micro-Berty CSTR",
+ "system": "CO/CO2/H2 to methanol and water (with the water-gas shift) over crushed commercial BASF S3-86 in a modified differential micro-Berty CSTR; reactor partial pressures equal outlet partial pressures",
+ "source": {
+  "dataset": {
+   "citation": "Slotboom, Y. (2020). Data for: Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3 catalyst [Data set]. Mendeley Data, V1.",
+   "doi": "10.17632/fxwg9nbz2z.1",
+   "url": "https://data.mendeley.com/datasets/fxwg9nbz2z/1",
+   "file": "Data_Methanol_Kinetics.csv (rows with Reactor == 1, No 1-140)",
+   "retrieved_utc": "2026-10-19T03:25:03Z",
+   "sha256_matches_repository": true
+  },
+  "article": {
+   "citation": "Slotboom, Y., Bos, M. J., Pieper, J., Vrieswijk, V., Likozar, B., Kersten, S. R. A., Brilman, D. W. F. (2020). Critical assessment of steady-state kinetic models for the synthesis of methanol over an industrial Cu/ZnO/Al2O3 catalyst. Chemical Engineering Journal 389, 124181.",
+   "doi": "10.1016/j.cej.2020.124181",
+   "published_conclusion_quoted": "the current dataset is not discriminating enough for regression of adsorption isotherms",
+   "published_conclusion_context": "Said of the combined 234-run dataset (these 140 CSTR runs and 94 plug-flow runs of their own) and of the new ten-parameter model they proposed: 'more experiments are needed, because the current dataset is not discriminating enough for regression of adsorption isotherms' (abstract)."
+  },
+  "original_experiments": {
+   "citation": "Seidel, C., Joerke, A., Vollbrecht, B., Seidel-Morgenstern, A., Kienle, A. (2018). Kinetic modeling of methanol synthesis from renewable resources. Chemical Engineering Science 175, 130-138 (supplementary Table 1, 140 stationary experiments; originally from the 2007 PhD thesis of B. Vollbrecht, Magdeburg).",
+   "doi": "10.1016/j.ces.2017.09.043",
+   "reactor_note": "Seidel et al. (2018) describe a modified differential CSTR of the Micro-Berty type with crushed catalyst to overcome mass-transfer limitations; the dataset Readme calls it a spinning basket."
+  }
+ },
+ "variables": {
+  "T_C": {
+   "unit": "degC"
+  },
+  "P_bar": {
+   "unit": "bar",
+   "meaning": "total pressure"
+  },
+  "P_CO2, P_CO, P_H2, P_MeOH, P_H2O": {
+   "unit": "bar",
+   "meaning": "outlet (= reactor) mole fraction x total pressure"
+  },
+  "rW_MeOH_mol_min": {
+   "unit": "mol/min",
+   "meaning": "methanol formation rate times catalyst mass, from the CSTR balance F_in gamma y_MeOH,out"
+  },
+  "beta_CO2, beta_CO": {
+   "unit": "-",
+   "meaning": "approach to equilibrium of the CO2 and CO hydrogenation routes from the gas composition"
+  },
+  "tos_d": {
+   "unit": "d",
+   "meaning": "time on stream"
+  }
+ },
+ "design_note": "Twelve feed compositions from CO-only to CO2-only (with H2 and N2) at 230, 240, 250, 258 and 260 degC and 30-70 bar. Outlet partial pressures follow from conversion, so the design is coupled: within an isotherm water and CO2 pressures correlate at about 0.9.",
+ "known_modifications_by_dataset_authors": "Compared row-by-row with the Seidel et al. (2018) supplementary table: zero inlet CO or CO2 replaced by 0.005 mol%, zero outlet H2O by 1e-4 mol%, outlet compositions renormalized; all differences <= 0.014 mol% (data/raw/methanol_slotboom2020_mendeley/SOURCE.json).",
+ "unconfirmed": [
+  "catalyst mass of the CSTR runs (not in the file; the screen needs it only to be constant)",
+  "whether catalyst activity changed over the 26 days on stream (checked in experiments/exp_case_methanol_measured.py via residuals against time on stream)"
+ ],
+ "licence": "Dataset CC BY 4.0 (Mendeley Data). The repository notes that further permission may be required for content identified as belonging to a third party; rows 1-140 originate from Seidel et al. (2018). The raw file is kept unmodified with attribution.",
+ "links": {
+  "dataset": "https://doi.org/10.17632/fxwg9nbz2z.1",
+  "article": "https://doi.org/10.1016/j.cej.2020.124181",
+  "original": "https://doi.org/10.1016/j.ces.2017.09.043"
+ },
+ "raw_files": [
+  {
+   "path": "data/raw/methanol_slotboom2020_mendeley/Data_Methanol_Kinetics.csv",
+   "sha256": "47a2b1db62ffddedef5d6f60da4568bb72e0cd0a1b69110d148a1c6add726e5f"
+  }
+ ],
+ "processed_file": {
+  "path": "data/processed/methanol_seidel2018_cstr.csv",
+  "sha256": "5188bc6986886707800a1475d0cc303b9ab6e2f77604d33aeaa0eab1ac406522"
+ },
+ "n_runs": 140
+}

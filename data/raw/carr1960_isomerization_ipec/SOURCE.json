@@ -1,0 +1,47 @@
+{
+  "dataset_short_name": "carr1960_isomerization_ipec",
+  "dataset_object": "isom (data/isom.rda inside the IPEC package); documented in man/isom.Rd",
+  "url": "https://cran.r-project.org/src/contrib/IPEC_1.1.2.tar.gz",
+  "landing_page": "https://CRAN.R-project.org/package=IPEC",
+  "retrieved_utc": "2026-10-19T02:47:12Z",
+  "license_as_stated": "License: GPL (>= 2)  [CRAN page shows: GPL-2 | GPL-3 [expanded from: GPL (>= 2)]]",
+  "license_source": "IPEC/DESCRIPTION inside IPEC_1.1.2.tar.gz; CRAN landing page",
+  "citation": "Shi, P., Ridland, P. M., Ratkowsky, D. A., & Li, Y. (2025). IPEC: Root Mean Square Curvature Calculation. R package version 1.1.2 (Date/Publication 2025-09-26). https://CRAN.R-project.org/package=IPEC. Data originally from: Carr, N. L. (1960). Kinetics of catalytic isomerization of n-pentane. Industrial & Engineering Chemistry, 52(5), 391-396. doi:10.1021/ie50605a025; via Bates, D. M., & Watts, D. G. (1988). Nonlinear Regression Analysis and Its Applications. Wiley. doi:10.1002/9780470316757.",
+  "doi": "10.1021/ie50605a025 (original experiment); 10.1002/9780470316757 (Bates & Watts book); package DOI 10.32614/CRAN.package.IPEC (resolves via doi.org to the CRAN page)",
+  "notes": "Only IPEC/DESCRIPTION, IPEC/data/isom.rda and IPEC/man/isom.Rd were extracted (tar, inside this folder); nothing was executed. Data object: 24 rows x 4 columns: y = experimental reaction rate (1/hr); x1 = partial pressure of hydrogen; x2 = partial pressure of n-pentane; x3 = partial pressure of isopentane (pressure units not stated in isom.Rd; psia per NRAIA). isom.Rd note: 'There were errors about the definitions of x2 and x3 in page 272 in Bates and Watts (1988). Here, we redefined them according to the paper of Carr (1960).' isom.Rd title field wrongly reads 'Data on Biochemical Oxygen Demand' (copy-paste error in the package). Column values equal NRAIA::Isom except row 15 x1 = 305.0 (NRAIA, forward, and Carr 1960 Table III all give 305.7, confirming 305.0 is an IPEC transcription slip). When IPEC 1.1.2 is superseded on CRAN, the tarball moves to https://cran.r-project.org/src/contrib/Archive/IPEC/IPEC_1.1.2.tar.gz.",
+  "files": [
+    {
+      "filename": "IPEC_1.1.2.tar.gz",
+      "sha256": "2d496239883f3af3d1068b1b30b00bb00a809d77fa5a10d8c9899b1e3d5a1596",
+      "bytes": 91465,
+      "url": "https://cran.r-project.org/src/contrib/IPEC_1.1.2.tar.gz"
+    },
+    {
+      "filename": "IPEC/DESCRIPTION",
+      "sha256": "495b64cfdf1963c5eba4ba97d9fa8e31a0314620fef33882ede8c498653d721c",
+      "bytes": 1203,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "IPEC/data/isom.rda",
+      "sha256": "745e02e248563c768c38c155232f974db0da391df63095ecc54d387966a11ce3",
+      "bytes": 581,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "IPEC/man/isom.Rd",
+      "sha256": "1f428937a45b444d041c1851461022d15973542ba7fafea46c20d5efd78b7e32",
+      "bytes": 1101,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    }
+  ],
+  "sha256": {
+    "IPEC_1.1.2.tar.gz": "2d496239883f3af3d1068b1b30b00bb00a809d77fa5a10d8c9899b1e3d5a1596",
+    "IPEC/DESCRIPTION": "495b64cfdf1963c5eba4ba97d9fa8e31a0314620fef33882ede8c498653d721c",
+    "IPEC/data/isom.rda": "745e02e248563c768c38c155232f974db0da391df63095ecc54d387966a11ce3",
+    "IPEC/man/isom.Rd": "1f428937a45b444d041c1851461022d15973542ba7fafea46c20d5efd78b7e32"
+  }
+}

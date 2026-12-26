@@ -1,0 +1,60 @@
+{
+  "name": "fogler_p10_16b",
+  "title": "Methylcyclohexane dehydrogenation over Pt/Al2O3: twelve differential-reactor rates from a textbook table",
+  "system": "methylcyclohexane (M) -> toluene (T) + 3 H2 over 0.3% Pt/Al2O3, differential catalytic reactor, hydrogen co-fed to suppress coking",
+  "source": {
+    "citation": "Fogler, H. S. (2016). Elements of Chemical Reaction Engineering, 5th ed. Pearson Education (Prentice Hall International Series in the Physical and Chemical Engineering Sciences). Problem P10-16B, Table P10-16B, p. 489. ISBN 978-0-13-388751-8.",
+    "isbn": "978-0-13-388751-8",
+    "location": "Chapter 10 Questions and Problems, Problem P10-16B, Table P10-16B 'Dehydrogenation of methylcyclohexane', page 489",
+    "original_data": {
+      "citation": "Sinfelt, J. H., Hurwitz, H., Shulman, R. A. (1960). Kinetics of methylcyclohexane dehydrogenation over Pt-Al2O3. The Journal of Physical Chemistry 64(10), 1559-1562.",
+      "doi": "10.1021/j100839a054",
+      "doi_verified": "Crossref API, 2026-10-18 (title, journal, volume 64, issue 10, pages 1559-1562, authors Sinfelt, Hurwitz, Shulman)",
+      "note": "Fogler cites this study as the source of the table. Compared on 2026-12-12 with Table I of the 1960 paper (p. 1560): Sinfelt et al. report fourteen runs at 315, 344 and 372 C with p_M 0.07-2.2 atm, p_H 1.1-4.1 atm and rates 0.0086-0.131 g-mol/(h g-cat), i.e. 0.0024-0.036 mol/(s kg-cat). None of the twelve (P_H2, P_M) pairs of the textbook table occurs among them, P_M of 3-4 atm and P_H2 of 0.5 atm lie outside those ranges, and every textbook rate (0.41-1.30 mol/(s kg-cat)) exceeds ten times the largest rate in Table I. The table is therefore treated as textbook data, not as the 1960 measurements. The 1960 paper describes its own rates by r = k'b p_M/(1 + b p_M), essentially independent of the hydrogen pressure (p. 1560)."
+    },
+    "rival_rate_laws_in_source": [
+      "(1) -r'_M = k P_M^alpha P_H2^beta",
+      "(2) -r'_M = k P_M / (1 + K_M P_M)",
+      "(3) -r'_M = k P_M P_H2 / (1 + K_M P_M)^2",
+      "(4) -r'_M = k P_M P_H2 / (1 + K_M P_M + K_H2 P_H2)"
+    ]
+  },
+  "variables": {
+    "P_H2": {
+      "unit": "atm",
+      "meaning": "hydrogen partial pressure"
+    },
+    "P_M": {
+      "unit": "atm",
+      "meaning": "methylcyclohexane partial pressure"
+    },
+    "rate": {
+      "unit": "mol toluene / (s kg-cat)",
+      "meaning": "toluene formation rate r'_T, equal to -r'_M by stoichiometry"
+    }
+  },
+  "n_runs": 12,
+  "design_note": "The twelve (P_H2, P_M) pairs are not a factorial or randomised design; P_M spans 0.05-4 atm and P_H2 0.5-4 atm.",
+  "transcription": {
+    "method": "Typed by hand from the table into data/raw/fogler_p10_16b/transcription.csv, then compared field by field with the numbers parsed by regular expression from a text extraction (pdftotext) of the same page; all 36 fields agreed.",
+    "date": "2026-10-18",
+    "checks": [
+      "double entry: typed values vs text-extracted values, 12 rows x 3 fields, 0 mismatches"
+    ]
+  },
+  "processing": "data/processed/fogler_p10_16b.csv adds a run index and renames columns; no unit conversion, no other change.",
+  "raw_files": [
+    {
+      "path": "data/raw/fogler_p10_16b/transcription.csv",
+      "sha256": "c0058aa386911b52eca1fcba1b68f67673e8f2e40d9cb6a68060f09833a3d168"
+    }
+  ],
+  "processed_file": {
+    "path": "data/processed/fogler_p10_16b.csv",
+    "sha256": "47e57aa21e3ea7259f1147921f5fc1ca33dc01153aa7188aea626bca1afb65ec"
+  },
+  "licence": "The source table is a textbook exercise. No textbook input rows are included in this repository. Use a local transcription as described in REPRODUCE.md.",
+  "links": {
+    "original_doi": "https://doi.org/10.1021/j100839a054"
+  }
+}

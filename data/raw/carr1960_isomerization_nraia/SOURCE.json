@@ -1,0 +1,439 @@
+{
+  "dataset_short_name": "carr1960_isomerization_nraia",
+  "dataset_object": "Isom (data/Isom.rda inside the NRAIA package); documented in man/Isom.Rd",
+  "url": "https://cran.r-project.org/src/contrib/Archive/NRAIA/NRAIA_0.9-8.tar.gz",
+  "landing_page": "https://cran.r-project.org/web/packages/NRAIA/index.html (package removed from CRAN, 'Archived on 2015-03-13'); archive index https://cran.r-project.org/src/contrib/Archive/NRAIA/ ; GitHub read-only mirror https://github.com/cran/NRAIA",
+  "retrieved_utc": "2026-10-19T02:45:26Z",
+  "license_as_stated": "License: GPL (>= 2)",
+  "license_source": "NRAIA/DESCRIPTION inside NRAIA_0.9-8.tar.gz (identical to https://raw.githubusercontent.com/cran/NRAIA/master/DESCRIPTION)",
+  "citation": "Bates, D. (R port) (2011). NRAIA: Data sets from \"Nonlinear Regression Analysis and Its Applications\". R package version 0.9-8 (Date/Publication 2011-04-09; archived from CRAN 2015-03-13). Data originally from: Carr, N. L. (1960). Kinetics of catalytic isomerization of n-pentane. Industrial & Engineering Chemistry, 52(5), 391-396. doi:10.1021/ie50605a025. As reproduced in: Bates, D. M., & Watts, D. G. (1988). Nonlinear Regression Analysis and Its Applications. New York: Wiley. ISBN 978-0-471-81643-0. doi:10.1002/9780470316757, Appendix 1 'Data Sets Used in Examples' (pp. 267-285, doi:10.1002/9780470316757.app1), section A1.5 Isomerization.",
+  "doi": "10.1021/ie50605a025 (original experiment); 10.1002/9780470316757 (Bates & Watts book); the R package itself has no DOI",
+  "notes": "The whole package tarball was unpacked with tar inside this folder (no absolute or '..' paths); nothing was executed. Data object: 24 rows x 4 columns: hyd = partial pressure of hydrogen (psia); n.pent = partial pressure of n-pentane (psia); iso.pen = partial pressure of isopentane (psia); rate = reaction rate for isomerization of n-pentane to isopentane (1/hr), units as stated in man/Isom.Rd. Isom.Rd cites 'Bates and Watts (1998)'; the book was published in 1988 (Crossref). Isom.Rd notes 'the model is mis-stated on page 272, x2 and x3 are reversed'. Value check: identical to forward::carr (Atkinson & Riani 2000, Table A.15) and Carr (1960) Table III in all 96 cells (including row 15 hydrogen = 305.7 psia); differs from IPEC::isom in that single cell (305.0 in IPEC).",
+  "files": [
+    {
+      "filename": "NRAIA_0.9-8.tar.gz",
+      "sha256": "159ebb66bb787ac16b32852647b8e726a59abd1d7624c9795cdae48d6bd2689b",
+      "bytes": 23578,
+      "url": "https://cran.r-project.org/src/contrib/Archive/NRAIA/NRAIA_0.9-8.tar.gz"
+    },
+    {
+      "filename": "NRAIA/ChangeLog",
+      "sha256": "8122d4b9ac9095771dc2d735e5d4708d810d9169f451cb1e5e280247633c9488",
+      "bytes": 1058,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/DESCRIPTION",
+      "sha256": "98341ec29c3ba3d2ac11bd7f3f657edbffe47fb4e2030574e6012112c5c52c43",
+      "bytes": 595,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/NAMESPACE",
+      "sha256": "7b5d489bd4dbc2fe81ac8c258b47b419a1275cea2c2cc8ab9054c5344aff00ec",
+      "bytes": 232,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/ToDo",
+      "sha256": "52087327687823deeeb4a2a06b374763411a6a9cd58fbf4ec3635b31d64f8143",
+      "bytes": 280,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/R/SSRichards.R",
+      "sha256": "e30ec248f856c9636e88d1615e37f0d059e6a67b74b4127a7c0b066062a8ca4f",
+      "bytes": 962,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/R/plotfit.R",
+      "sha256": "025da3dad3ec0bddf3d070fc2b67296323e9d1d14cc162115ccda3cc4b4f1cdd",
+      "bytes": 1965,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/R/profile.R",
+      "sha256": "b828e5cc0b74f90c6115c4a4b18bd0199d4c317d311e699858ba73c370aaf3a5",
+      "bytes": 10142,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/BOD2.rda",
+      "sha256": "5500d047ab599c707950032420e0640cf5d72121378897f1ae81d0400b7b130e",
+      "bytes": 241,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Chloride.rda",
+      "sha256": "ab9024c28613d2aef083146abe7ddd98e19896fc28274daa995c4aeebf8d8560",
+      "bytes": 422,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Coal.rda",
+      "sha256": "3c6dcd11ea8b6602ed01e90b85940b74a20fac7e3a2684400f0094df91cfedb4",
+      "bytes": 2014,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Ethyl.rda",
+      "sha256": "bc93e613b637222eaefc7de74ca314672cb8dbc4fe3f9b82c5d2f34be78530db",
+      "bytes": 325,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Isom.rda",
+      "sha256": "dfeeb5262f16b15a605f4a6fa6b83227a8fcfae23dd8e4bcdd18d7533dd98690",
+      "bytes": 621,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Leaves.rda",
+      "sha256": "369f2218a7623580f03cfc6f8ed73fbad2d5ab0ee224710d767f16f1217d2d66",
+      "bytes": 262,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Lipo.rda",
+      "sha256": "8d8217e1d2830d1597077d12c4c2e1419c6265f18e5f4939a23a945a2d50609d",
+      "bytes": 269,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Lubricant.rda",
+      "sha256": "f42572a126973c96dfa6bb4e899cba3042eec2215e5a479881c09332fa727e08",
+      "bytes": 946,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Nitren.rda",
+      "sha256": "def608ad6f705e9d97b25353a6cfb696e89df327bd4cb30dd39812f7f153dee0",
+      "bytes": 519,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Nitrite.rda",
+      "sha256": "d681adcbb36de50418ea81e5927f887333cc1bff6f0ea9099f5c7863c0f53a45",
+      "bytes": 440,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/O.xylene.rda",
+      "sha256": "f72011bac877d1bcf90d8d6f52868be0cc900dd6f03c880f31b6ff8feac28601",
+      "bytes": 967,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Oilshale.rda",
+      "sha256": "590026f4139042bc2cada9038155fb2dcc39ced5cbd15471db8cd8967a28312a",
+      "bytes": 633,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/PCB.rda",
+      "sha256": "74fa044f1b6e41caaad15e1f2b5602e19a5f3cc99685254f9089fb024ebb683b",
+      "bytes": 285,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Pinene.rda",
+      "sha256": "24d5b97dac0b2f975ba61618244759a3231229f8bd01cd90087097ea112d0005",
+      "bytes": 378,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Pinene2.rda",
+      "sha256": "5a83ecbea36e6ad5415164cdc734c58f914d29350b01722ef1b6b7a2d63e9757",
+      "bytes": 377,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Rumford.rda",
+      "sha256": "b73b80fc42ea1189b440a438f155a932857e07c1b4ae22a09166a1015109fe75",
+      "bytes": 238,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Sacch2.rda",
+      "sha256": "67b268561c4cdc89e938bd3b36dc926d5a387ac52957faee75914e2dc66877f4",
+      "bytes": 234,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Saccharin.rda",
+      "sha256": "a601d5a8357564a58a6dafb7ec48817bca124ad6a847bcce7cc68669cd86bebf",
+      "bytes": 247,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Sulfi.rda",
+      "sha256": "e3337573e24372049487ea236fab1554a7248cd2096283b37beed3ac9a0d6b33",
+      "bytes": 254,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Tetra.R",
+      "sha256": "207f89606f149dd7cbc31fb469b20b9942b486476a91f5194a68211f85118e31",
+      "bytes": 229,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/Tetra.rda",
+      "sha256": "9dbeaa3e8dc98999256faf34127dc7f2cf2d15b0a4e53be49602a122af51689e",
+      "bytes": 224,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/data/sPMMA.rda",
+      "sha256": "292ca9a34efe0a18b749c2b6d70226a841c316bd4c024b6f96c7791e783ec35a",
+      "bytes": 548,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/BOD2.Rd",
+      "sha256": "184460d21f53839a1386efea982f71a01acd185a2903a089f2cf4d42ecb752ee",
+      "bytes": 1245,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Chloride.Rd",
+      "sha256": "c44301bcddd62dd88f6d2c774969e128ae88f5886cf791129b34ada91f6d3c86",
+      "bytes": 2222,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Coal.Rd",
+      "sha256": "1730111d51dcd32d2eecf04d7870b26340c67fc36c4c21496f951b148556d36d",
+      "bytes": 2428,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Ethyl.Rd",
+      "sha256": "643882a945995bb81cca127f4aa845c8aaf630f9a774ef8ca4bd745df0471023",
+      "bytes": 1034,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Isom.Rd",
+      "sha256": "3ad9e7eb33b9b909dbf6804cc087b8bd1fa6a53c0bc3b1637919e57f940233a6",
+      "bytes": 1782,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Leaves.Rd",
+      "sha256": "2d552c67f64f16794019010350859719e3491dc6b90da36728c34cc2645657b8",
+      "bytes": 1465,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Lipo.Rd",
+      "sha256": "293dde23eef575185a307df6243da46b2dad84e73f70d71d5889ba09fd335b77",
+      "bytes": 975,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Lubricant.Rd",
+      "sha256": "23165b88c53fe0d02f3485674612b6c7b2aabe193375d7ce03f50bbeb8d40a75",
+      "bytes": 1043,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Nitren.Rd",
+      "sha256": "3c1748242d824a463c4dd6b1610672fc1fca8c16d3bc041585aadd49b991aa6d",
+      "bytes": 2670,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Nitrite.Rd",
+      "sha256": "747b40aa7f66714a7f54613d006c511fb13d020001a19b44b6076bf317af5fba",
+      "bytes": 933,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/O.xylene.Rd",
+      "sha256": "8b99c2f2ad94fa5c7aca891f8d0bc25b88197390c45c3c96f5ab8144b186a5b7",
+      "bytes": 1532,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Oilshale.Rd",
+      "sha256": "5d1f045bdceadd195c98e5a5d69ce66a155ac105cc0c4cf23e48a036ab3932e9",
+      "bytes": 780,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/PCB.Rd",
+      "sha256": "64ce4c516fcca6858be3034df56e86376c1ce3754e71fe81aa7b357c281149fb",
+      "bytes": 1579,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Pinene.Rd",
+      "sha256": "129c5a27ae273668350783a68cac9f588a9b7f236bd3d343b879cdc7338a6277",
+      "bytes": 1207,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Pinene2.Rd",
+      "sha256": "ed5561c9f8f5f9e3a2bf2234417b6d8ef0088a674c03c555d34ef6866f2d2830",
+      "bytes": 1260,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Rumford.Rd",
+      "sha256": "0472ea08d9bd47ef27a9929b84b10a0630fd13ea69e110c2f3ef4a35c3e7e967",
+      "bytes": 1013,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/SSRichards.Rd",
+      "sha256": "96248e920c17dec05788243c71764c453cfbdd4e00e4a30fc06fd5d3a4f04c9b",
+      "bytes": 1436,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Sacch2.Rd",
+      "sha256": "08c917c37af02b462104f05e8c63f37042a9b0b00c8c07022d771bc01ee161e7",
+      "bytes": 1219,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Saccharin.Rd",
+      "sha256": "f0a2b3a9f9ee5cd490faab71b0df19f0027722a962efb6b67041fd5271c907af",
+      "bytes": 857,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Sulfi.Rd",
+      "sha256": "9ef56d86d8550f255833f1f69d74d4c1f8d9aba898241b78fcc3d4eca1bff8c4",
+      "bytes": 1381,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/Tetra.Rd",
+      "sha256": "79e9a9f57b0e349772f10e1f13862b31dd10c5326dfdd68450c4e9988d6c0e91",
+      "bytes": 948,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/plotfit.Rd",
+      "sha256": "7fc0e871ff203b834dc0c68c1e5fd6e64e2802f02dcb9eecd604059f21cfe468",
+      "bytes": 929,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "NRAIA/man/sPMMA.Rd",
+      "sha256": "8989a193f175e7b4789095e9daf0e1353e324c0e374bcb681c86e0a8287fcf2c",
+      "bytes": 1136,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    }
+  ],
+  "sha256": {
+    "NRAIA_0.9-8.tar.gz": "159ebb66bb787ac16b32852647b8e726a59abd1d7624c9795cdae48d6bd2689b",
+    "NRAIA/ChangeLog": "8122d4b9ac9095771dc2d735e5d4708d810d9169f451cb1e5e280247633c9488",
+    "NRAIA/DESCRIPTION": "98341ec29c3ba3d2ac11bd7f3f657edbffe47fb4e2030574e6012112c5c52c43",
+    "NRAIA/NAMESPACE": "7b5d489bd4dbc2fe81ac8c258b47b419a1275cea2c2cc8ab9054c5344aff00ec",
+    "NRAIA/ToDo": "52087327687823deeeb4a2a06b374763411a6a9cd58fbf4ec3635b31d64f8143",
+    "NRAIA/R/SSRichards.R": "e30ec248f856c9636e88d1615e37f0d059e6a67b74b4127a7c0b066062a8ca4f",
+    "NRAIA/R/plotfit.R": "025da3dad3ec0bddf3d070fc2b67296323e9d1d14cc162115ccda3cc4b4f1cdd",
+    "NRAIA/R/profile.R": "b828e5cc0b74f90c6115c4a4b18bd0199d4c317d311e699858ba73c370aaf3a5",
+    "NRAIA/data/BOD2.rda": "5500d047ab599c707950032420e0640cf5d72121378897f1ae81d0400b7b130e",
+    "NRAIA/data/Chloride.rda": "ab9024c28613d2aef083146abe7ddd98e19896fc28274daa995c4aeebf8d8560",
+    "NRAIA/data/Coal.rda": "3c6dcd11ea8b6602ed01e90b85940b74a20fac7e3a2684400f0094df91cfedb4",
+    "NRAIA/data/Ethyl.rda": "bc93e613b637222eaefc7de74ca314672cb8dbc4fe3f9b82c5d2f34be78530db",
+    "NRAIA/data/Isom.rda": "dfeeb5262f16b15a605f4a6fa6b83227a8fcfae23dd8e4bcdd18d7533dd98690",
+    "NRAIA/data/Leaves.rda": "369f2218a7623580f03cfc6f8ed73fbad2d5ab0ee224710d767f16f1217d2d66",
+    "NRAIA/data/Lipo.rda": "8d8217e1d2830d1597077d12c4c2e1419c6265f18e5f4939a23a945a2d50609d",
+    "NRAIA/data/Lubricant.rda": "f42572a126973c96dfa6bb4e899cba3042eec2215e5a479881c09332fa727e08",
+    "NRAIA/data/Nitren.rda": "def608ad6f705e9d97b25353a6cfb696e89df327bd4cb30dd39812f7f153dee0",
+    "NRAIA/data/Nitrite.rda": "d681adcbb36de50418ea81e5927f887333cc1bff6f0ea9099f5c7863c0f53a45",
+    "NRAIA/data/O.xylene.rda": "f72011bac877d1bcf90d8d6f52868be0cc900dd6f03c880f31b6ff8feac28601",
+    "NRAIA/data/Oilshale.rda": "590026f4139042bc2cada9038155fb2dcc39ced5cbd15471db8cd8967a28312a",
+    "NRAIA/data/PCB.rda": "74fa044f1b6e41caaad15e1f2b5602e19a5f3cc99685254f9089fb024ebb683b",
+    "NRAIA/data/Pinene.rda": "24d5b97dac0b2f975ba61618244759a3231229f8bd01cd90087097ea112d0005",
+    "NRAIA/data/Pinene2.rda": "5a83ecbea36e6ad5415164cdc734c58f914d29350b01722ef1b6b7a2d63e9757",
+    "NRAIA/data/Rumford.rda": "b73b80fc42ea1189b440a438f155a932857e07c1b4ae22a09166a1015109fe75",
+    "NRAIA/data/Sacch2.rda": "67b268561c4cdc89e938bd3b36dc926d5a387ac52957faee75914e2dc66877f4",
+    "NRAIA/data/Saccharin.rda": "a601d5a8357564a58a6dafb7ec48817bca124ad6a847bcce7cc68669cd86bebf",
+    "NRAIA/data/Sulfi.rda": "e3337573e24372049487ea236fab1554a7248cd2096283b37beed3ac9a0d6b33",
+    "NRAIA/data/Tetra.R": "207f89606f149dd7cbc31fb469b20b9942b486476a91f5194a68211f85118e31",
+    "NRAIA/data/Tetra.rda": "9dbeaa3e8dc98999256faf34127dc7f2cf2d15b0a4e53be49602a122af51689e",
+    "NRAIA/data/sPMMA.rda": "292ca9a34efe0a18b749c2b6d70226a841c316bd4c024b6f96c7791e783ec35a",
+    "NRAIA/man/BOD2.Rd": "184460d21f53839a1386efea982f71a01acd185a2903a089f2cf4d42ecb752ee",
+    "NRAIA/man/Chloride.Rd": "c44301bcddd62dd88f6d2c774969e128ae88f5886cf791129b34ada91f6d3c86",
+    "NRAIA/man/Coal.Rd": "1730111d51dcd32d2eecf04d7870b26340c67fc36c4c21496f951b148556d36d",
+    "NRAIA/man/Ethyl.Rd": "643882a945995bb81cca127f4aa845c8aaf630f9a774ef8ca4bd745df0471023",
+    "NRAIA/man/Isom.Rd": "3ad9e7eb33b9b909dbf6804cc087b8bd1fa6a53c0bc3b1637919e57f940233a6",
+    "NRAIA/man/Leaves.Rd": "2d552c67f64f16794019010350859719e3491dc6b90da36728c34cc2645657b8",
+    "NRAIA/man/Lipo.Rd": "293dde23eef575185a307df6243da46b2dad84e73f70d71d5889ba09fd335b77",
+    "NRAIA/man/Lubricant.Rd": "23165b88c53fe0d02f3485674612b6c7b2aabe193375d7ce03f50bbeb8d40a75",
+    "NRAIA/man/Nitren.Rd": "3c1748242d824a463c4dd6b1610672fc1fca8c16d3bc041585aadd49b991aa6d",
+    "NRAIA/man/Nitrite.Rd": "747b40aa7f66714a7f54613d006c511fb13d020001a19b44b6076bf317af5fba",
+    "NRAIA/man/O.xylene.Rd": "8b99c2f2ad94fa5c7aca891f8d0bc25b88197390c45c3c96f5ab8144b186a5b7",
+    "NRAIA/man/Oilshale.Rd": "5d1f045bdceadd195c98e5a5d69ce66a155ac105cc0c4cf23e48a036ab3932e9",
+    "NRAIA/man/PCB.Rd": "64ce4c516fcca6858be3034df56e86376c1ce3754e71fe81aa7b357c281149fb",
+    "NRAIA/man/Pinene.Rd": "129c5a27ae273668350783a68cac9f588a9b7f236bd3d343b879cdc7338a6277",
+    "NRAIA/man/Pinene2.Rd": "ed5561c9f8f5f9e3a2bf2234417b6d8ef0088a674c03c555d34ef6866f2d2830",
+    "NRAIA/man/Rumford.Rd": "0472ea08d9bd47ef27a9929b84b10a0630fd13ea69e110c2f3ef4a35c3e7e967",
+    "NRAIA/man/SSRichards.Rd": "96248e920c17dec05788243c71764c453cfbdd4e00e4a30fc06fd5d3a4f04c9b",
+    "NRAIA/man/Sacch2.Rd": "08c917c37af02b462104f05e8c63f37042a9b0b00c8c07022d771bc01ee161e7",
+    "NRAIA/man/Saccharin.Rd": "f0a2b3a9f9ee5cd490faab71b0df19f0027722a962efb6b67041fd5271c907af",
+    "NRAIA/man/Sulfi.Rd": "9ef56d86d8550f255833f1f69d74d4c1f8d9aba898241b78fcc3d4eca1bff8c4",
+    "NRAIA/man/Tetra.Rd": "79e9a9f57b0e349772f10e1f13862b31dd10c5326dfdd68450c4e9988d6c0e91",
+    "NRAIA/man/plotfit.Rd": "7fc0e871ff203b834dc0c68c1e5fd6e64e2802f02dcb9eecd604059f21cfe468",
+    "NRAIA/man/sPMMA.Rd": "8989a193f175e7b4789095e9daf0e1353e324c0e374bcb681c86e0a8287fcf2c"
+  }
+}

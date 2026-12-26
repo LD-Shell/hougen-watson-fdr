@@ -1,0 +1,47 @@
+{
+  "dataset_short_name": "carr1960_isomerization_forward",
+  "dataset_object": "carr (data/carr.rda inside the forward package); documented in man/carr.Rd",
+  "url": "https://cran.r-project.org/src/contrib/forward_1.0.7.tar.gz",
+  "landing_page": "https://CRAN.R-project.org/package=forward",
+  "retrieved_utc": "2026-10-19T02:47:14Z",
+  "license_as_stated": "License: GPL-2",
+  "license_source": "forward/DESCRIPTION inside forward_1.0.7.tar.gz; CRAN landing page",
+  "citation": "Konis, K., Riani, M., Beath, K. (aut), Scrucca, L. (ctb) (2024). forward: Robust Analysis using Forward Search. R package version 1.0.7 (Date/Publication 2024-09-27). https://CRAN.R-project.org/package=forward. Dataset reference given in carr.Rd: Atkinson, A. C., & Riani, M. (2000). Robust Diagnostic Regression Analysis. New York: Springer, Table A.15. doi:10.1007/978-1-4612-1160-0. Data originally from: Carr, N. L. (1960). Kinetics of catalytic isomerization of n-pentane. Industrial & Engineering Chemistry, 52(5), 391-396. doi:10.1021/ie50605a025.",
+  "doi": "10.1021/ie50605a025 (original experiment); 10.1007/978-1-4612-1160-0 (Atkinson & Riani 2000); package DOI 10.32614/CRAN.package.forward (resolves via doi.org to the CRAN page)",
+  "notes": "Only forward/DESCRIPTION, forward/data/carr.rda and forward/man/carr.Rd were kept from the tarball (tar, inside this folder; two unrelated files extracted by mistake, data/kinetics.rda and man/kinetics.Rd, were deleted again); nothing was executed. Data object: 24 rows x 4 columns: hydrogen, npentane, isopentane = partial pressures (units not stated in carr.Rd; psia per NRAIA); rate = rate of disappearance of n-pentane (units not stated; 1/hr per NRAIA). Values identical to NRAIA::Isom in all 96 cells. When forward 1.0.7 is superseded on CRAN, the tarball moves to https://cran.r-project.org/src/contrib/Archive/forward/forward_1.0.7.tar.gz.",
+  "files": [
+    {
+      "filename": "forward_1.0.7.tar.gz",
+      "sha256": "541a3a3158b76e93fa1ed860bc1e758b2361efa0742b537fd8566430b73f95aa",
+      "bytes": 62649,
+      "url": "https://cran.r-project.org/src/contrib/forward_1.0.7.tar.gz"
+    },
+    {
+      "filename": "forward/DESCRIPTION",
+      "sha256": "786d192f728815a36a7dfce04af25ccddac6d73a1b821d7e03af12448c23259f",
+      "bytes": 1298,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "forward/data/carr.rda",
+      "sha256": "ca3bbbd8d9085d0b839d308d37240eb636c1076e13b014d16301145fa890b892",
+      "bytes": 600,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    },
+    {
+      "filename": "forward/man/carr.Rd",
+      "sha256": "be2bc92f0507df1fdc8d901bebaf4db04dbd77db1ec8384774b3d820ae085c2c",
+      "bytes": 708,
+      "url": null,
+      "origin": "extracted locally from the downloaded archive (tar -xzf inside this folder)"
+    }
+  ],
+  "sha256": {
+    "forward_1.0.7.tar.gz": "541a3a3158b76e93fa1ed860bc1e758b2361efa0742b537fd8566430b73f95aa",
+    "forward/DESCRIPTION": "786d192f728815a36a7dfce04af25ccddac6d73a1b821d7e03af12448c23259f",
+    "forward/data/carr.rda": "ca3bbbd8d9085d0b839d308d37240eb636c1076e13b014d16301145fa890b892",
+    "forward/man/carr.Rd": "be2bc92f0507df1fdc8d901bebaf4db04dbd77db1ec8384774b3d820ae085c2c"
+  }
+}
