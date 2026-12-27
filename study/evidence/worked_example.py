@@ -1,7 +1,8 @@
-"""Walk through one simulated 12 + 12 campaign from Figure 2 and Table 2.
+"""Walk through one simulated 12 + 12 campaign from Figure 4 and Table 2.
 
 Example: python study/evidence/worked_example.py
-Use --replicate 0..9999 to inspect another paired experiment.
+Figure 2 shows the pressures of replicate 0. Use --replicate 0..9999 to inspect
+another paired experiment.
 A single experiment illustrates the calculation. It cannot estimate power or FDR.
 """
 

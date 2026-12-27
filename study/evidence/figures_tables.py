@@ -1,8 +1,10 @@
 """Generate the figures and editable table inputs from analytical results.
 
 All panels are vector drawings. Use HW_FIGURES to redirect output. Figure 2
-uses the median percentage errors from Table 2 with paired bootstrap intervals.
-Figure 3 shows three of the further cases in scenarios.py. The supplement compares
+regenerates the pressures of the experiment in worked_example.py. Figure 3 shows
+the errors caused by omitted terms. Figure 4 uses the median percentage errors
+from Table 2 with paired bootstrap intervals. Figure 5 shows three of the further
+cases in scenarios.py. The supplement compares
 two refits of the archived power study and gives the power calculations for
 methanol synthesis.
 """
@@ -186,6 +188,138 @@ def calplot():
     compact_key(fig,names,.044)
     save(fig,"Figure_1","False discovery rate and power at five sample sizes")
 
+def spaceplot():
+    """One simulated experiment of worked_example.py in the plane of the pressures of A and C."""
+    from worked_example import designs,DELTA,SIGMA
+    import targeted as tg
+    rng=np.random.default_rng(ds.cell_seed(ds.SEEDLABEL,DELTA,SIGMA,0))
+    arms=designs(rng,0)
+    error=np.exp(SIGMA*rng.standard_normal(24))
+    first=arms["coupled"][:12]
+    K={s:v/.9 for s,v in zip(ds.SPECIES,(1.,1.,DELTA)) if v}
+    rates=ds.FAMILY.rate(ds.mapping(first),ds.A_TRUE,K)*error[:12]
+    aimed=tg.designs(first,rates,ds.FAMILY)
+    for name in ("weighted_Ds","weighted_Ds_170"):
+        arms[name]=np.vstack([first,aimed[name]])
+    fig,axes=plt.subplots(2,4,figsize=(WIDTH,3.95))
+    fig.subplots_adjust(left=.075,right=.992,bottom=.118,top=.925,hspace=.36,wspace=.13)
+    shade=mpl.colors.LinearSegmentedColormap.from_list("pB",["#FFFFFF","#A9CCE3","#2E7FB5","#0B3553"])
+    norm=mpl.colors.Normalize(10,100)
+    pitch=6.6  # kPa between runs drawn side by side
+    for k,(ax,arm,label) in enumerate(zip(axes.flat,SEVEN_ARMS,SEVEN_LABELS)):
+        panel(ax,"abcdefg"[k],label,dy=1.055)
+        new=100*arms[arm][12:]
+        assert len(new)==12 and np.array_equal(arms[arm][:12],first)
+        ax.scatter(100*first[:,0],100*first[:,2],s=9,c="#A3ABB1",linewidths=0,zorder=2)
+        for point in np.unique(new[:,[0,2]],axis=0):
+            same=new[(new[:,[0,2]]==point).all(axis=1)]
+            pB=np.sort(same[:,1])
+            cols=min(3,len(pB)); rows_=int(np.ceil(len(pB)/cols))
+            for i,b in enumerate(pB):
+                r,c=divmod(i,cols)
+                width=min(cols,len(pB)-r*cols)
+                ax.plot(point[0]+(c-(width-1)/2)*pitch,point[1]+((rows_-1)/2-r)*pitch,"s",ms=4.1,
+                        mfc=shade(norm(b)),mec=BLACK,mew=.55,zorder=3)
+        ax.plot(20,80,"*",ms=9.5,mfc=RED,mec="white",mew=.6,zorder=5)
+        ax.plot(42.5,42.5,"D",ms=4.8,mfc=RED,mec="white",mew=.6,zorder=5)
+        ax.set(xlim=(-6,116),ylim=(-6,116),xticks=[10,55,100],yticks=[10,55,100])
+        ax.set_aspect("equal")
+        if k%4: ax.set_yticklabels([])
+        else: ax.set_ylabel(r"$p_{\mathrm{C}}$ (kPa)",labelpad=1.5)
+        if k<3: ax.set_xticklabels([])
+        else: ax.set_xlabel(r"$p_{\mathrm{A}}$ (kPa)",labelpad=2)
+    info=axes[1,3]; info.set_axis_off()
+    box=info.get_position()
+    handles=[Line2D([],[],ls="none",marker="o",ms=3.2,mfc="#A3ABB1",mec="none",label="First 12 runs"),
+             Line2D([],[],ls="none",marker="s",ms=4.6,mfc=shade(.45),mec=BLACK,mew=.55,label="Next 12 runs"),
+             Line2D([],[],ls="none",marker="D",ms=5,mfc=RED,mec="white",mew=.6,label="Outlet, $x=0.5$"),
+             Line2D([],[],ls="none",marker="*",ms=9.5,mfc=RED,mec="white",mew=.6,label="Outlet, $x=0.8$")]
+    fig.legend(handles=handles,loc="upper left",bbox_to_anchor=(box.x0+.012,box.y1+.012),handletextpad=.5,labelspacing=.55,handlelength=1.1)
+    bar=fig.add_axes([box.x0+.022,box.y0+.075,box.width*.80,.026])
+    cb=fig.colorbar(mpl.cm.ScalarMappable(norm,shade),cax=bar,orientation="horizontal",ticks=[10,55,100])
+    cb.outline.set_linewidth(.7); cb.ax.tick_params(length=2.2,pad=2)
+    fig.text(box.x0+.022,box.y0+.117,r"$p_{\mathrm{B}}$, next runs (kPa)",size=8.6,ha="left",va="bottom")
+    save(fig,"Figure_2","Partial pressures in one simulated experiment with seven designs")
+
+def omission(x,delta,plug):
+    """Percentage error in catalyst mass when the term for C is omitted from the dual-site equation."""
+    z=np.linspace(0,x,4001) if plug else np.array([x])
+    p=1.7*np.stack([2-2*z,2-2*z,2*z])/(5-2*z)
+    reduced=1+(p[0]+p[1])/.9
+    drive=p[0]*p[1]
+    omit,true=(h**2/drive for h in (reduced,reduced+delta*p[2]/.9))
+    if plug: omit,true=(np.trapezoid(v,z) for v in (omit,true))
+    return float(np.squeeze(100*(omit/true-1)))
+
+GROUPS=(("A, B and C","#B4BCC2","A, B and C kept"),("C omitted","#EFA25C","C omitted"),("A omitted","#8E2B05","A omitted"),("Other","#13171B","Other"))
+def error_records():
+    """Signed errors after the conditional BY test and the full fit under weak inhibition."""
+    use=["delta_C","sigma","rep","design","method","terms","ratio80"]
+    d=pd.read_csv(R/"design_records.csv.gz",keep_default_na=False,usecols=use)
+    d=d[(d.delta_C==.25)&(d.sigma==.1)]
+    t=pd.read_csv(R/"targeted_records.csv.gz",keep_default_na=False,usecols=["case",*use[2:]])
+    t=t[(t.case=="dual_site_0.25_0.1")&(t.design=="weighted_Ds")]
+    d=pd.concat([d,t],ignore_index=True)
+    d=d[d.method.isin(["FL_BY","full"])]
+    d["error"]=100*(d.ratio80.astype(float)-1)
+    has={s:d.terms.str.contains(s) for s in "ABC"}
+    d["group"]="Other"
+    d.loc[has["A"]&has["B"]&has["C"],"group"]="A, B and C"
+    d.loc[has["A"]&has["B"]&~has["C"],"group"]="C omitted"
+    d.loc[~has["A"],"group"]="A omitted"
+    return d
+
+def errorplot():
+    d=error_records()
+    saved=pd.read_csv(R/"sizing_direction_terms.csv").query("case=='dual_site_0.25_0.1' and method=='FL_BY'")
+    saved=saved.set_index(["design","selected"]).n
+    for (arm,g),part in d[d.method=="FL_BY"].groupby(["design","group"]):
+        name={"C omitted":"A and B without C","A omitted":"without A","Other":"other"}.get(g,g)
+        assert len(part)==saved[arm,name]
+    fig=plt.figure(figsize=(WIDTH,3.45))
+    a=fig.add_axes([.082,.215,.325,.70])
+    panel(a,"a","Omission of C",dy=1.035)
+    x=np.linspace(.01,.95,95)
+    for delta,c in ((.25,BLUE),(1.,VIOLET)):
+        for plug,ls in ((False,"-"),(True,(0,(4,2)))):
+            a.plot(100*x,[omission(v,delta,plug) for v in x],color=c,ls=ls,lw=1.3)
+    a.axhline(0,c=GRAY,lw=.7)
+    for v in (.5,.8): a.axvline(100*v,c=LIGHT,lw=.8,zorder=0)
+    a.set(xlim=(0,97),ylim=(-82,4),xticks=[0,25,50,80],yticks=[-80,-60,-40,-20,0])
+    a.set_xlabel("Conversion of A (%)"); a.set_ylabel("Error in catalyst mass (%)",labelpad=2)
+    a.legend(handles=[Line2D([],[],color=BLUE,lw=1.3,label=r"$\delta_{\mathrm{C}}=0.25$"),Line2D([],[],color=VIOLET,lw=1.3,label=r"$\delta_{\mathrm{C}}=1$"),
+                      Line2D([],[],color=BLACK,lw=1.3,label="CSTR"),Line2D([],[],color=BLACK,lw=1.3,ls=(0,(4,2)),label="Plug flow")],
+             loc="lower left",bbox_to_anchor=(.04,.04),labelspacing=.35,handlelength=1.9)
+    edges=np.arange(-50,122.5,2.5)
+    cases=(("coupled","Correlated",.553,.362,(0,5,10)),("greedy_D","Sequential $D$",.384,.140,(0,10,20)),
+           ("weighted_Ds",TARGET,.215,.140,(0,15,30)))
+    for k,(arm,label,bottom,height,ticks) in enumerate(cases):
+        ax=fig.add_axes([.500,bottom,.488,height])
+        s=d[(d.design==arm)&(d.method=="FL_BY")]
+        f=d[(d.design==arm)&(d.method=="full")]
+        assert len(s)==len(f)==ds.REPS and (s.error>-50).all() and (s.error>120).sum()<=4 and f.error.between(-50,120).all()
+        base=np.zeros(len(edges)-1)
+        for g,c,_ in GROUPS:
+            h=np.histogram(s.error[s.group==g],edges)[0]*100/ds.REPS
+            ax.bar(edges[:-1],h,2.5,bottom=base,align="edge",color=c,linewidth=0,zorder=2)
+            base+=h
+        h=np.histogram(f.error,edges)[0]*100/ds.REPS
+        ax.stairs(h,edges,color=INK,lw=.95,zorder=3)
+        ax.set_ylim(0,1.12*max(base.max(),h.max()))
+        ax.set_yticks(ticks)
+        ax.axvline(0,c=GRAY,lw=.7,ls=(0,(4,2.8)),zorder=1)
+        ax.set_xlim(-50,120)
+        ax.set_xticks([-50,-25,0,25,50,75,100])
+        if k<2: ax.set_xticklabels([])
+        top=1-.055/height
+        ax.text(.60,top,"("+"bcd"[k]+")",weight="bold",size=9.7,ha="left",va="center",transform=ax.transAxes)
+        ax.annotate(label,xy=(.60,top),xycoords="axes fraction",xytext=(16,0),textcoords="offset points",ha="left",va="center",fontsize=9.2)
+    ax.set_xlabel("Signed error in catalyst mass at 80% conversion (%)")
+    fig.text(.443,.565,"Simulations (%)",rotation=90,ha="center",va="center",size=9.5)
+    from matplotlib.patches import Patch
+    fig.legend(handles=[*[Patch(color=c,label=name) for _,c,name in GROUPS[:3]],Line2D([],[],color=INK,lw=.95,label="Fit of all four terms")],loc="center",bbox_to_anchor=(.60,.035),ncols=4,columnspacing=1.5,handlelength=1.2,handletextpad=.5)
+    save(fig,"Figure_3","Error in catalyst mass from omitted adsorption terms")
+
 def with_new_designs(d):
     """Add the 170 kPa and targeted designs to the summary of the dual-site equation."""
     fixed=pd.read_csv(R/"pressure_summary.csv").assign(design="fixed")
@@ -235,14 +369,14 @@ def designplot(d):
     fig.text(.587,.553,"Product term selected (% of simulations)",ha="center",size=9.5)
     fig.text(.587,.061,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
     compact_key(fig,FITS,.021)
-    save(fig,"Figure_2","Term selection and error in catalyst mass for seven experimental designs")
+    save(fig,"Figure_4","Term selection and error in catalyst mass for seven experimental designs")
 
 def with_targeted_cases(c):
     return pd.concat([c,pd.read_csv(R/"targeted_summary.csv").rename(
         columns={"median_low80":"median_low","median_high80":"median_high"})],ignore_index=True)
 
 def caseplot(c):
-    """Three cases that differ from Figure 2 in the rate law, correlation or adsorption."""
+    """Three cases that differ from Figure 4 in the rate law, correlation or adsorption."""
     c=with_targeted_cases(c)
     arms=(*ARMS,"weighted_Ds","weighted_Ds_170")
     labels=(*ARMLABEL,TARGET,"170 kPa, targeted")
@@ -283,7 +417,7 @@ def caseplot(c):
     fig.text(left,.120,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
     fig.text((box.x0+box.x1)/2,.120,"Any term selected (%)",ha="center",size=9.5)
     compact_key(fig,FITS,.040)
-    save(fig,"Figure_3","Effect of experimental design for three further simulation cases")
+    save(fig,"Figure_5","Effect of experimental design for three further simulation cases")
 
 def planplot():
     source=pd.read_csv(R/"planning.csv")
@@ -546,12 +680,14 @@ def generate():
     c=pd.read_csv(R/"scenario_summary.csv")
     assert len(d)==len(c)==168 and (d.n==ds.REPS).all() and (c.n==ds.REPS).all()
     calplot()
+    spaceplot()
+    errorplot()
     designplot(d)
     caseplot(c)
     planplot()
     powerplot()
     tables(d,c)
-    print("Wrote three article figures, two supplementary figures and eleven editable table bodies to",OUT)
+    print("Wrote five article figures, two supplementary figures and eleven editable table bodies to",OUT)
 
 def main():
     from tempfile import TemporaryDirectory

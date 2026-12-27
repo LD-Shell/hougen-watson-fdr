@@ -1,4 +1,4 @@
-"""Monte Carlo uncertainty for Figure 2 and paired differences in medians.
+"""Monte Carlo uncertainty for Figure 4 and paired differences in medians.
 
 Resample complete matched campaigns and recompute each marginal median in
 every draw. All rules and designs at a given strength share the same indices.
@@ -188,7 +188,7 @@ def main(workers=3):
     df["hits"] = df.hits.astype("Int64")
     df.to_csv(R / "design_figure_intervals.csv", index=False)
     print(
-        "Figure 2 intervals for", len(estimates), "matched design, rule and strength combinations."
+        "Figure 4 intervals for", len(estimates), "matched design, rule and strength combinations."
     )
 
 
