@@ -1,0 +1,13 @@
+method,settings,above,clear,null_mean
+FDR marginal (BY),320,85,79,0.046375
+FDR marginal (BH),320,125,87,0.09903125
+FDR conditional (BY),320,0,0,0.044625
+FDR conditional (BH),320,29,0,0.092625
+AIC,320,84,84,0.30375
+AICc,320,82,81,0.23409375
+BIC,320,45,33,0.133625
+Wald t-test,320,9,7,0.06921875
+Lasso-CV,320,320,320,0.34396875
+No gate (forward),320,204,198,1.0
+HC3 t (BY),320,7,5,0.0548125
+Upper-tail BY,320,0,0,0.04496875

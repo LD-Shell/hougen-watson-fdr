@@ -1,0 +1,49 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "beamfeat": "0.9.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6"
+  },
+  "reps": 10000,
+  "permutations": 2000,
+  "arms": [
+    "Ds",
+    "weighted_D",
+    "weighted_Ds",
+    "weighted_Ds_170"
+  ],
+  "cases": [
+    "dual_site_0_0.05",
+    "dual_site_0_0.1",
+    "dual_site_0.25_0.05",
+    "dual_site_0.25_0.1",
+    "dual_site_1_0.05",
+    "dual_site_1_0.1",
+    "no_adsorption",
+    "correlation_0.80",
+    "correlation_0.50",
+    "single_site_0",
+    "single_site_0.25",
+    "single_site_1"
+  ],
+  "methods": [
+    "FL_BY",
+    "AIC",
+    "BIC",
+    "marginal_BY",
+    "HC3_t_BY",
+    "full",
+    "known"
+  ],
+  "records": 3360000,
+  "failed_fits": 0,
+  "script_sha256": {
+    "design.py": "afade59bdd5ffd2585749eb88beafc85711d82466d1b2dc39cf59ee97a3a8363",
+    "scenarios.py": "4980307b9a78871785fadc8a5a74ef8137af8c359d129d8bc00f1fbc2ccb2715",
+    "targeted.py": "e5de75250822062de464d5ba6eeb202bd212d7813d2e72a349cf28b23877416d"
+  }
+}

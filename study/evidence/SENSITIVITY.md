@@ -28,3 +28,7 @@ Report the number of nonpositive rates and the number of unusable data sets. A d
 ## Repeat the settings with the largest estimated FDR
 
 This additional check was specified after obtaining the upper-tail estimates on the original grid. The maximum for the upper-tail test occurred in two settings, a 96-run factorial and 48 runs at correlation 0.80. Both had no adsorption and log rate standard deviation 0.05. Repeat each setting with 5,000 independent data sets using new seed labels. Reuse the existing independent 5,000 repeats of the original maximum for the two-sided test (24 runs varying one factor at a time). Compute both tests for each repeat, verify the archived two-sided counts in the last case and report pointwise Wilson intervals. These calculations characterize three individual settings selected after examining the results. They do not provide simultaneous bounds for the entire grid.
+
+## Targeted designs with an additive error
+
+Repeat weak inhibition in the dual-site equation with the sequential D-optimal design and the two weighted designs of `targeted.py`, which ignore the additive error. Add two designs whose weights include the additive variance. Take both standard deviations as known and predict the rates from the first 12 runs. Use the same pressures, log errors, additive errors and permutation indices as in the previous section. Count experiments with a nonpositive rate as unusable and summarize the others.
