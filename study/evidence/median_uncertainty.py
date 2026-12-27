@@ -21,7 +21,8 @@ SEED = 143031
 ARMS = ("repeat", "coupled", "independent", "greedy_D")
 RULES = ("FL_BY", "BIC", "AIC")
 REPORTED = (*RULES, "full")
-GROUPS = [(d, m) for d in (*ARMS, "fixed") for m in REPORTED]
+TARGETED = ("weighted_Ds", "weighted_Ds_170")
+GROUPS = [(d, m) for d in (*ARMS, "fixed", *TARGETED) for m in REPORTED]
 
 
 def bootstrap(x, seed):
@@ -84,14 +85,16 @@ def contrasts(point, boot):
     def gain(first, second):
         return less(at[first], at[second])
 
-    for arm in (*ARMS, "fixed"):
-        for rule in REPORTED:
-            record(f"{arm}__{rule}", *at[arm, rule])
+    for arm, rule in GROUPS:
+        record(f"{arm}__{rule}", *at[arm, rule])
     pairs = [(("coupled", r), (arm, r)) for arm in ("independent", "greedy_D") for r in RULES]
     pairs += [((arm, "FL_BY"), (arm, r)) for arm in ARMS[1:] for r in ("BIC", "AIC")]
     pairs += [(("coupled", r), ("fixed", r)) for r in REPORTED]
     pairs += [(("fixed", r), ("greedy_D", r)) for r in REPORTED]
-    pairs += [((arm, "FL_BY"), (arm, "full")) for arm in (*ARMS, "fixed")]
+    pairs += [((arm, "FL_BY"), (arm, "full")) for arm in (*ARMS, "fixed", *TARGETED)]
+    pairs += [(("greedy_D", r), ("weighted_Ds", r)) for r in REPORTED]
+    pairs += [(("fixed", r), ("weighted_Ds_170", r)) for r in REPORTED]
+    pairs += [((arm, "FL_BY"), (arm, r)) for arm in TARGETED for r in ("BIC", "AIC")]
     for x, y in pairs:
         record("__".join(x) + " minus " + "__".join(y), *gain(x, y))
     # Change the design and then the rule, or the rule and then the design.
@@ -105,7 +108,7 @@ def contrasts(point, boot):
 
 
 def strength(job):
-    """Intervals for the twenty combinations of design and fitting method at one strength."""
+    """Intervals for every combination of design and fitting method at one strength."""
     delta, seed, x, y = job
     assert x.shape == y.shape == (REPS, len(GROUPS)) and np.isfinite(x).all()
     assert np.isin(y, [0, 1]).all()
@@ -143,11 +146,22 @@ def strength(job):
     return estimates, contrasts(p, b) if delta == 0.25 else None
 
 
+def targeted_records():
+    """Records of targeted.py for the three dual-site cases at a standard deviation of 0.10."""
+    d = pd.read_csv(
+        R / "targeted_records.csv.gz",
+        usecols=["case", "rep", "design", "method", "ratio80", "selected_C"],
+    )
+    strengths = {f"dual_site_{v:g}_0.1": v for v in (0.0, 0.25, 1.0)}
+    d = d[d.case.isin(strengths) & d.design.isin(TARGETED)]
+    return d.assign(delta_C=d.case.map(strengths), sigma=0.1).drop(columns="case")
+
+
 def main(workers=3):
     cols = ["delta_C", "sigma", "rep", "method", "ratio80", "selected_C"]
     d = pd.read_csv(R / "design_records.csv.gz", usecols=cols + ["design"])
     fixed = pd.read_csv(R / "pressure_records.csv.gz", usecols=cols).assign(design="fixed")
-    d = pd.concat([d, fixed], ignore_index=True)
+    d = pd.concat([d, fixed, targeted_records()], ignore_index=True)
     d = d[(d.sigma == 0.1) & d.method.isin(REPORTED)].copy()
     d["err"] = np.abs(d.ratio80 - 1) * 100
     jobs = []

@@ -86,12 +86,13 @@ ARMS = ("repeat","coupled","independent","greedy_D")
 ARMLABEL = ("Replication","Correlated",r"Independent $p_{\mathrm{C}}$","Sequential $D$")
 PREFIX = ("FL_BY","BIC","AIC")
 FITS = (*PREFIX,"full")
-FIVE_ARMS = (*ARMS,"fixed")
-FIVE_LABELS = (*ARMLABEL,"170 kPa")
+TARGET = r"Targeted at $p_{\mathrm{C}}$"
+SEVEN_ARMS = (*ARMS,"weighted_Ds","fixed","weighted_Ds_170")
+SEVEN_LABELS = (*ARMLABEL,TARGET,"170 kPa","170 kPa, targeted")
 METHODS = {
     # symbol, colour, face colour, legend label
-    "FL_BY":("s",RED,RED,"Conditional HC3 + BY"),
-    "marginal_BY":("o",BLUE,"white","Marginal + BY"),
+    "FL_BY":("s",RED,RED,"Conditional BY"),
+    "marginal_BY":("o",BLUE,"white","Marginal BY"),
     "BIC":("v",VIOLET,VIOLET,"BIC"),
     "AIC":("^",GREEN,"white","AIC"),
     "full":("o",INK,"white","All four terms")
@@ -126,6 +127,12 @@ def legend(fig,artists,cy,*,gap=1.6,handle=1.45):
     return fig.legend(handles=artists,loc="center",bbox_to_anchor=(.5,cy),
                       handlelength=handle,handletextpad=.48,ncols=len(artists),
                       columnspacing=gap,borderpad=0,markerscale=1.)
+def error_axis(ax,low,high,ticks):
+    """Logarithmic axis for errors that differ by more than a factor of ten."""
+    ax.set_xscale("log")
+    ax.set_xlim(low,high)
+    ax.set_xticks(ticks,[str(v) for v in ticks])
+    ax.xaxis.set_minor_locator(ticker.NullLocator())
 def panel(ax,letter,label,dy=1.07):
     ax.text(0,dy,"("+letter+")",weight="bold",size=9.7,
             ha="left",va="baseline",transform=ax.transAxes)
@@ -179,17 +186,21 @@ def calplot():
     compact_key(fig,names,.044)
     save(fig,"Figure_1","False discovery rate and power at five sample sizes")
 
-def with_fixed(d):
+def with_new_designs(d):
+    """Add the 170 kPa and targeted designs to the summary of the dual-site equation."""
     fixed=pd.read_csv(R/"pressure_summary.csv").assign(design="fixed")
-    return pd.concat([d,fixed],ignore_index=True)
+    t=pd.read_csv(R/"targeted_summary.csv")
+    main=t.case.str.extract(r"^dual_site_([\d.]+)_([\d.]+)$").astype(float)
+    t=t.assign(delta_C=main[0],sigma=main[1])[main[0].notna()]
+    return pd.concat([d,fixed,t],ignore_index=True)
 
 def designplot(d):
-    d=with_fixed(d)
-    fig,axes=plt.subplots(2,3,figsize=(WIDTH,5.62),gridspec_kw={"height_ratios":[.90,1.10]})
-    fig.subplots_adjust(left=.162,right=.988,bottom=.139,top=.931,hspace=.475,wspace=.17)
-    pos=np.arange(len(FIVE_ARMS))
+    d=with_new_designs(d)
+    fig,axes=plt.subplots(2,3,figsize=(WIDTH,6.75),gridspec_kw={"height_ratios":[.90,1.10]})
+    fig.subplots_adjust(left=.187,right=.988,bottom=.116,top=.943,hspace=.40,wspace=.15)
+    pos=np.arange(len(SEVEN_ARMS))
     bounds=pd.read_csv(R/"design_figure_intervals.csv")
-    assert len(bounds)==60 and (bounds.sigma==.1).all()
+    assert len(bounds)==84 and (bounds.sigma==.1).all()
     for j,(delta,sub) in enumerate(((0,"0"),(.25,"0.25"),(1,"1"))):
         part=d[(d.delta_C==delta)&(d.sigma==.1)]
         for i,metric in enumerate(("selected_C","median_pct80")):
@@ -197,7 +208,7 @@ def designplot(d):
             letter="abcdef"[3*i+j]
             panel(ax,letter,rf"$\delta_\mathrm{{C}}={sub}$",dy=1.061)
             ax.set_ylim(len(pos)-.47,-.53)
-            ax.set_yticks(pos,FIVE_LABELS if j==0 else [""]*len(pos))
+            ax.set_yticks(pos,SEVEN_LABELS if j==0 else [""]*len(pos))
             ax.tick_params(axis="y",length=0,pad=5,labelsize=8.5)
             for h in pos[1:]-.5:
                 ax.axhline(h,c=LIGHT,lw=.55,zorder=0)
@@ -205,14 +216,13 @@ def designplot(d):
                 ax.set_xlim(-4.5,104.5)
                 ax.set_xticks([0,25,50,75,100])
             else:
-                ax.set_xlim(-2,47)
-                ax.set_xticks([0,10,20,30,40])
+                error_axis(ax,1.05,56,[2,5,10,20,40])
             methods=PREFIX if i==0 else FITS
             offsets=(-.27,0,.27) if i==0 else (-.326,-.109,.109,.326)
             for offset,m in zip(offsets,methods):
-                a=part[part.method==m].set_index("design").loc[list(FIVE_ARMS)]
+                a=part[part.method==m].set_index("design").loc[list(SEVEN_ARMS)]
                 assert (a.n==ds.REPS).all()
-                b=bounds[(bounds.delta_C==delta)&(bounds.method==m)].set_index("design").loc[list(FIVE_ARMS)]
+                b=bounds[(bounds.delta_C==delta)&(bounds.method==m)].set_index("design").loc[list(SEVEN_ARMS)]
                 np.testing.assert_allclose(a[metric],b[metric])
                 prefix,scale=(("selection",100.),("median",1.))[i]
                 x=a[metric].to_numpy()*scale
@@ -222,36 +232,42 @@ def designplot(d):
                 assert (lo>ax.get_xlim()[0]).all() and (hi<ax.get_xlim()[1]).all()
                 ax.errorbar(x,pos+offset,xerr=err,**mark(METHODS[m],3.78),
                             ls="none",elinewidth=.85,capsize=1.63,zorder=3)
-    fig.text(.575,.575,"Product term selected (% of simulations)",ha="center",size=9.5)
-    fig.text(.575,.074,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
-    compact_key(fig,FITS,.026)
-    save(fig,"Figure_2","Term selection and error in catalyst mass for five experimental designs")
+    fig.text(.587,.553,"Product term selected (% of simulations)",ha="center",size=9.5)
+    fig.text(.587,.061,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
+    compact_key(fig,FITS,.021)
+    save(fig,"Figure_2","Term selection and error in catalyst mass for seven experimental designs")
+
+def with_targeted_cases(c):
+    return pd.concat([c,pd.read_csv(R/"targeted_summary.csv").rename(
+        columns={"median_low80":"median_low","median_high80":"median_high"})],ignore_index=True)
 
 def caseplot(c):
     """Three cases that differ from Figure 2 in the rate law, correlation or adsorption."""
-    fig,axes=plt.subplots(1,3,figsize=(WIDTH,2.83))
-    fig.subplots_adjust(left=.162,right=.988,bottom=.28,top=.871,wspace=.17)
-    pos=np.arange(4)
+    c=with_targeted_cases(c)
+    arms=(*ARMS,"weighted_Ds","weighted_Ds_170")
+    labels=(*ARMLABEL,TARGET,"170 kPa, targeted")
+    fig,axes=plt.subplots(1,3,figsize=(WIDTH,3.50))
+    fig.subplots_adjust(left=.187,right=.988,bottom=.226,top=.896,wspace=.15)
+    pos=np.arange(len(arms))
     panels=(("single_site_0.25","Single-site equation","median_pct80"),
             ("correlation_0.50",r"$\rho=0.50$","median_pct80"),
             ("no_adsorption","No adsorption","any_false"))
     for i,(ax,(case,title,metric)) in enumerate(zip(axes,panels)):
         panel(ax,"abc"[i],title,dy=1.075)
-        ax.set_ylim(3.53,-.53)
-        ax.set_yticks(pos,ARMLABEL if i==0 else [""]*4)
+        ax.set_ylim(len(pos)-.47,-.53)
+        ax.set_yticks(pos,labels if i==0 else [""]*len(pos))
         ax.tick_params(axis="y",length=0,pad=5,labelsize=8.5)
-        for h in (.5,1.5,2.5):
+        for h in pos[1:]-.5:
             ax.axhline(h,c=LIGHT,lw=.55,zorder=0)
         if metric=="median_pct80":
-            ax.set_xlim(-1,23.5)
-            ax.set_xticks([0,5,10,15,20])
+            error_axis(ax,1.5,27,[2,5,10,20])
         else:
             ax.set_xlim(-1.8,42)
             ax.set_xticks([0,10,20,30,40])
         methods=FITS if i<2 else PREFIX
         offsets=(-.326,-.109,.109,.326) if i<2 else (-.27,0,.27)
         for offset,m in zip(offsets,methods):
-            a=c[(c.case==case)&(c.method==m)].set_index("design").loc[list(ARMS)]
+            a=c[(c.case==case)&(c.method==m)].set_index("design").loc[list(arms)]
             assert (a.n==ds.REPS).all()
             if metric=="median_pct80":
                 x,lo,hi=(a[v].to_numpy() for v in (metric,"median_low","median_high"))
@@ -264,9 +280,9 @@ def caseplot(c):
                         ls="none",elinewidth=.85,capsize=1.63,zorder=3)
     left=(axes[0].get_position().x0+axes[1].get_position().x1)/2
     box=axes[2].get_position()
-    fig.text(left,.150,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
-    fig.text((box.x0+box.x1)/2,.150,"Any term selected (%)",ha="center",size=9.5)
-    compact_key(fig,FITS,.047)
+    fig.text(left,.120,"Median absolute percentage error in catalyst mass (%)",ha="center",size=9.5)
+    fig.text((box.x0+box.x1)/2,.120,"Any term selected (%)",ha="center",size=9.5)
+    compact_key(fig,FITS,.040)
     save(fig,"Figure_3","Effect of experimental design for three further simulation cases")
 
 def planplot():
@@ -335,8 +351,8 @@ def powerplot():
         # A thin white edge separates the curve from dense symbols in grayscale.
         a.plot(z,fit,color="white",lw=1.99,zorder=3.5)
         a.plot(z,fit,color=curve_color,lw=1.32,zorder=4)
-        a.text(row_.z80*1.42,.19,rf"$z_{{80}}={row_.z80:.1f}$",fontsize=9,va="center")
-    fig.text(.535,.141,r"Scaled adsorption strength,  $z=\delta_\mathrm{B}\sqrt{n}/\sigma$",
+        a.text(row_.z80*1.42,.19,rf"$\psi_{{80}}={row_.z80:.1f}$",fontsize=9,va="center")
+    fig.text(.535,.141,r"Scaled adsorption strength,  $\psi=\delta_\mathrm{B}\sqrt{n}/\sigma$",
              size=9.5,ha="center")
     legend(fig,[Line2D([],[],ls="none",color=BLACK,marker="^",mec=BLACK,mfc="white",
                        ms=4.45,mew=.88,label="12 or 16 runs"),
@@ -358,19 +374,24 @@ def tables(d,c):
                                   "FDR conditional (BH)","HC3 t (BY)","AIC","AICc","BIC","Wald t-test",
                                   "Lasso-CV","No gate (forward)"]
     assert (cal.settings==320).all()
+    clear=pd.read_csv(R/"calibration_exceedance.csv").set_index("method")
+    np.testing.assert_array_equal(clear.above[cal.method],cal.over_10pct)
     primary=[row([n,fdr4(r.main_peak),fdr4(r.product_peak),fdr4(r.null_max),
-                  r.over_10pct]) for n,r in zip(names,cal.itertuples())]
+                  r.over_10pct,clear.clear[r.method]]) for n,r in zip(names,cal.itertuples())]
     tails=pd.read_csv(R/"sensitivity/direction_settings.csv")
     assert len(tails)==320 and not tails.duplicated(["scenario","design","n","sigma"]).any()
     worst=tails.groupby("scenario")[["two_FDP","upper_FDP"]].max()
     ordered=worst.loc[["main","product_inhibition","global_null"]]
     np.testing.assert_allclose(ordered.two_FDP,[cal.loc[2,k] for k in ("main_peak","product_peak","null_max")])
     primary.insert(3,row(["Upper-tail BY",*map(fdr4,ordered.upper_FDP),
-                          int((tails.upper_FDP>.10+1e-12).sum())]))
+                          *clear.loc["Upper-tail BY",["above","clear"]]]))
     rows("Calibration",primary)
     parts=[]
-    designs=with_fixed(d)
-    for k,(a,al) in enumerate(zip(FIVE_ARMS,FIVE_LABELS)):
+    designs=with_new_designs(d)
+    direction=pd.read_csv(R/"sizing_direction.csv").set_index(["case","design","method"])
+    for k,(a,al) in enumerate((("coupled","Correlated"),("greedy_D",r"Sequential $D$"),
+                               ("weighted_Ds",r"Targeted at $p_{\rm C}$"),("fixed","170 kPa"),
+                               ("weighted_Ds_170","170 kPa, targeted"))):
         if k: parts.append(r"\addlinespace[3pt]")
         weak=designs[(designs.delta_C==.25)&(designs.sigma==.1)&(designs.design==a)].set_index("method")
         for j,m in enumerate(FITS):
@@ -378,8 +399,9 @@ def tables(d,c):
             selection=(["---"]*3 if m=="full" else
                        [fdr4(ss.FDP),f"{ss.selected_C:.3f}",f"{ss.exact:.3f}"])
             parts.append(row([al if j==0 else "",("Test","BIC","AIC","All")[j],*selection,
-                              f"{ss.abs_log50:.3f}",f"{ss.abs_log80:.3f}",
-                              f"{ss.median_pct50:.1f}",f"{ss.median_pct80:.1f}"]))
+                              f"{ss.median_pct50:.1f}",f"{ss.median_pct80:.1f}",
+                              f"{direction.loc[('dual_site_0.25_0.1',a,m),'p90_pct80']:.1f}",
+                              f"{100*direction.loc[('dual_site_0.25_0.1',a,m),'too_small']:.0f}"]))
     rows("Design",parts)
     meth=pd.read_csv(R/"methanol_sensitivity.csv")
     parts=[]
@@ -405,15 +427,36 @@ def tables(d,c):
         if k: parts.append(r"\addlinespace[3pt]")
         weak=d[(d.delta_C==.25)&(d.design==a)].set_index(["sigma","method"])
         for j,m in enumerate(["FL_BY","HC3_t_BY","marginal_BY","BIC","AIC","full","known"]):
-            ml=["Conditional BY",r"HC3 $t$ + BY","Marginal BY","BIC","AIC","All terms","Known terms"][j]
+            ml=["Conditional BY",r"HC3 $t$ + BY","Marginal BY","BIC","AIC","All four terms","A, B and C only"][j]
             vals=[]
             for s in (.05,.1):
                 q=weak.loc[(s,m)]
                 vals+=["---" if m in ("full","known") else f"{q.selected_C:.3f}",
-                       f"{q.abs_log80:.3f}",f"{q.median_pct80:.1f}"]
+                       f"{q.median_pct80:.1f}",f"{q.p90_pct80:.1f}"]
             parts.append(row([ARMLABEL[k] if j==0 else "",ml]+vals))
     rows("Further",parts)
-    # Table S9 holds every case at a standard deviation of 0.10 except weak inhibition in Table S8.
+    # Criteria for choosing the additional runs.
+    t=pd.read_csv(R/"targeted_summary.csv")
+    earlier=pd.concat([d.assign(case=[f"dual_site_{x:g}_{s:g}" for x,s in zip(d.delta_C,d.sigma)]),c],
+                      ignore_index=True)
+    every=pd.concat([earlier[earlier.design=="greedy_D"],t]).set_index(["case","design","method"])
+    parts=[]
+    for k,(case,name) in enumerate((
+            ("dual_site_0.25_0.1",r"Dual-site, $\delta_{\rm C}=0.25$, $\sigma=0.10$"),
+            ("dual_site_0.25_0.05",r"Dual-site, $\delta_{\rm C}=0.25$, $\sigma=0.05$"),
+            ("dual_site_0_0.1",r"Dual-site, $\delta_{\rm C}=0$, $\sigma=0.10$"),
+            ("no_adsorption",r"Dual-site, no adsorption, $\sigma=0.10$"),
+            ("single_site_0.25",r"Single-site, $\delta_{\rm C}=0.25$, $\sigma=0.10$"))):
+        if k: parts.append(r"\addlinespace[2pt]")
+        parts.append(r"\multicolumn{8}{@{}l}{\emph{"+name+r"}}\\")
+        for a,al in (("greedy_D","$D$, unweighted"),("weighted_D","$D$, weighted"),
+                     ("Ds","$D_s$, unweighted"),("weighted_Ds","$D_s$, weighted"),
+                     ("weighted_Ds_170","$D_s$, weighted, 170 kPa")):
+            q=[every.loc[(case,a,m)] for m in ("FL_BY","BIC","full")]
+            parts.append(row([al]+[f"{v.selected_C:.3f}" for v in q[:2]]+[fdr4(v.FDP) for v in q[:2]]+
+                             [f"{v.median_pct80:.1f}" for v in q]))
+    rows("Targeted",parts)
+    # Every case at a standard deviation of 0.10 except weak inhibition, which is in Table S9.
     weak=r"$\delta_{\rm C}=0.25$"
     blocks=[(r"Dual-site, $\rho=0.95$, $\delta_{\rm C}=0$",0.),
             (r"Dual-site, $\rho=0.95$, $\delta_{\rm C}=1$",1.),
@@ -423,19 +466,20 @@ def tables(d,c):
             (r"Single-site, $\rho=0.95$, $\delta_{\rm C}=0$","single_site_0"),
             (r"Single-site, $\rho=0.95$, "+weak,"single_site_0.25"),
             (r"Single-site, $\rho=0.95$, $\delta_{\rm C}=1$","single_site_1")]
-    first=d[d.sigma==.1].set_index(["delta_C","design","method"])
-    further=c.set_index(["case","design","method"])
+    first=with_new_designs(d).query("sigma==.1").set_index(["delta_C","design","method"])
+    further=with_targeted_cases(c).set_index(["case","design","method"])
     assert (further.n==ds.REPS).all()
     parts=[]
     for k,(name,key) in enumerate(blocks):
         if k: parts.append(r"\addlinespace[2pt]")
         parts.append(r"\multicolumn{11}{@{}l}{\emph{"+name+r"}}\\")
         grid=first if isinstance(key,float) else further
-        for a,al in zip(ARMS,ARMLABEL):
+        for a,al in (*zip(ARMS,ARMLABEL),("weighted_Ds",r"Targeted at $p_{\rm C}$"),
+                     ("weighted_Ds_170","170 kPa, targeted")):
             q=[grid.loc[(key,a,m)] for m in PREFIX]
-            every=grid.loc[(key,a,"full")]
+            whole=grid.loc[(key,a,"full")]
             parts.append(row([al]+[f"{v.selected_C:.3f}" for v in q]+[fdr4(v.FDP) for v in q]+
-                             [f"{v.median_pct80:.1f}" for v in q+[every]]))
+                             [f"{v.median_pct80:.1f}" for v in q+[whole]]))
     rows("Cases",parts)
     cases={
         "weak_correlated":("Weak",2,"Correlated"),
@@ -465,6 +509,36 @@ def tables(d,c):
                               f"{ss.base_C:.4f}",f"{ss.mixed_C:.4f}",
                               fdr4(ss.base_FDP),fdr4(ss.mixed_FDP)]))
     rows("Noise",parts)
+    # Designs under the additive error, with weights that ignore or include it.
+    t=pd.read_csv(R/"sensitivity/targeted_noise.csv").set_index(["level","design"])
+    assert (t.attempts==ds.REPS).all()
+    parts=[]
+    for k,level in enumerate((.01,.05)):
+        if k: parts.append(r"\addlinespace[3pt]")
+        for a,al in (("greedy_D",r"$D$, unweighted"),("weighted_D",r"$D$, weighted by $1/\widehat H^2$"),
+                     ("weighted_D_error","$D$, weighted by the full variance"),
+                     ("weighted_Ds",r"$D_s$, weighted by $1/\widehat H^2$"),
+                     ("weighted_Ds_error","$D_s$, weighted by the full variance")):
+            v=t.loc[(level,a)]
+            parts.append(row([int(100*level) if a=="greedy_D" else "",al,f"{v.attempts-v.usable:,.0f}",
+                              f"{v.selected_C:.3f}",fdr4(v.FDP),f"{v.test80:.1f}",f"{v.full80:.1f}"]))
+    rows("TargetedNoise",parts)
+    # Runs at the outlet composition and a negative correlation.
+    t=pd.read_csv(R/"operating_point.csv").set_index(["study","design","method"])
+    assert (t.n==ds.REPS).all()
+    parts=[]
+    for k,(study,name,arms) in enumerate((
+            ("dual_site",r"Dual-site, $\rho=0.95$",(("greedy_D",r"Sequential $D$"),("outlet","Outlet composition"))),
+            ("single_site",r"Single-site, $\rho=0.95$",(("greedy_D",r"Sequential $D$"),("outlet","Outlet composition"))),
+            ("negative",r"Dual-site, $\rho=-0.95$",tuple(zip(ARMS,ARMLABEL))))):
+        if k: parts.append(r"\addlinespace[2pt]")
+        parts.append(r"\multicolumn{11}{@{}l}{\emph{"+name+r"}}\\")
+        for a,al in arms:
+            v={m:t.loc[(study,a,m)] for m in ("FL_BY","BIC","full")}
+            parts.append(row([al]+[f"{v[m].selected_C:.3f}" for m in ("FL_BY","BIC")]+
+                             [f"{x.median_pct50:.1f}" for x in v.values()]+[f"{x.median_pct80:.1f}" for x in v.values()]+
+                             [f"{v[m].p90_pct80:.1f}" for m in ("FL_BY","full")]))
+    rows("Outlet",parts)
 
 def generate():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -477,7 +551,7 @@ def generate():
     planplot()
     powerplot()
     tables(d,c)
-    print("Wrote three article figures, two supplementary figures and eight editable table bodies to",OUT)
+    print("Wrote three article figures, two supplementary figures and eleven editable table bodies to",OUT)
 
 def main():
     from tempfile import TemporaryDirectory
