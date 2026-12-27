@@ -142,7 +142,7 @@ CAPTIONS = {
     ),
     "EDA_designs": (
         "Simulated experiment",
-        "Five choices for the next 12 runs. The star marks the outlet at 80% conversion.",
+        "Seven choices for the next 12 runs. The star marks the outlet at 80% conversion.",
     ),
     "Figure_1": ("Figure 1", "False discoveries and power as the number of runs increases."),
     "Figure_S1": ("Figure S1", "Fitted power curves for two ranges of sample size."),
@@ -354,7 +354,7 @@ def textbook_tests(data, original):
 
 
 def supplementary_studies(original, results):
-    """Collect full-precision inputs for Supplementary Tables S1–S9.
+    """Collect full-precision inputs for Supplementary Tables S1–S10.
 
     Values come from the same scenarios, seeds and methods as the supplement.
     The per-setting records retain the sample sizes and standard deviations.
@@ -414,22 +414,36 @@ def supplementary_studies(original, results):
         ]
     ].rename(columns={"cov_known.P_B": "cov_known_B"})
 
-    # S8 and S9 distinguish methods which choose terms from fixed sets of terms.
+    # S8 to S10 distinguish methods which choose terms from fixed sets of terms.
     design = pd.read_csv(results / "design_summary.csv", float_precision="round_trip")
     weak = design.loc[
         design.delta_C == 0.25,
-        ["design", "method", "sigma", "n", "selected_C", "abs_log80", "median_pct80"],
+        ["design", "method", "sigma", "n", "selected_C", "median_pct80", "p90_pct80"],
     ].copy()
     weak.loc[weak.method.isin(["full", "known"]), "selected_C"] = np.nan
-    tables["S8"] = weak
+    tables["S9"] = weak
     dual = design[(design.sigma == 0.10) & design.delta_C.isin([0.0, 1.0])].copy()
     dual["case"] = dual.delta_C.map({0.0: "dual_site_0", 1.0: "dual_site_1"})
     other = pd.read_csv(results / "scenario_summary.csv", float_precision="round_trip")
-    cases = pd.concat([dual, other], ignore_index=True)
+    targeted = pd.read_csv(results / "targeted_summary.csv", float_precision="round_trip")
     cols = ["case", "design", "method", "n", "selected_C", "FDP", "median_pct80"]
-    subset = cases.loc[cases.method.isin(["FL_BY", "BIC", "AIC", "full"]), cols].copy()
-    subset.loc[subset.method == "full", ["selected_C", "FDP"]] = np.nan
-    tables["S9"] = subset.rename(columns={"FDP": "FDR"})
+
+    def selection_table(frame):
+        subset = frame.loc[frame.method.isin(["FL_BY", "BIC", "AIC", "full"]), cols].copy()
+        subset.loc[subset.method == "full", ["selected_C", "FDP"]] = np.nan
+        return subset.rename(columns={"FDP": "FDR"})
+
+    # The sequential D-optimal design is the reference for the other criteria.
+    reference = design[design.design == "greedy_D"].copy()
+    reference["case"] = [
+        f"dual_site_{d:g}_{s:g}" for d, s in zip(reference.delta_C, reference.sigma)
+    ]
+    reference = pd.concat([reference, other[other.design == "greedy_D"]], ignore_index=True)
+    tables["S8"] = selection_table(pd.concat([reference, targeted], ignore_index=True))
+    aimed = targeted[targeted.design.isin(["weighted_Ds", "weighted_Ds_170"])]
+    aimed = aimed.replace({"case": {"dual_site_0_0.1": "dual_site_0", "dual_site_1_0.1": "dual_site_1"}})
+    aimed = aimed[aimed.case.isin(["dual_site_0", "dual_site_1", *other.case.unique()])]
+    tables["S10"] = selection_table(pd.concat([dual, other, aimed], ignore_index=True))
     for number, frame in tables.items():
         frame.to_csv(OUT / f"table_{number}.csv", index=False)
 
@@ -582,9 +596,11 @@ def design_plot(arms, labels, outlet):
     with plt.rc_context(PLOT_STYLE):
         first = arms["coupled"][:12]
         fig, axes = plt.subplots(
-            1, 5, figsize=(10.5, 2.7), sharex=True, sharey=True, layout="constrained"
+            2, 4, figsize=(9.6, 5.1), sharex=True, sharey=True, layout="constrained"
         )
-        for ax, (arm, label) in zip(axes, labels.items()):
+        for ax in axes.flat[len(labels):]:
+            ax.set_axis_off()
+        for ax, (arm, label) in zip(axes.flat, labels.items()):
             xy, counts_xy = np.unique(100 * arms[arm][12:, [0, 2]], axis=0, return_counts=True)
             ax.scatter(first[:, 0] * 100, first[:, 2] * 100, c=blue, s=19, linewidths=0)
             ax.scatter(
@@ -605,5 +621,7 @@ def design_plot(arms, labels, outlet):
                 title=label,
             )
             ax.set_aspect("equal")
-        axes[0].set_ylabel("C (kPa)")
+        for ax in axes[:, 0]:
+            ax.set_ylabel("C (kPa)")
+        axes[0, 3].tick_params(labelbottom=True)
         save_plot(fig, "EDA_designs")
