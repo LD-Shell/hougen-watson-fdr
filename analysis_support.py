@@ -146,12 +146,12 @@ CAPTIONS = {
     ),
     "Figure_1": ("Figure 1", "False discoveries and power as the number of runs increases."),
     "Figure_S1": ("Figure S1", "Fitted power curves for two ranges of sample size."),
-    "Figure_2": (
-        "Figure 2",
+    "Figure_4": (
+        "Figure 4",
         "Detection of the product term and catalyst mass error at three adsorption strengths.",
     ),
-    "Figure_3": (
-        "Figure 3",
+    "Figure_5": (
+        "Figure 5",
         "Effect of the site exponent, pressure correlation and absence of product adsorption.",
     ),
     "Figure_S2": (
